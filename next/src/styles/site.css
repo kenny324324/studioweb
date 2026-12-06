@@ -10,14 +10,12 @@
   color-scheme: light;
 
   /* Fonts（主定義見 /assets/fonts/brand-fonts.css；此處補齊預設後備） */
-  --font-system-cjk: system-ui, -apple-system, BlinkMacSystemFont,
-                     "Segoe UI", "Microsoft JhengHei", "Noto Sans CJK TC",
-                     sans-serif;
+  --font-system-cjk: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Satoshi", var(--font-system-cjk);
   --font-display: "Sentient", var(--font-system-cjk);
   --font-display-product: var(--font-display);
-  --font-weight-display: 400;
-  --font-weight-sans: 500;
+  --font-weight-display: 600; /* Sentient 鎖定 Regular 400；中文標題呈現 Semibold 600 */
+  --font-weight-sans: 500;    /* Satoshi Medium 500 + 中文 Medium 500 */
   --font-mono: ui-monospace, "SFMono-Regular", "SF Mono",
                Menlo, Monaco, Consolas, monospace;
 
