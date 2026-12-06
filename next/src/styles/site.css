@@ -1,18 +1,23 @@
 /* ==========================================================================
    Kennicraft — shared design foundation (方向 B)
    規範來源：Files/LandingPage-Design-System-HIG.md v1.4
-   字型：Apple 平台 system UI（繁中 PingFang TC）；其他平台 Kenny Sans（自託管
-   Noto Sans TC，見 assets/fonts/kenny-sans.css）。核准字重僅 400/500/600。
+   字型：Sentient（展示標題／品牌字標，預設 Regular 400）＋ Satoshi（UI／內文，
+   預設 Medium 500），中文採瀏覽器／OS 自適應系統字體（見 assets/fonts/brand-fonts.css）。
    ========================================================================== */
 
 /* ---------- Tokens ---------- */
 :root {
   color-scheme: light;
 
-  /* Fonts */
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC",
-               "Kenny Sans", "Microsoft JhengHei", system-ui, sans-serif;
-  --font-display-product: var(--font-sans);
+  /* Fonts（主定義見 /assets/fonts/brand-fonts.css；此處補齊預設後備） */
+  --font-system-cjk: system-ui, -apple-system, BlinkMacSystemFont,
+                     "Segoe UI", "Microsoft JhengHei", "Noto Sans CJK TC",
+                     sans-serif;
+  --font-sans: "Satoshi", var(--font-system-cjk);
+  --font-display: "Sentient", var(--font-system-cjk);
+  --font-display-product: var(--font-display);
+  --font-weight-display: 400;
+  --font-weight-sans: 500;
   --font-mono: ui-monospace, "SFMono-Regular", "SF Mono",
                Menlo, Monaco, Consolas, monospace;
 
@@ -105,6 +110,7 @@
 
 html {
   font-family: var(--font-sans);
+  font-weight: var(--font-weight-sans);
   font-synthesis: none;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 88px;
@@ -115,6 +121,7 @@ body {
   background: var(--canvas);
   color: var(--text-primary);
   font-size: var(--text-body);
+  font-weight: var(--font-weight-sans);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
@@ -124,8 +131,13 @@ body {
 
 img, picture, svg, video { display: block; max-width: 100%; height: auto; }
 
-h1, h2, h3, h4 { font-weight: 600; line-height: 1.2; overflow-wrap: break-word; }
-strong, b { font-weight: 600; }
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+strong, b { font-weight: 700; }
 
 a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -201,9 +213,9 @@ a:hover { text-decoration-thickness: 2px; }
   padding-block: var(--space-2);
 }
 .brand {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  font-size: 1.25rem;
   letter-spacing: -0.02em;
   color: var(--text-primary);
   text-decoration: none;
@@ -289,6 +301,7 @@ a:hover { text-decoration-thickness: 2px; }
   .footer-grid { grid-template-columns: repeat(4, 1fr); }
 }
 .footer-group h2 {
+  font-family: var(--font-sans);
   font-size: var(--text-caption);
   font-weight: 600;
   letter-spacing: 0.045em;
@@ -565,6 +578,7 @@ a.chip { transition: border-color var(--duration-control) var(--ease-out-strong)
 /* 物流／場所分組清單 */
 .carrier-groups { display: grid; gap: var(--space-6); }
 .carrier-groups h4 {
+  font-family: var(--font-sans);
   font-size: var(--text-body-sm);
   font-weight: 600;
   color: var(--text-tertiary);
@@ -760,7 +774,8 @@ a.chip { transition: border-color var(--duration-control) var(--ease-out-strong)
 .post-list li:last-child { border-bottom: none; }
 .post-list .post-title {
   display: inline-block;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
   font-size: var(--text-h3);
   line-height: 1.35;
   color: var(--text-primary);

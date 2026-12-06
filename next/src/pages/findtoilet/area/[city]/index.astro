@@ -100,6 +100,7 @@ const breadcrumbLd = {
     <script is:inline src="/assets/ads.js" defer></script>
 
     <link rel="icon" type="image/png" href="/assets/findtoilet/icon-160.png" />
+    <link rel="stylesheet" href="/assets/fonts/brand-fonts.css" />
 
     <!-- Material Symbols -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=swap" />
@@ -107,21 +108,21 @@ const breadcrumbLd = {
     <style is:inline>
         :root { --blue: #3D87F5; --green: #34C759; --orange: #FA9E47; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1a1a1a; background: #f8f9fa; }
+        body { font-family: var(--font-sans); font-weight: var(--font-weight-sans); font-synthesis: none; line-height: 1.6; color: #1a1a1a; background: #f8f9fa; }
         .mi { font-family: 'Material Symbols Rounded'; font-size: 20px; vertical-align: -4px; }
         .container { max-width: 800px; margin: 0 auto; padding: 0 1.25rem; }
         nav { padding: 1rem 0; font-size: 0.85rem; color: #888; }
         nav a { color: var(--blue); text-decoration: none; }
         nav a:hover { text-decoration: underline; }
         .hero { padding: 2rem 0 1.5rem; }
-        .hero h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .hero h1 { font-family: var(--font-display); font-size: 1.75rem; font-weight: var(--font-weight-display); margin-bottom: 0.5rem; }
         .hero p { color: #555; font-size: 1rem; }
         .stats { display: flex; gap: 1.5rem; margin: 1.5rem 0; flex-wrap: wrap; }
         .stat { background: #fff; padding: 1rem 1.25rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
         .stat-number { font-size: 1.5rem; font-weight: 700; color: var(--blue); }
         .stat-label { font-size: 0.8rem; color: #888; }
         .section { margin: 2rem 0; }
-        .section h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem; }
+        .section h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: var(--font-weight-display); margin-bottom: 1rem; }
         .district-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
         .district-card { display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 1rem; background: #fff; border-radius: 10px; text-decoration: none; color: #1a1a1a; box-shadow: 0 1px 3px rgba(0,0,0,0.06); transition: box-shadow 0.2s; }
         .district-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.12); }

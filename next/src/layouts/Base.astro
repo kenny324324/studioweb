@@ -28,7 +28,9 @@ const nav = [
   {description && <meta name="description" content={description} />}
   <link rel="icon" type="image/png" href="/assets/favicon-64.png" />
   <link rel="apple-touch-icon" href="/assets/logo-192.png" />
-  <link rel="stylesheet" href="/assets/fonts/kenny-sans.css" />
+  <link rel="preload" href="/assets/fonts/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/fonts/Sentient-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/brand-fonts.css" />
   <slot name="head" />
 </head>
 <body>
