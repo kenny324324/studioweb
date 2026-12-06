@@ -11,7 +11,7 @@ label: "GUIDE"
 
 台北車站是全臺灣人流最密的交通節點。台鐵、高鐵、捷運藍線、捷運紅線、機場捷運、國道客運共六大運輸系統全部卡在同一個地下迷宮，平日尖峰每 10 分鐘就有幾萬人上下樓。在這種密度下「找廁所」這件看似簡單的事，實際上可以花掉你 10 分鐘以上。
 
-這篇攻略是我在做 [找廁所！App](/studioweb/findtoilet/) 時，實地走訪並交叉比對環境部資料與現場情況整理出來的。重點是「10 分鐘內能到達」的實用性，不是把每個廁所都列出來。
+這篇攻略是我在做 [找廁所！App](/findtoilet/) 時，實地走訪並交叉比對環境部資料與現場情況整理出來的。重點是「10 分鐘內能到達」的實用性，不是把每個廁所都列出來。
 
 ## 先記住這個心智地圖
 
@@ -118,20 +118,20 @@ B1 大廳東西側廁所有無障礙廁所、動線相對平坦。盡量避開�
 
 ## 下次不用看攻略也能直覺找到
 
-把上面這 13 個選項記在腦中太難。我寫了 [找廁所！App](/studioweb/findtoilet/)，輸入你在台北車站的位置，它會直接秀出附近最近的 5 間，含開放狀態、評等、無障礙設施圖示。iOS 免費下載，資料全部本機快取，就算地下街沒訊號也能用。
+把上面這 13 個選項記在腦中太難。我寫了 [找廁所！App](/findtoilet/)，輸入你在台北車站的位置，它會直接秀出附近最近的 5 間，含開放狀態、評等、無障礙設施圖示。iOS 免費下載，資料全部本機快取，就算地下街沒訊號也能用。
 
 ---
 
-<p class="page-meta">本文撰寫時間：2026 年 4 月。場域實地走訪與環境部公開資料交叉比對。如果你發現文章資訊過時，歡迎 <a href="/studioweb/contact/">來信告訴我</a>。</p>
+<p class="page-meta">本文撰寫時間：2026 年 4 月。場域實地走訪與環境部公開資料交叉比對。如果你發現文章資訊過時，歡迎 <a href="/contact/">來信告訴我</a>。</p>
 
 ## 延伸閱讀
 
-- [公廁分級制度解析：特優、優等、良好、普通差在哪](/studioweb/guide/toilet-rating-system/)
-- [帶小孩出門：親子廁所與尿布台完整指南](/studioweb/guide/kids-family-toilet/)
-- [全臺無障礙廁所使用指南](/studioweb/guide/accessible-toilet/)
+- [公廁分級制度解析：特優、優等、良好、普通差在哪](/guide/toilet-rating-system/)
+- [帶小孩出門：親子廁所與尿布台完整指南](/guide/kids-family-toilet/)
+- [全臺無障礙廁所使用指南](/guide/accessible-toilet/)
 
 ---
 
 <div data-ad-unit="guideArticle" data-ad-format="auto"></div>
 
-<p class="page-meta">相關產品：<a href="/studioweb/findtoilet/">找廁所 — 全臺公廁地圖 App</a> · <a href="/studioweb/findtoilet/map/">網頁版地圖</a></p>
+<p class="page-meta">相關產品：<a href="/findtoilet/">找廁所 — 全臺公廁地圖 App</a> · <a href="/findtoilet/map/">網頁版地圖</a></p>

@@ -6,8 +6,8 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://kenny324324.github.io',
-  base: '/studioweb',
+  site: 'https://kennicraft.com',
+  base: '/',
   vite: {
     plugins: [tailwindcss()]
   },

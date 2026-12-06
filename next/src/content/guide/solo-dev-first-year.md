@@ -135,11 +135,11 @@ label: "DEV LOG"
 
 ## 延伸閱讀
 
-- [整合 21 家物流的開發札記](/studioweb/guide/package-tracking-integration/)
-- [關於 Kenny Studio](/studioweb/about/)
+- [整合 21 家物流的開發札記](/guide/package-tracking-integration/)
+- [關於 Kennicraft](/about/)
 
 ---
 
 <div data-ad-unit="guideArticle" data-ad-format="auto"></div>
 
-<p class="page-meta">相關產品：<a href="/studioweb/findtoilet/">找廁所</a> · <a href="/studioweb/packagetracker/">取貨吧</a> · <a href="/studioweb/mish/">Mish</a></p>
+<p class="page-meta">相關產品：<a href="/findtoilet/">找廁所</a> · <a href="/packagetracker/">取貨吧</a> · <a href="/mish/">Mish</a></p>

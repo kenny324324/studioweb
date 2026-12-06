@@ -9,7 +9,7 @@ category: "toilet"
 label: "GUIDE"
 ---
 
-我朋友圈裡的新手爸媽都有同一個共識：帶嬰幼兒出門，最大的心理壓力不是食物也不是交通，而是「當小孩突然要換尿布、或臨時要上廁所的時候，我能不能在 5 分鐘內找到合適的地方」。這篇寫的是我做 [找廁所！App](/studioweb/findtoilet/) 的過程中整理的親子相關設施分布，與實地使用的幾個心得。
+我朋友圈裡的新手爸媽都有同一個共識：帶嬰幼兒出門，最大的心理壓力不是食物也不是交通，而是「當小孩突然要換尿布、或臨時要上廁所的時候，我能不能在 5 分鐘內找到合適的地方」。這篇寫的是我做 [找廁所！App](/findtoilet/) 的過程中整理的親子相關設施分布，與實地使用的幾個心得。
 
 ## 先釐清名詞：親子廁所、尿布台、哺乳室不是同一件事
 
@@ -105,7 +105,7 @@ label: "GUIDE"
 
 ## 用 App 省時間
 
-「親子廁所 + 尿布台」的可搜尋性，是我寫 [找廁所！App](/studioweb/findtoilet/) 時刻意加強的地方。打開篩選，可以直接過濾「含尿布台」、「含親子廁所」、「含無障礙廁所」。資料結合政府公開資料與使用者回報，會持續更新。
+「親子廁所 + 尿布台」的可搜尋性，是我寫 [找廁所！App](/findtoilet/) 時刻意加強的地方。打開篩選，可以直接過濾「含尿布台」、「含親子廁所」、「含無障礙廁所」。資料結合政府公開資料與使用者回報，會持續更新。
 
 ---
 
@@ -113,12 +113,12 @@ label: "GUIDE"
 
 ## 延伸閱讀
 
-- [全臺無障礙廁所使用指南](/studioweb/guide/accessible-toilet/)
-- [台北車站找廁所完整攻略](/studioweb/guide/taipei-station-toilet/)
-- [公廁分級制度解析](/studioweb/guide/toilet-rating-system/)
+- [全臺無障礙廁所使用指南](/guide/accessible-toilet/)
+- [台北車站找廁所完整攻略](/guide/taipei-station-toilet/)
+- [公廁分級制度解析](/guide/toilet-rating-system/)
 
 ---
 
 <div data-ad-unit="guideArticle" data-ad-format="auto"></div>
 
-<p class="page-meta">相關產品：<a href="/studioweb/findtoilet/">找廁所 — 全臺公廁地圖 App</a> · <a href="/studioweb/findtoilet/map/">網頁版地圖</a></p>
+<p class="page-meta">相關產品：<a href="/findtoilet/">找廁所 — 全臺公廁地圖 App</a> · <a href="/findtoilet/map/">網頁版地圖</a></p>

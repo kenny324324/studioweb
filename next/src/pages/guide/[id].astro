@@ -10,10 +10,10 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const canonical = `https://kenny324324.github.io/studioweb/guide/${post.id}/`;
+const canonical = `https://kennicraft.com/guide/${post.id}/`;
 const categorySuffix = post.data.category === "dev" ? " · 開發札記" : "";
 ---
-<Base title={`${post.data.title}｜Kenny Studio Guide`} description={post.data.description}
+<Base title={`${post.data.title}｜Kennicraft Guide`} description={post.data.description}
       current="guide" mainClass="section" backClass="container-reading">
   <Fragment slot="head">
     <link rel="canonical" href={canonical} />
@@ -29,19 +29,19 @@ const categorySuffix = post.data.category === "dev" ? " · 開發札記" : "";
       "description": post.data.description,
       "datePublished": post.data.date,
       "author": { "@type": "Person", "name": post.data.author },
-      "publisher": { "@type": "Organization", "name": "Kenny Studio" }
+      "publisher": { "@type": "Organization", "name": "Kennicraft" }
     })} />
   </Fragment>
 
   <div class="container-reading">
     <article class="prose">
-      <p class="page-meta"><a href="/studioweb/guide/">← Guide</a> · {post.data.author} · {post.data.date} · {post.data.readMin} min read{categorySuffix}</p>
+      <p class="page-meta"><a href="/guide/">← Guide</a> · {post.data.author} · {post.data.date} · {post.data.readMin} min read{categorySuffix}</p>
       <h1>{post.data.title}</h1>
       <Content />
     </article>
   </div>
 
-  <script is:inline src="/studioweb/assets/ads-config.js" defer></script>
-  <script is:inline src="/studioweb/assets/ads.js" defer></script>
+  <script is:inline src="/assets/ads-config.js" defer></script>
+  <script is:inline src="/assets/ads.js" defer></script>
   <Fragment slot="footer"><GuideFooter /></Fragment>
 </Base>

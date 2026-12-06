@@ -9,7 +9,7 @@ category: "toilet"
 label: "GUIDE"
 ---
 
-你可能注意到過，臺灣的公共廁所外面常常貼著一個小牌子寫「特優級」或「優等級」。這個標示不是場館自封的，而是環境部（前環保署）依《公廁清潔維護管理指引》評鑑後發予的等級。我在整理 [找廁所！App](/studioweb/findtoilet/) 資料時，這個欄位意外地是最多使用者問我的：「特優跟優等差多少？」、「為什麼我去的特優廁所超髒？」、「評鑑多久一次？」。這篇一次講清楚。
+你可能注意到過，臺灣的公共廁所外面常常貼著一個小牌子寫「特優級」或「優等級」。這個標示不是場館自封的，而是環境部（前環保署）依《公廁清潔維護管理指引》評鑑後發予的等級。我在整理 [找廁所！App](/findtoilet/) 資料時，這個欄位意外地是最多使用者問我的：「特優跟優等差多少？」、「為什麼我去的特優廁所超髒？」、「評鑑多久一次？」。這篇一次講清楚。
 
 ## 四個等級
 
@@ -152,12 +152,12 @@ label: "GUIDE"
 
 ## 延伸閱讀
 
-- [台北車站找廁所完整攻略](/studioweb/guide/taipei-station-toilet/)
-- [全臺無障礙廁所使用指南](/studioweb/guide/accessible-toilet/)
-- [帶小孩出門：親子廁所與尿布台完整指南](/studioweb/guide/kids-family-toilet/)
+- [台北車站找廁所完整攻略](/guide/taipei-station-toilet/)
+- [全臺無障礙廁所使用指南](/guide/accessible-toilet/)
+- [帶小孩出門：親子廁所與尿布台完整指南](/guide/kids-family-toilet/)
 
 ---
 
 <div data-ad-unit="guideArticle" data-ad-format="auto"></div>
 
-<p class="page-meta">相關產品：<a href="/studioweb/findtoilet/">找廁所 — 全臺公廁地圖 App</a> · <a href="/studioweb/findtoilet/map/">網頁版地圖</a></p>
+<p class="page-meta">相關產品：<a href="/findtoilet/">找廁所 — 全臺公廁地圖 App</a> · <a href="/findtoilet/map/">網頁版地圖</a></p>

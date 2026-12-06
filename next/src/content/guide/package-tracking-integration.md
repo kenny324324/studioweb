@@ -9,7 +9,7 @@ category: "dev"
 label: "DEV LOG"
 ---
 
-這是一篇寫給想知道「獨立 App 開發者的實際工程現場長什麼樣」的人的記錄。[取貨吧](/studioweb/packagetracker/) 目前整合臺灣 21 家物流業者，表面上看起來就是輸入一串追蹤號、顯示狀態，實際做下去才發現每一家的坑都不一樣。這篇寫一些我在整合過程中遇到的真實問題，以及決定怎麼處理的思考。
+這是一篇寫給想知道「獨立 App 開發者的實際工程現場長什麼樣」的人的記錄。[取貨吧](/packagetracker/) 目前整合臺灣 21 家物流業者，表面上看起來就是輸入一串追蹤號、顯示狀態，實際做下去才發現每一家的坑都不一樣。這篇寫一些我在整合過程中遇到的真實問題，以及決定怎麼處理的思考。
 
 ## 為什麼會想做這個
 
@@ -131,15 +131,15 @@ label: "DEV LOG"
 
 ---
 
-<p class="page-meta">這篇寫得比較長，因為我想把整合工作的真實複雜度說清楚。如果你是工程師同行、或正在做類似聚合產品，歡迎 <a href="/studioweb/contact/">來信聊聊</a>。</p>
+<p class="page-meta">這篇寫得比較長，因為我想把整合工作的真實複雜度說清楚。如果你是工程師同行、或正在做類似聚合產品，歡迎 <a href="/contact/">來信聊聊</a>。</p>
 
 ## 延伸閱讀
 
-- [獨立 App 開發工作室一年：從找廁所到取貨吧的開發心得](/studioweb/guide/solo-dev-first-year/)
-- [取貨吧 產品頁](/studioweb/packagetracker/)
+- [獨立 App 開發工作室一年：從找廁所到取貨吧的開發心得](/guide/solo-dev-first-year/)
+- [取貨吧 產品頁](/packagetracker/)
 
 ---
 
 <div data-ad-unit="guideArticle" data-ad-format="auto"></div>
 
-<p class="page-meta">相關產品：<a href="/studioweb/packagetracker/">取貨吧 — 包裹追蹤 App</a></p>
+<p class="page-meta">相關產品：<a href="/packagetracker/">取貨吧 — 包裹追蹤 App</a></p>

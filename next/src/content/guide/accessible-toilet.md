@@ -9,7 +9,7 @@ category: "toilet"
 label: "GUIDE"
 ---
 
-「無障礙廁所」在臺灣公共場所已經很普遍，但實地使用時，我聽過太多讓人困擾的故事：輪椅使用者到了現場發現通道被貨物堵死、長照家屬臨時需要卻找不到標示、甚至健走族誤會「那是給身障人士專用，一般人不能用」的規則。這篇把我做 [找廁所！App](/studioweb/findtoilet/) 時，為了把無障礙資訊做準而研究過的內容整理一遍。
+「無障礙廁所」在臺灣公共場所已經很普遍，但實地使用時，我聽過太多讓人困擾的故事：輪椅使用者到了現場發現通道被貨物堵死、長照家屬臨時需要卻找不到標示、甚至健走族誤會「那是給身障人士專用，一般人不能用」的規則。這篇把我做 [找廁所！App](/findtoilet/) 時，為了把無障礙資訊做準而研究過的內容整理一遍。
 
 ## 無障礙廁所的設計要求
 
@@ -77,7 +77,7 @@ label: "GUIDE"
 
 ## 用 App 輔助
 
-我在設計 [找廁所！App](/studioweb/findtoilet/) 時，把無障礙標示當作一等公民（first-class）資料欄位，而不是附屬備註。使用者可以在搜尋結果中：
+我在設計 [找廁所！App](/findtoilet/) 時，把無障礙標示當作一等公民（first-class）資料欄位，而不是附屬備註。使用者可以在搜尋結果中：
 
 - 只顯示「具備無障礙廁所」的地點
 - 查看每間廁所的扶手、面積、門寬等結構資訊（若有資料）
@@ -109,16 +109,16 @@ label: "GUIDE"
 
 ---
 
-<p class="page-meta">這篇文章撰寫時，我諮詢了幾位輪椅使用者朋友、與一位在醫院工作的復健治療師。如有事實誤植，請 <a href="/studioweb/contact/">來信告訴我</a>。</p>
+<p class="page-meta">這篇文章撰寫時，我諮詢了幾位輪椅使用者朋友、與一位在醫院工作的復健治療師。如有事實誤植，請 <a href="/contact/">來信告訴我</a>。</p>
 
 ## 延伸閱讀
 
-- [帶小孩出門：親子廁所與尿布台完整指南](/studioweb/guide/kids-family-toilet/)
-- [公廁分級制度解析](/studioweb/guide/toilet-rating-system/)
-- [台北車站找廁所完整攻略](/studioweb/guide/taipei-station-toilet/)
+- [帶小孩出門：親子廁所與尿布台完整指南](/guide/kids-family-toilet/)
+- [公廁分級制度解析](/guide/toilet-rating-system/)
+- [台北車站找廁所完整攻略](/guide/taipei-station-toilet/)
 
 ---
 
 <div data-ad-unit="guideArticle" data-ad-format="auto"></div>
 
-<p class="page-meta">相關產品：<a href="/studioweb/findtoilet/">找廁所 — 全臺公廁地圖 App</a> · <a href="/studioweb/findtoilet/map/">網頁版地圖</a></p>
+<p class="page-meta">相關產品：<a href="/findtoilet/">找廁所 — 全臺公廁地圖 App</a> · <a href="/findtoilet/map/">網頁版地圖</a></p>

@@ -23,7 +23,7 @@ export interface Toilet {
   tc?: number;
 }
 
-export const BASE_URL = "https://kenny324324.github.io/studioweb";
+export const BASE_URL = "https://kennicraft.com";
 
 /** 行政區頁面產生門檻：少於此數量不產生獨立頁 */
 export const MIN_TOILETS_PER_DISTRICT = 3;

@@ -1,42 +1,212 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base title="取貨吧隱私政策 — Kenny Studio" description="Pickup 取貨吧的隱私政策入口：政策涵蓋範圍（帳號、包裹資料、AI 辨識、同步）、更新日期與正式全文連結。" theme="pickup" mainClass="section" backClass="container-reading">
+<Base title="取貨吧 Pickup 隱私權政策 / Privacy Policy — Kennicraft" description="Pickup 取貨吧完整中英文隱私權政策：涵蓋 Apple 與 Google 登入、包裹資料、AI 截圖辨識、推播通知、訂閱權益與資料刪除方式。" theme="pickup" mainClass="section" backClass="container-reading">
   <Fragment slot="head">
-    <meta name="google-site-verification" content="pKMjK0859MtcqL2gR8n0npRlkoIcC2j44IJpKHi6nPs" />
-    <link rel="canonical" href="https://kenny324324.github.io/studioweb/privacy/pickup/">
+    <link rel="canonical" href="https://kennicraft.com/privacy/pickup/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="取貨吧隱私政策 — Kenny Studio">
-    <meta property="og:description" content="取貨吧的資料處理方式：政策範圍、更新日期與正式全文連結。">
-    <meta property="og:url" content="https://kenny324324.github.io/studioweb/privacy/pickup/">
+    <meta property="og:title" content="取貨吧 Pickup 隱私權政策 / Privacy Policy — Kennicraft">
+    <meta property="og:description" content="Pickup 取貨吧完整中英文隱私權政策，說明帳號登入、包裹同步、AI 辨識、推播與資料刪除權利。">
+    <meta property="og:url" content="https://kennicraft.com/privacy/pickup/">
+    <meta property="og:site_name" content="Kennicraft">
     <meta property="og:locale" content="zh_TW">
   </Fragment>
   <div class="container-reading">
     <article class="prose">
-      <h1>取貨吧隱私政策</h1>
-      <p class="page-meta"><a href="/studioweb/privacy/">← 隱私政策總覽</a> · 適用產品：Pickup 取貨吧｜包裹追蹤・貨態查詢工具 · 政策更新日期：2026-07-02</p>
+      <h1>取貨吧 Pickup 隱私權政策</h1>
+      <p class="page-meta"><a href="/privacy/">← 隱私政策總覽</a> · 適用產品：Pickup 取貨吧（iOS / Android） · 更新日期：2026-12-06 · <a href="#english">English Version ↓</a></p>
 
-      <p>取貨吧的隱私政策正式全文（中英文）維護於以下頁面，以該頁為準：</p>
-      <p><a class="btn btn-outline" href="https://ripe-cereal-4f9.notion.site/Pickup-302341fcbfde81d589a2e4ba6713b911">開啟取貨吧隱私政策全文</a></p>
+      <p>感謝您使用 <strong>取貨吧 Pickup</strong>（由 Kennicraft 開發與維護）。我們重視您的隱私，並希望清楚說明 App 在提供包裹追蹤、跨裝置同步、AI 截圖辨識、推播通知、訂閱權益與產品改善時，會如何處理資料。</p>
+      <p>我們不會出售您的個人資料，也不會將資料用於第三方廣告追蹤用途。以下說明的是為了讓 App 功能運作、維護服務穩定性與提供客服所需處理的資料。</p>
 
-      <h2>政策涵蓋範圍</h2>
-      <p>依 2026-07-02 版本，取貨吧隱私政策說明以下主題：</p>
+      <h2>一、我們收集或處理的資料</h2>
+      <ol>
+        <li>
+          <strong>帳號與登入資料（Apple 登入 / Google 登入）</strong>
+          <ul>
+            <li>當您使用 Apple 登入或 Google 登入時，我們會透過 Firebase Authentication 建立並管理您的帳號。</li>
+            <li>當您使用 Google 登入時，本應用程式僅會存取基本識別資訊（電子郵件地址、顯示名稱與頭像網址，對應 <code>openid</code>、<code>email</code>、<code>profile</code> 範圍），僅用於建立與驗證帳號及雲端同步包裹資料，絕不出售或提供給第三方作廣告用途。</li>
+            <li>我們可能處理 Firebase 使用者 ID、登入提供者識別碼、電子郵件、暱稱或頭像網址、帳號建立與最後使用時間、裝置語系、App 版本與作業系統版本（iOS / Android）。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>包裹與取貨資料</strong>
+          <ul>
+            <li>為了提供包裹追蹤與跨裝置同步，我們會儲存您新增或編輯的包裹資料，包含物流單號、物流商、包裹狀態、物流事件、取件碼、門市名稱、取貨地點或地址、包裹名稱、購買平台、付款方式、金額、備註、常用取貨地點與待出貨清單。</li>
+            <li>若您輸入的取貨地點包含地址或可識別資訊，該資料會與您的帳號資料一起同步。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>AI 截圖辨識資料</strong>
+          <ul>
+            <li>當您主動使用 AI 截圖辨識時，您選擇的截圖會上傳至我們的 Firebase Cloud Function，並轉送 Google Gemini API 進行文字與單號辨識。</li>
+            <li>我們不會主動將原始截圖儲存在 Firebase Firestore 或 Firebase Storage。</li>
+            <li>AI 辨識結果、辨識用量與額度狀態可能會與您的帳號關聯，用於提供功能、控管額度與改善服務。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>物流查詢資料</strong>
+          <ul>
+            <li>為了查詢貨態，我們會將物流單號與物流商資訊傳送給第三方物流查詢服務（如 17TRACK）或支援物流商之查詢端點（如 Shopee SPX、FamilyMart 等）。</li>
+            <li>我們不會主動將您的電子郵件、姓名、備註或付款資料傳送給物流查詢服務；但物流單號本身仍可能屬於可識別資訊。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>推播與裝置資料</strong>
+          <ul>
+            <li>若您允許推播通知，我們會使用 Firebase Cloud Messaging（FCM）與 Apple Push Notification service（APNs）傳送通知。</li>
+            <li>我們可能儲存 FCM token、APNs token、裝置識別碼、通知設定與推播發送紀錄，用於到貨通知、出貨通知、每日提醒與異常排查。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>訂閱與購買資料</strong>
+          <ul>
+            <li>App 內購買與訂閱由 Apple App Store 或 Google Play 處理，我們不會接觸您的信用卡號、付款帳號或完整付款資訊。</li>
+            <li>為了驗證 Pro 權益、跨平台同步權益與恢復購買，我們會儲存必要的購買紀錄（產品 ID、訂閱狀態、交易識別碼、購買日期、金額與幣別）。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>使用分析與診斷資料</strong>
+          <ul>
+            <li>我們使用 Firebase Analytics 了解功能使用狀況，並使用 Firebase Crashlytics 收集當機與診斷紀錄以改善穩定性；此類資料不包含原始截圖內容。</li>
+          </ul>
+        </li>
+        <li>
+          <strong>頭像與客服資料</strong>
+          <ul>
+            <li>若您上傳頭像，圖片會儲存在 Firebase Storage 並寫入帳號資料。若您來信聯絡客服，您的信件內容與聯絡方式僅用於回覆協助。</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2>二、我們如何使用資料</h2>
       <ul>
-        <li>收集或處理的資料：帳號與登入（Apple 登入、Google 登入）、包裹與取貨資料、AI 截圖辨識、物流查詢、推播與裝置資訊、訂閱與購買、使用分析與診斷、頭像與客服往來</li>
-        <li>資料的使用方式</li>
-        <li>使用的第三方服務（如 Apple 登入與 StoreKit、Google 登入與 Google Play、Firebase、AI 影像辨識服務、物流查詢服務）</li>
-        <li>資料儲存與跨境傳輸</li>
-        <li>資料保留與刪除</li>
-        <li>兒童隱私、政策更新與聯絡方式</li>
+        <li>提供帳號登入、身分驗證與跨裝置同步。</li>
+        <li>顯示包裹狀態、物流事件、取件提醒與即時推播通知。</li>
+        <li>提供 AI 截圖辨識、單號解析與使用額度管理。</li>
+        <li>驗證訂閱與 App 內購買權益。</li>
+        <li>改善功能、排查錯誤、維護服務安全並防止濫用。</li>
+        <li>回覆客服與處理資料查詢或刪除請求。</li>
       </ul>
 
-      <h2>Google 登入資料說明</h2>
-      <p>當您使用 Google 帳號登入 Pickup取貨吧時，本應用程式僅會透過 Firebase Authentication 取得基本識別資料（電子郵件地址、顯示名稱與個人頭像，對應 <code>email</code>、<code>profile</code>、<code>openid</code> 範圍），僅用於建立與驗證您的帳號及雲端同步包裹資料。我們不會將您的 Google 使用者資料出售或提供給第三方用於廣告用途；您可隨時在應用程式內的帳號設定直接刪除帳號與所有雲端資料，或來信申請刪除。</p>
+      <h2>三、第三方服務</h2>
+      <p>我們使用以下第三方服務以提供核心功能（各服務依其各自條款與隱私權政策處理資料）：</p>
+      <ul>
+        <li>Apple Sign In、Apple StoreKit / App Store Server API、APNs</li>
+        <li>Google Sign-In、Google Play Billing</li>
+        <li>Firebase（Authentication、Firestore、Cloud Functions、Storage、Cloud Messaging、Remote Config、Analytics、Crashlytics）</li>
+        <li>Google Gemini API</li>
+        <li>17TRACK 及支援之物流／平台查詢端點</li>
+      </ul>
 
-      <h2>聯絡方式</h2>
-      <p>對取貨吧的資料處理有任何疑問（含資料刪除請求），請來信 <a href="mailto:kenny4work324@gmail.com?subject=%5B%E5%8F%96%E8%B2%A8%E5%90%A7%5D%20%E9%9A%B1%E7%A7%81%E8%88%87%E5%80%8B%E8%B3%87%E4%BA%8B%E9%A0%85">kenny4work324@gmail.com</a>。</p>
+      <h2>四、資料儲存與跨境傳輸</h2>
+      <p>您的資料可能儲存在 Firebase / Google Cloud、Apple、17TRACK 或上述第三方服務中。Firebase Cloud Functions 目前部署於 <code>asia-east1</code> 區域。由於雲端基礎設施可能位於不同國家或地區，您的資料可能會被跨境傳輸、處理或儲存。</p>
 
-      <p class="page-meta">回到 <a href="/studioweb/packagetracker/">取貨吧產品頁</a></p>
+      <h2>五、資料保留與帳號刪除</h2>
+      <p>我們僅在提供服務所需期間保留資料。您可以隨時在 App 內的「<strong>設定 → 帳號設定 → 刪除帳號</strong>」直接刪除帳號與所有雲端同步資料，或來信至下方客服信箱申請存取、更正或刪除資料。</p>
+      <p>收到刪除請求並完成身分驗證後，我們會刪除帳號資料、包裹紀錄、待出貨清單、常用取貨地點、頭像與推播 token。部分交易或安全稽核紀錄可能因法令或防範濫用需求而於法定期間內受限保存。</p>
+
+      <h2>六、兒童隱私與政策更新</h2>
+      <p>本 App 並非專為兒童設計，我們不會刻意收集兒童個人資料。若本政策有重大更新，將透過 App、商店頁面或本網址公告。</p>
+
+      <h2>七、聯絡我們</h2>
+      <p>對取貨吧的隱私權、資料使用或刪除請求有任何問題，請聯絡：<a href="mailto:support@kennicraft.com?subject=%5BPickup%5D%20Privacy%20Inquiry">support@kennicraft.com</a></p>
+
+      <hr id="english">
+
+      <h1>Pickup Privacy Policy</h1>
+      <p class="page-meta">Applies to: Pickup (iOS / Android) by Kennicraft · Last updated: December 6, 2026</p>
+
+      <p>Thank you for using <strong>Pickup</strong>, developed and maintained by Kennicraft. We value your privacy and want to clearly explain how the app processes data to provide package tracking, cross-device sync, AI screenshot scanning, push notifications, subscription entitlements, diagnostics, and product improvements.</p>
+      <p>We do not sell your personal data and do not use your data for third-party advertising tracking. The data described below is processed strictly to deliver app functionality, maintain reliability, and provide user support.</p>
+
+      <h2>1. Data We Collect or Process</h2>
+      <ol>
+        <li>
+          <strong>Account and Sign-In Data (Apple Sign-In / Google Sign-In)</strong>
+          <ul>
+            <li>When you sign in with Apple or Google, we use Firebase Authentication to create and manage your account.</li>
+            <li>When you sign in with Google, Pickup only requests basic identity information (email address, display name, and profile photo via <code>openid</code>, <code>email</code>, and <code>profile</code> scopes) solely to authenticate your account and sync your tracked packages across devices. Google user data is never sold or shared with third parties for advertising.</li>
+            <li>We may process your Firebase user ID, sign-in provider identifier, email address, display name or avatar URL, account timestamps, device locale, app version, and OS version (iOS / Android).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Package and Pickup Data</strong>
+          <ul>
+            <li>To provide package tracking and cross-device sync, we store package details you add or edit, including tracking numbers, carriers, delivery status, tracking events, pickup codes, store names, pickup locations or addresses, labels, shopping platforms, payment methods, amounts, notes, saved locations, and pre-shipment items.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>AI Screenshot Scanning Data</strong>
+          <ul>
+            <li>When you actively use AI screenshot scanning, the selected image is sent to our Firebase Cloud Function and forwarded to the Google Gemini API for text and tracking-number extraction.</li>
+            <li>We do not intentionally store original screenshots in Firebase Firestore or Firebase Storage. Recognition results and quota counters may be linked to your account to operate the feature and manage limits.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Logistics Tracking Data</strong>
+          <ul>
+            <li>To check shipment progress, we send tracking numbers and carrier codes to third-party logistics tracking providers (such as 17TRACK) and supported carrier endpoints (such as Shopee SPX or FamilyMart). We do not intentionally send your email, name, notes, or payment details to these providers.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Push Notification and Device Data</strong>
+          <ul>
+            <li>If you enable notifications, we use Firebase Cloud Messaging (FCM) and Apple Push Notification service (APNs), storing push tokens, device identifiers, notification preferences, and delivery logs for arrival alerts, daily reminders, and troubleshooting.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Subscription and Purchase Data</strong>
+          <ul>
+            <li>In-app purchases and subscriptions are processed by the Apple App Store or Google Play. We never receive your credit card number or full payment details. We store necessary entitlement metadata (product ID, subscription state, transaction identifier, purchase date, amount, and currency) to verify and restore Pro access across platforms.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Analytics and Diagnostics</strong>
+          <ul>
+            <li>We use Firebase Analytics and Firebase Crashlytics to understand feature usage and fix crashes. These telemetry events do not include original screenshot images.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Avatar and Support Data</strong>
+          <ul>
+            <li>If you upload an avatar, it is stored in Firebase Storage. If you email us for support, your message and email address are used solely to respond to your request.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2>2. How We Use Data</h2>
+      <ul>
+        <li>Provide sign-in, account management, and cross-device synchronization.</li>
+        <li>Display shipment status, delivery events, pickup reminders, and push alerts.</li>
+        <li>Provide AI screenshot recognition, tracking-number parsing, and quota management.</li>
+        <li>Verify subscriptions and restore in-app purchase entitlements.</li>
+        <li>Improve reliability, troubleshoot bugs, prevent abuse, and respond to support or deletion requests.</li>
+      </ul>
+
+      <h2>3. Third-Party Services</h2>
+      <ul>
+        <li>Apple Sign In, Apple StoreKit / App Store Server API, APNs</li>
+        <li>Google Sign-In, Google Play Billing</li>
+        <li>Firebase (Authentication, Firestore, Cloud Functions, Storage, Cloud Messaging, Remote Config, Analytics, Crashlytics)</li>
+        <li>Google Gemini API</li>
+        <li>17TRACK and supported carrier/platform tracking endpoints</li>
+      </ul>
+
+      <h2>4. Storage and International Transfers</h2>
+      <p>Your data may be stored or processed by Firebase / Google Cloud, Apple, 17TRACK, and the third-party services listed above. Our Cloud Functions are deployed in the <code>asia-east1</code> region. Because cloud infrastructure may operate globally, data may be transferred and processed internationally.</p>
+
+      <h2>5. Data Retention and Account Deletion</h2>
+      <p>We retain data only as long as needed to provide the service. You may delete your account and all synced cloud data directly inside the app under <strong>Settings → Account → Delete Account</strong>, or contact us below to request access, correction, or deletion.</p>
+      <p>Upon verifying your request, we delete account records, packages, pre-shipment lists, saved pickup locations, avatars, and push tokens. Limited transaction or security audit logs may be retained where required by law or to prevent abuse.</p>
+
+      <h2>6. Children's Privacy &amp; Policy Updates</h2>
+      <p>Pickup is not directed to children and we do not knowingly collect personal data from children. Material updates to this policy will be posted on this page, in the app, or on store listings.</p>
+
+      <h2>7. Contact Us</h2>
+      <p>For privacy questions, data access, or deletion requests, please contact: <a href="mailto:support@kennicraft.com?subject=%5BPickup%5D%20Privacy%20Inquiry">support@kennicraft.com</a></p>
+
+      <p class="page-meta">回到 <a href="/packagetracker/">取貨吧產品頁</a></p>
     </article>
   </div>
   <Fragment slot="footer">
@@ -46,37 +216,37 @@ import Base from "../../layouts/Base.astro";
           <div class="footer-group">
             <h2>Products</h2>
             <ul>
-              <li><a href="/studioweb/mish/">Mish 讀書筆記</a></li>
-              <li><a href="/studioweb/packagetracker/">取貨吧 包裹追蹤</a></li>
-              <li><a href="/studioweb/findtoilet/">找廁所 公廁地圖</a></li>
+              <li><a href="/mish/">Mish 讀書筆記</a></li>
+              <li><a href="/packagetracker/">取貨吧 包裹追蹤</a></li>
+              <li><a href="/findtoilet/">找廁所 公廁地圖</a></li>
             </ul>
           </div>
           <div class="footer-group">
             <h2>Privacy</h2>
             <ul>
-              <li><a href="/studioweb/privacy/">隱私政策總覽</a></li>
-              <li><a href="/studioweb/privacy/website/">網站隱私說明</a></li>
-              <li><a href="/studioweb/privacy/mish/">Mish</a></li>
-              <li><a href="/studioweb/privacy/find-toilet/">找廁所</a></li>
+              <li><a href="/privacy/">隱私政策總覽</a></li>
+              <li><a href="/privacy/website/">網站隱私說明</a></li>
+              <li><a href="/privacy/mish/">Mish</a></li>
+              <li><a href="/privacy/find-toilet/">找廁所</a></li>
             </ul>
           </div>
           <div class="footer-group">
-            <h2>Studio</h2>
+            <h2>Kennicraft</h2>
             <ul>
-              <li><a href="/studioweb/about/">關於 Kenny Studio</a></li>
-              <li><a href="/studioweb/contact/">聯絡與支援</a></li>
+              <li><a href="/about/">關於 Kennicraft</a></li>
+              <li><a href="/contact/">聯絡與支援</a></li>
             </ul>
           </div>
           <div class="footer-group">
             <h2>Guide</h2>
             <ul>
-              <li><a href="/studioweb/guide/">全部文章</a></li>
+              <li><a href="/guide/">全部文章</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-meta">
-          <span>&copy; 2026 Kenny Studio</span>
-          <span>臺灣臺北 · 一人工作室</span>
+          <span>&copy; 2026 Kennicraft</span>
+          <span>臺灣臺北 · 獨立產品開發</span>
         </div>
       </div>
     </footer>
