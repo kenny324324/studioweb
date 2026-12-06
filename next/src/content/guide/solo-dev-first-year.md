@@ -131,7 +131,7 @@ label: "DEV LOG"
 
 ---
 
-<p class="page-meta">謝謝你讀到這裡。如果你正在考慮同樣的路、或正在走、或有類似的反思想分享，寫信給我：<a href="mailto:kenny4work324@gmail.com">kenny4work324@gmail.com</a>。一人工作室最缺的就是同路人的對話。</p>
+<p class="page-meta">謝謝你讀到這裡。如果你正在考慮同樣的路、或正在走、或有類似的反思想分享，寫信給我：<a href="mailto:hi@kennicraft.com">hi@kennicraft.com</a>。一人工作室最缺的就是同路人的對話。</p>
 
 ## 延伸閱讀
 
