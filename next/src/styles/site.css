@@ -1,8 +1,9 @@
 /* ==========================================================================
    Kennicraft — shared design foundation (方向 B)
    規範來源：Files/LandingPage-Design-System-HIG.md v1.4
-   字型：Sentient（展示標題／品牌字標，預設 Regular 400）＋ Satoshi（UI／內文，
-   預設 Medium 500），中文採瀏覽器／OS 自適應系統字體（見 assets/fonts/brand-fonts.css）。
+   字型：中英標題與 UI 一律無襯線 Satoshi（標題 Bold 700、內文 Medium 500）
+   搭配瀏覽器自適應系統中文；Sentient（Regular 400）僅用於純英文品牌字標
+   （見 assets/fonts/brand-fonts.css）。
    ========================================================================== */
 
 /* ---------- Tokens ---------- */
@@ -12,10 +13,14 @@
   /* Fonts（主定義見 /assets/fonts/brand-fonts.css；此處補齊預設後備） */
   --font-system-cjk: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Satoshi", var(--font-system-cjk);
-  --font-display: "Sentient", var(--font-system-cjk);
-  --font-display-product: var(--font-display);
-  --font-weight-display: 600; /* Sentient 鎖定 Regular 400；中文標題呈現 Semibold 600 */
+  --font-heading: var(--font-sans);
+  --font-display: var(--font-heading);
+  --font-display-product: var(--font-heading);
+  --font-brand: "Sentient", ui-serif, Georgia, serif;
+  --font-weight-heading: 700; /* Satoshi Bold 700 + 系統中文最粗字重 */
+  --font-weight-display: 700;
   --font-weight-sans: 500;    /* Satoshi Medium 500 + 中文 Medium 500 */
+  --font-weight-brand: 400;   /* Sentient Regular 400（純英文品牌字標專用） */
   --font-mono: ui-monospace, "SFMono-Regular", "SF Mono",
                Menlo, Monaco, Consolas, monospace;
 
@@ -211,8 +216,8 @@ a:hover { text-decoration-thickness: 2px; }
   padding-block: var(--space-2);
 }
 .brand {
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-display);
+  font-family: var(--font-brand);
+  font-weight: var(--font-weight-brand);
   font-size: 1.25rem;
   letter-spacing: -0.02em;
   color: var(--text-primary);

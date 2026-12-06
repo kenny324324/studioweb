@@ -1,18 +1,16 @@
 /* ==========================================================================
    Kennicraft Brand Typography — Web Font Faces & Tokens
    --------------------------------------------------------------------------
-   - Display / Wordmark : Sentient — locked to official Regular (400) across
-                          font-weight 400–600 so headings get crisp CJK
-                          Semibold (600) while Latin stays exact Sentient R.
-   - UI / Nav / Body    : Satoshi  (Variable, wght 300–900, normal & italic)
-                          Default weight: Medium (500)
-   - CJK Fallback       : Pure browser/OS adaptive system UI stack
-                          (`system-ui, -apple-system, BlinkMacSystemFont, sans-serif`)
-                          — avoids Office-installed single-weight Microsoft
-                          JhengHei hijacking macOS CJK weights, and never
-                          self-hosts PingFang files.
-   - License            : ITF Free Font License (FFL) v2.0
-                          See ../license/ITF-FFL-2.0.txt
+   - Bilingual / CJK Headings & UI : Satoshi (Variable, wght 300–900)
+       · Headings (h1–h4) : Bold (700) — crisp hierarchy over Medium body
+       · UI / Nav / Body  : Medium (500) — brand default weight for Satoshi
+   - Pure-English Brand Wordmark   : Sentient (Regular 400)
+       · Reserved strictly for standalone pure-Latin brand wordmarks and
+         pure-English editorial display (never mixed inline with CJK).
+   - CJK Fallback                  : Pure OS/browser adaptive system UI
+       (`system-ui, -apple-system, BlinkMacSystemFont, sans-serif`)
+   - License                       : ITF Free Font License (FFL) v2.0
+                                     See ../license/ITF-FFL-2.0.txt
    ========================================================================== */
 
 @font-face {
@@ -33,13 +31,11 @@
   font-display: swap;
 }
 
-/* Sentient Regular locked for 400–600: Latin stays exact Regular (400),
-   while CJK fallback renders at 500 (Medium) / 600 (Semibold) on headings. */
 @font-face {
   font-family: "Sentient";
   src: url("./fonts/Sentient-Regular.woff2") format("woff2"),
        url("./fonts/Sentient-Regular.woff") format("woff");
-  font-weight: 400 600;
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -48,7 +44,7 @@
   font-family: "Sentient";
   src: url("./fonts/Sentient-Italic.woff2") format("woff2"),
        url("./fonts/Sentient-Italic.woff") format("woff");
-  font-weight: 400 600;
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
@@ -57,7 +53,7 @@
   font-family: "Sentient";
   src: url("./fonts/Sentient-Bold.woff2") format("woff2"),
        url("./fonts/Sentient-Bold.woff") format("woff");
-  font-weight: 700 900;
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -66,25 +62,29 @@
   font-family: "Sentient";
   src: url("./fonts/Sentient-BoldItalic.woff2") format("woff2"),
        url("./fonts/Sentient-BoldItalic.woff") format("woff");
-  font-weight: 700 900;
+  font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
 
 :root {
-  /* Browser/OS-adaptive CJK fallback (macOS/iOS → PingFang TC via system cascade,
-     Windows → Microsoft JhengHei, Android/Linux → Noto Sans CJK) */
+  /* Pure OS/browser-adaptive CJK fallback */
   --font-system-cjk: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Brand pairing: Sentient Regular (Latin) + CJK Semibold (600) for display headings;
-     Satoshi Medium (500) + CJK Medium (500) for UI, nav & body */
-  --font-display: "Sentient", var(--font-system-cjk);
+  /* Bilingual / CJK UI, body, and headings (Satoshi + native system CJK) */
   --font-sans: "Satoshi", var(--font-system-cjk);
-  --font-weight-display: 600; /* Sentient locked to Regular (400); CJK renders Semibold (600) */
-  --font-weight-sans: 500;    /* Satoshi Medium (500) + CJK Medium (500) */
+  --font-heading: var(--font-sans);
+  --font-display: var(--font-heading);
 
-  /* Optional editorial serif stack */
-  --font-serif: "Sentient", ui-serif, Georgia, serif;
+  /* Pure-English brand wordmark & pure-Latin editorial serif (never mixed with CJK) */
+  --font-brand: "Sentient", ui-serif, Georgia, serif;
+  --font-serif: var(--font-brand);
+
+  /* Brand default weights */
+  --font-weight-sans: 500;    /* Satoshi Medium — default UI & body */
+  --font-weight-heading: 700; /* Satoshi Bold — headings bolder than body */
+  --font-weight-display: 700; /* Alias for headings */
+  --font-weight-brand: 400;   /* Sentient Regular — pure-English wordmark */
 
   /* Monospace stack */
   --font-mono: ui-monospace, "SFMono-Regular", "SF Mono",
