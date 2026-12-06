@@ -38,7 +38,7 @@
   --text-caption: 0.8125rem;
   --text-eyebrow: 0.75rem;
 
-  /* Neutral color (light theme) */
+  /* 保留原中性色與預設主色（未刪除）
   --canvas: #F7F7F5;
   --surface: #FFFFFF;
   --surface-subtle: #F1F1EF;
@@ -51,12 +51,30 @@
   --success: #147A4B;
   --warning: #8A5800;
   --error: #B42318;
-
-  /* Product accent（預設 = 品牌連結色；產品頁以 data-theme 覆寫） */
   --accent: #0062CC;
   --accent-contrast: #FFFFFF;
   --accent-soft: #E8F0FB;
-  --focus-ring: var(--link);
+  */
+
+  /* Neutral color — 與 me.kennicraft.com（CV）完全統一 */
+  --canvas: #f8f8f6;
+  --surface: #f4f4f0;
+  --surface-subtle: #ededea;
+  --text-primary: #1f1f1e;
+  --text-secondary: #5f5f5b;
+  --text-tertiary: #6b6b66;
+  --divider: #e4e4df;
+  --border-strong: #cfcfc9;
+  --link: #594236;
+  --success: #2f7d63;
+  --warning: #8f5f00;
+  --error: #a4262c;
+
+  /* Brand accent — 深焙摩卡 + 霧冰藍字（呼應 Logo；產品頁以 data-theme 覆寫） */
+  --accent: #594236;
+  --accent-contrast: #ccdde2;
+  --accent-soft: #efebe8;
+  --focus-ring: var(--accent);
 
   /* Spacing */
   --space-1: 4px;  --space-2: 8px;   --space-3: 12px; --space-4: 16px;
@@ -90,10 +108,12 @@
 @media (min-width: 768px)  { :root { --gutter: 32px; } }
 @media (min-width: 1024px) { :root { --gutter: 48px; } }
 
-/* 產品主題（每頁單一 accent） */
+/* 產品主題（每頁單一 accent；產品頁維持白卡以凸顯各自背景色） */
 [data-theme="mish"] {
   --canvas: #FBF7EF;
+  --surface: #FFFFFF;
   --text-primary: #3B312C;
+  --link: #6F4524;
   --accent: #6F4524;
   --accent-contrast: #FFFFFF;
   --accent-soft: #F1E3D2;
@@ -101,10 +121,20 @@
 }
 [data-theme="pickup"] {
   --canvas: #FAF8F5;
+  --surface: #FFFFFF;
+  --link: #7A3E0C;
   --accent: #7A3E0C;
   --accent-contrast: #FFFFFF;
   --accent-soft: #F4E4D5;
   --focus-ring: #7A3E0C;
+}
+[data-theme="toilet"] {
+  --surface: #FFFFFF;
+  --link: #0062CC;
+  --accent: #0062CC;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: #E8F0FB;
+  --focus-ring: #0062CC;
 }
 
 /* ---------- Reset ---------- */
