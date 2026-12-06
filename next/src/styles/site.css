@@ -70,9 +70,9 @@
   --warning: #8f5f00;
   --error: #a4262c;
 
-  /* Brand accent — 深焙摩卡 + 霧冰藍字（呼應 Logo；產品頁以 data-theme 覆寫） */
+  /* Brand accent — 深焙摩卡（按鈕字用純白中性色；產品頁以 data-theme 覆寫） */
   --accent: #594236;
-  --accent-contrast: #ccdde2;
+  --accent-contrast: #FFFFFF;
   --accent-soft: #efebe8;
   --focus-ring: var(--accent);
 
