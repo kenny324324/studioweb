@@ -33,36 +33,18 @@
 
 @font-face {
   font-family: "Sentient";
-  src: url("./fonts/Sentient-Regular.woff2") format("woff2"),
-       url("./fonts/Sentient-Regular.woff") format("woff");
-  font-weight: 400;
+  src: url("./fonts/Sentient-Variable.woff2") format("woff2"),
+       url("./fonts/Sentient-Variable.woff") format("woff");
+  font-weight: 200 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Sentient";
-  src: url("./fonts/Sentient-Italic.woff2") format("woff2"),
-       url("./fonts/Sentient-Italic.woff") format("woff");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Sentient";
-  src: url("./fonts/Sentient-Bold.woff2") format("woff2"),
-       url("./fonts/Sentient-Bold.woff") format("woff");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Sentient";
-  src: url("./fonts/Sentient-BoldItalic.woff2") format("woff2"),
-       url("./fonts/Sentient-BoldItalic.woff") format("woff");
-  font-weight: 700;
+  src: url("./fonts/Sentient-VariableItalic.woff2") format("woff2"),
+       url("./fonts/Sentient-VariableItalic.woff") format("woff");
+  font-weight: 200 700;
   font-style: italic;
   font-display: swap;
 }
@@ -92,7 +74,7 @@
   --font-weight-sans: 500;    /* Satoshi Medium — default UI & body */
   --font-weight-heading: 700; /* Satoshi Bold — headings bolder than body */
   --font-weight-display: 700; /* Alias for headings */
-  --font-weight-brand: 400;   /* Sentient Regular — pure-English wordmark */
+  --font-weight-brand: 500;   /* Sentient Medium — pure-English wordmark */
 
   /* Monospace stack — Goeist Mono aligned with CV */
   --font-mono: "Goeist Mono", ui-monospace, "SF Mono",

@@ -20,7 +20,7 @@
   --font-weight-heading: 700; /* Satoshi Bold 700 + 系統中文最粗字重 */
   --font-weight-display: 700;
   --font-weight-sans: 500;    /* Satoshi Medium 500 + 中文 Medium 500 */
-  --font-weight-brand: 400;   /* Sentient Regular 400（純英文品牌字標專用） */
+  --font-weight-brand: 500;   /* Sentient Medium 500（純英文品牌字標專用） */
   --font-mono: "Goeist Mono", ui-monospace, "SF Mono",
                Menlo, Monaco, Consolas, monospace;
 
