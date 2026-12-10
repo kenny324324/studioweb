@@ -67,6 +67,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Goeist Mono";
+  src: url("./fonts/GoeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Pure OS/browser-adaptive CJK fallback */
   --font-system-cjk: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -86,7 +94,7 @@
   --font-weight-display: 700; /* Alias for headings */
   --font-weight-brand: 400;   /* Sentient Regular — pure-English wordmark */
 
-  /* Monospace stack */
-  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono",
+  /* Monospace stack — Goeist Mono aligned with CV */
+  --font-mono: "Goeist Mono", ui-monospace, "SF Mono",
                Menlo, Monaco, Consolas, monospace;
 }

@@ -22,6 +22,8 @@ import tempfile
 import filecmp
 from collections import defaultdict
 from datetime import date
+from urllib.parse import quote, urlsplit, urlunsplit
+from xml.sax.saxutils import escape
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.join(SCRIPT_DIR, '..')
@@ -699,8 +701,14 @@ def generate_sitemap(cities_data):
     """
     urls = []
 
+    def sitemap_loc(loc):
+        """Percent-encode URL path characters and XML-escape the value."""
+        parts = urlsplit(loc)
+        path = quote(parts.path, safe="/:@-._~!$&'()*+,;=")
+        return escape(urlunsplit((parts.scheme, parts.netloc, path, parts.query, '')))
+
     def entry(loc, lastmod, freq, pri):
-        e = f'    <url>\n        <loc>{loc}</loc>\n        <lastmod>{lastmod}</lastmod>'
+        e = f'    <url>\n        <loc>{sitemap_loc(loc)}</loc>\n        <lastmod>{lastmod}</lastmod>'
         if freq:
             e += f'\n        <changefreq>{freq}</changefreq>'
         e += f'\n        <priority>{pri}</priority>\n    </url>'

@@ -8,7 +8,7 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   /* Fonts（主定義見 /assets/fonts/brand-fonts.css；此處補齊預設後備） */
   --font-system-cjk: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -21,7 +21,7 @@
   --font-weight-display: 700;
   --font-weight-sans: 500;    /* Satoshi Medium 500 + 中文 Medium 500 */
   --font-weight-brand: 400;   /* Sentient Regular 400（純英文品牌字標專用） */
-  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono",
+  --font-mono: "Goeist Mono", ui-monospace, "SF Mono",
                Menlo, Monaco, Consolas, monospace;
 
   /* Type scale */
@@ -61,8 +61,11 @@
   --surface: #f4f4f0;
   --surface-subtle: #ededea;
   --text-primary: #1f1f1e;
+  --text-strong: #3b3b39;
   --text-secondary: #5f5f5b;
   --text-tertiary: #6b6b66;
+  --text-muted: #b1b1ab;
+  --fill: rgba(31, 31, 30, 0.07);
   --divider: #e4e4df;
   --border-strong: #cfcfc9;
   --link: #594236;
@@ -76,17 +79,22 @@
   --accent-soft: #efebe8;
   --focus-ring: var(--accent);
 
+  /* Secondary accent — 杏橘（對齊 CV） */
+  --secondary: #e37434;
+  --secondary-strong: #9a4317;
+  --secondary-soft: #ffe8db;
+
   /* Spacing */
   --space-1: 4px;  --space-2: 8px;   --space-3: 12px; --space-4: 16px;
   --space-6: 24px; --space-8: 32px;  --space-12: 48px; --space-16: 64px;
   --space-20: 80px; --space-24: 96px; --space-28: 112px; --space-32: 128px;
 
-  /* Radius */
+  /* Radius — 卡片與區塊表面統一 20px（對齊 CV surface-card） */
   --radius-sm: 10px; --radius-md: 16px; --radius-lg: 20px;
   --radius-xl: 28px; --radius-pill: 999px;
   --radius-chip: var(--radius-sm);
   --radius-control: var(--radius-md);
-  --radius-surface: var(--radius-md);
+  --radius-surface: var(--radius-lg);
   --radius-card: var(--radius-lg);
   --radius-hero-visual: var(--radius-xl);
   --radius-primary-cta: var(--radius-pill);
@@ -108,33 +116,88 @@
 @media (min-width: 768px)  { :root { --gutter: 32px; } }
 @media (min-width: 1024px) { :root { --gutter: 48px; } }
 
-/* 產品主題（每頁單一 accent；產品頁維持白卡以凸顯各自背景色） */
+/* 產品主題（統一沿用 CV 中性底色與卡片色，避免頁面偏黃；僅覆寫各產品 accent） */
 [data-theme="mish"] {
-  --canvas: #FBF7EF;
-  --surface: #FFFFFF;
-  --text-primary: #3B312C;
   --link: #6F4524;
   --accent: #6F4524;
   --accent-contrast: #FFFFFF;
-  --accent-soft: #F1E3D2;
+  --accent-soft: #efe7df;
   --focus-ring: #6F4524;
 }
 [data-theme="pickup"] {
-  --canvas: #FAF8F5;
-  --surface: #FFFFFF;
   --link: #7A3E0C;
   --accent: #7A3E0C;
   --accent-contrast: #FFFFFF;
-  --accent-soft: #F4E4D5;
+  --accent-soft: #f2e6dc;
   --focus-ring: #7A3E0C;
 }
 [data-theme="toilet"] {
-  --surface: #FFFFFF;
   --link: #0062CC;
   --accent: #0062CC;
   --accent-contrast: #FFFFFF;
   --accent-soft: #E8F0FB;
   --focus-ring: #0062CC;
+}
+
+/* 深色模式 — 與 me.kennicraft.com（CV）完全統一（跟隨系統 prefers-color-scheme） */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #171717;
+    --surface: #1f1f1e;
+    --surface-subtle: #232322;
+    --text-primary: #f8f8f6;
+    --text-strong: #dcdcd8;
+    --text-secondary: #a8a8a3;
+    --text-tertiary: #8e8e89;
+    --text-muted: #5c5c58;
+    --fill: rgba(248, 248, 246, 0.08);
+    --divider: #2a2a29;
+    --border-strong: #3a3a38;
+    --link: #ccdde2;
+    --success: #6cc4a4;
+    --warning: #ffc570;
+    --error: #f08a8f;
+
+    /* 深色品牌主色 — 霧冰藍 + 霧鋼藍透明底（按鈕配純中性深墨黑字） */
+    --accent: #ccdde2;
+    --accent-contrast: #171717;
+    --accent-soft: #93a3bc24;
+    --focus-ring: var(--accent);
+
+    /* 深色輔助色 — 杏橘 */
+    --secondary: #f0955e;
+    --secondary-strong: #f6b48a;
+    --secondary-soft: rgba(240, 149, 94, 0.14);
+  }
+
+  [data-theme="mish"] {
+    --link: #d4a57c;
+    --accent: #d4a57c;
+    --accent-contrast: #171717;
+    --accent-soft: rgba(212, 165, 124, 0.16);
+    --focus-ring: #d4a57c;
+  }
+  [data-theme="pickup"] {
+    --link: #e5a066;
+    --accent: #e5a066;
+    --accent-contrast: #171717;
+    --accent-soft: rgba(229, 160, 102, 0.16);
+    --focus-ring: #e5a066;
+  }
+  [data-theme="toilet"] {
+    --link: #6aa9ff;
+    --accent: #6aa9ff;
+    --accent-contrast: #171717;
+    --accent-soft: rgba(106, 169, 255, 0.16);
+    --focus-ring: #6aa9ff;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--accent) 88%, #fff);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+  }
 }
 
 /* ---------- Reset ---------- */
@@ -164,9 +227,10 @@ body {
 
 img, picture, svg, video { display: block; max-width: 100%; height: auto; }
 
-h1, h2, h3, h4 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: var(--font-weight-display);
+  letter-spacing: -0.02em;
   line-height: 1.2;
   overflow-wrap: break-word;
 }
@@ -181,7 +245,10 @@ a:hover { text-decoration-thickness: 2px; }
   border-radius: 4px;
 }
 
-::selection { background: var(--accent-soft); }
+::selection {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--text-primary);
+}
 
 /* ---------- Utilities ---------- */
 .container-shell,
@@ -845,6 +912,9 @@ a.chip { transition: border-color var(--duration-control) var(--ease-out-strong)
    MPA View Transitions：支援的瀏覽器（Chrome/Edge 126+、Safari 18.2+）
    在頁面切換與返回時淡入淡出；不支援的瀏覽器維持一般跳轉。 */
 @view-transition { navigation: auto; }
+::view-transition {
+  background: var(--canvas);
+}
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: var(--duration-section);
@@ -867,7 +937,10 @@ a.chip { transition: border-color var(--duration-control) var(--ease-out-strong)
 }
 
 @media (prefers-contrast: more) {
-  :root { --divider: #6E6E73; --text-secondary: #3A3A3C; --text-tertiary: #515154; }
+  :root { --divider: #8c8c85; --text-secondary: #3b3b39; --text-tertiary: #4f4f4b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --divider: #5c5c58; --text-secondary: #dcdcd8; --text-tertiary: #c4c4be; }
+  }
   .btn-outline { border-width: 2px; }
 }
 

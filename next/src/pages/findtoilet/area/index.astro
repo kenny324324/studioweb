@@ -56,34 +56,62 @@ const breadcrumbLd = {
     <script is:inline src="/assets/ads-config.js" defer></script>
     <script is:inline src="/assets/ads.js" defer></script>
     <link rel="icon" type="image/png" href="/assets/findtoilet/icon-160.png" />
+    <meta name="theme-color" content="#f8f8f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
     <link rel="stylesheet" href="/assets/fonts/brand-fonts.css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=swap" />
 
     <style is:inline>
-        :root { --blue: #3D87F5; }
+        :root {
+            color-scheme: light dark;
+            --canvas: #f8f8f6;
+            --surface: #f4f4f0;
+            --text-primary: #1f1f1e;
+            --text-secondary: #5f5f5b;
+            --text-tertiary: #6b6b66;
+            --divider: #e4e4df;
+            --border-strong: #cfcfc9;
+            --blue: #0062CC;
+            --on-blue: #ffffff;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #171717;
+                --surface: #1f1f1e;
+                --text-primary: #f8f8f6;
+                --text-secondary: #a8a8a3;
+                --text-tertiary: #8e8e89;
+                --divider: #2a2a29;
+                --border-strong: #3a3a38;
+                --blue: #6aa9ff;
+                --on-blue: #171717;
+            }
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: var(--font-sans); font-weight: var(--font-weight-sans); font-synthesis: none; line-height: 1.6; color: #1a1a1a; background: #f8f9fa; }
+        body { font-family: var(--font-sans); font-weight: var(--font-weight-sans); font-synthesis: none; line-height: 1.6; color: var(--text-primary); background: var(--canvas); -webkit-font-smoothing: antialiased; }
+        ::selection { background: color-mix(in srgb, var(--blue) 25%, transparent); color: var(--text-primary); }
         .mi { font-family: 'Material Symbols Rounded'; font-size: 20px; vertical-align: -4px; }
         .container { max-width: 800px; margin: 0 auto; padding: 0 1.25rem; }
-        nav { padding: 1rem 0; font-size: 0.85rem; color: #888; }
+        nav { padding: 1rem 0; font-size: 0.85rem; color: var(--text-tertiary); }
         nav a { color: var(--blue); text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
         .hero { padding: 2rem 0 1.5rem; }
-        .hero h1 { font-family: var(--font-display); font-size: 1.75rem; font-weight: var(--font-weight-display); margin-bottom: 0.5rem; }
-        .hero p { color: #555; }
+        .hero h1 { font-family: var(--font-display); font-size: 1.75rem; font-weight: var(--font-weight-display); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+        .hero p { color: var(--text-secondary); }
         .district-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
-        .district-card { display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 1rem; background: #fff; border-radius: 10px; text-decoration: none; color: #1a1a1a; box-shadow: 0 1px 3px rgba(0,0,0,0.06); transition: box-shadow 0.2s; }
-        .district-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+        .district-card { display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 1rem; background: var(--surface); border: 1px solid var(--divider); border-radius: 20px; text-decoration: none; color: var(--text-primary); transition: border-color 0.2s; }
+        .district-card:hover { border-color: var(--border-strong); }
         .district-name { font-weight: 500; }
-        .district-count { font-size: 0.8rem; color: #888; }
+        .district-count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.8rem; color: var(--text-tertiary); }
         .ad-slot { margin: 1.5rem 0; min-height: 90px; }
-        footer { padding: 2rem 0; margin-top: 2rem; border-top: 1px solid #e5e5e5; text-align: center; font-size: 0.8rem; color: #888; }
+        footer { padding: 2rem 0; margin-top: 2rem; border-top: 1px solid var(--divider); text-align: center; font-size: 0.8rem; color: var(--text-tertiary); }
         footer a { color: var(--blue); text-decoration: none; }
-        .app-banner { background: #fff; padding: 0.6rem 1rem; display: flex; align-items: center; gap: 0.75rem; border-bottom: 1px solid #eee; }
+        .app-banner { background: var(--surface); padding: 0.6rem 1rem; display: flex; align-items: center; gap: 0.75rem; border-bottom: 1px solid var(--divider); }
         .app-banner img { width: 36px; height: 36px; border-radius: 8px; }
         .app-banner-text { flex: 1; }
-        .app-banner-name { font-weight: 600; font-size: 0.85rem; }
-        .app-banner-desc { font-size: 0.7rem; color: #888; }
-        .app-banner-btn { padding: 0.35rem 0.75rem; background: var(--blue); color: #fff; border-radius: 999px; font-size: 0.75rem; font-weight: 600; text-decoration: none; }
+        .app-banner-name { font-weight: 600; font-size: 0.85rem; color: var(--text-primary); }
+        .app-banner-desc { font-size: 0.7rem; color: var(--text-tertiary); }
+        .app-banner-btn { padding: 0.35rem 0.75rem; background: var(--blue); color: var(--on-blue); border-radius: 999px; font-size: 0.75rem; font-weight: 600; text-decoration: none; }
     </style>
 </head>
 <body>
