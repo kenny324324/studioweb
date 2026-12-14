@@ -22,7 +22,7 @@
     </url>
     <url>
         <loc>https://kennicraft.com/findtoilet/map/</loc>
-        <lastmod>2026-07-19</lastmod>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -63,13 +63,28 @@
     </url>
     <url>
         <loc>https://kennicraft.com/guide/</loc>
-        <lastmod>2026-07-19</lastmod>
-        <priority>0.6</priority>
+        <lastmod>2026-12-14</lastmod>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://kennicraft.com/guide/taipei-station-toilet/</loc>
-        <lastmod>2026-04-24</lastmod>
-        <priority>0.6</priority>
+        <lastmod>2026-12-14</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/xinyi-ximen-toilet/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/banqiao-station-toilet/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/convenience-store-package-tracking/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://kennicraft.com/guide/kids-family-toilet/</loc>

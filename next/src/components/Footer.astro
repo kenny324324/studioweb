@@ -1,0 +1,51 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-bg border-t border-line py-12 mt-20">
+  <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-line">
+      <div>
+        <h3 class="font-mono text-[12px] font-[500] uppercase tracking-[0.06em] text-fg-4 mb-3">Products</h3>
+        <ul class="space-y-2 text-[14px] text-fg-3 list-none p-0">
+          <li><a href="/mish/" class="no-underline text-fg-3 hover:text-primary transition-colors">Mish 讀書筆記</a></li>
+          <li><a href="/packagetracker/" class="no-underline text-fg-3 hover:text-primary transition-colors">取貨吧 包裹追蹤</a></li>
+          <li><a href="/findtoilet/" class="no-underline text-fg-3 hover:text-primary transition-colors">找廁所 公廁地圖</a></li>
+          <li><a href="/findtoilet/map/" class="no-underline text-fg-3 hover:text-primary transition-colors">找廁所 網頁版地圖</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-mono text-[12px] font-[500] uppercase tracking-[0.06em] text-fg-4 mb-3">Guide</h3>
+        <ul class="space-y-2 text-[14px] text-fg-3 list-none p-0">
+          <li><a href="/guide/" class="no-underline text-fg-3 hover:text-primary transition-colors">全部文章</a></li>
+          <li><a href="/guide/taipei-station-toilet/" class="no-underline text-fg-3 hover:text-primary transition-colors">台北車站找廁所攻略</a></li>
+          <li><a href="/guide/xinyi-ximen-toilet/" class="no-underline text-fg-3 hover:text-primary transition-colors">信義區與西門町廁所攻略</a></li>
+          <li><a href="/guide/convenience-store-package-tracking/" class="no-underline text-fg-3 hover:text-primary transition-colors">超商包裹查詢與期限整理</a></li>
+          <li><a href="/guide/solo-dev-first-year/" class="no-underline text-fg-3 hover:text-primary transition-colors">獨立開發一年心得</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-mono text-[12px] font-[500] uppercase tracking-[0.06em] text-fg-4 mb-3">Studio</h3>
+        <ul class="space-y-2 text-[14px] text-fg-3 list-none p-0">
+          <li><a href="/about/" class="no-underline text-fg-3 hover:text-primary transition-colors">關於 Kennicraft</a></li>
+          <li><a href="/contact/" class="no-underline text-fg-3 hover:text-primary transition-colors">聯絡與支援</a></li>
+          <li><a href="https://me.kennicraft.com" target="_blank" rel="noopener noreferrer" class="no-underline text-fg-3 hover:text-primary transition-colors">Kenny Yu 履歷 &nearr;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-mono text-[12px] font-[500] uppercase tracking-[0.06em] text-fg-4 mb-3">Privacy</h3>
+        <ul class="space-y-2 text-[14px] text-fg-3 list-none p-0">
+          <li><a href="/privacy/" class="no-underline text-fg-3 hover:text-primary transition-colors">隱私政策總覽</a></li>
+          <li><a href="/privacy/website/" class="no-underline text-fg-3 hover:text-primary transition-colors">網站隱私說明</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[13px] text-fg-4">
+      <p>&copy; {year} Kennicraft · 臺灣臺北一人工作室</p>
+      <a href="mailto:support@kennicraft.com" class="font-mono text-[12.5px] no-underline text-fg-3 hover:text-primary transition-colors">
+        support@kennicraft.com
+      </a>
+    </div>
+  </div>
+</footer>

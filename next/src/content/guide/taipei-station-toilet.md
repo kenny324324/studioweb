@@ -126,9 +126,12 @@ B1 大廳東西側廁所有無障礙廁所、動線相對平坦。盡量避開�
 
 ## 延伸閱讀
 
+- [台北信義區與西門町找廁所攻略：逛街看電影不排隊的實戰選擇](/guide/xinyi-ximen-toilet/)
+- [板橋車站與新板特區找廁所攻略：三鐵共構＋耶誕城逛街不迷路](/guide/banqiao-station-toilet/)
 - [公廁分級制度解析：特優、優等、良好、普通差在哪](/guide/toilet-rating-system/)
 - [帶小孩出門：親子廁所與尿布台完整指南](/guide/kids-family-toilet/)
 - [全臺無障礙廁所使用指南](/guide/accessible-toilet/)
+- [台北市 1,232 間公廁地區總覽](/findtoilet/area/taipei/)
 
 ---
 

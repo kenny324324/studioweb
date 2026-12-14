@@ -32,6 +32,8 @@ const CATEGORY_ICONS: Record<string, string> = {
 
 const allToilets = [...districts.values()].flat();
 const total = allToilets.length;
+const accessibleCount = allToilets.filter((t) => ((t.f ?? 0) & 4) !== 0).length;
+const familyCount = allToilets.filter((t) => ((t.f ?? 0) & (8 | 32)) !== 0).length;
 const districtList = [...districts.entries()].sort((a, b) => b[1].length - a[1].length);
 const published = publishableDistricts(districts);
 const publishedList = districtList.filter(([d]) => published.has(d));
@@ -39,6 +41,22 @@ const cats = categoryStats(allToilets);
 const [lat, lng] = avgCoords(allToilets);
 const top5 = districtList.slice(0, 5).map(([d]) => d).join("、");
 const districtCount = districtList.filter(([d]) => d !== "其他").length;
+
+const cityGuides: Array<{ title: string; href: string }> = [
+  ...(citySlug === "taipei"
+    ? [
+        { title: "台北車站找廁所完整攻略（13 個選擇）", href: "/guide/taipei-station-toilet/" },
+        { title: "台北信義區與西門町找廁所攻略", href: "/guide/xinyi-ximen-toilet/" },
+      ]
+    : []),
+  ...(citySlug === "newtaipei"
+    ? [{ title: "板橋車站與新板特區找廁所攻略", href: "/guide/banqiao-station-toilet/" }]
+    : []),
+  { title: "全臺免費公廁即時定位地圖（網頁版）", href: "/findtoilet/map/" },
+  { title: "公廁特優、優等、普通評等制度解析", href: "/guide/toilet-rating-system/" },
+  { title: "帶小孩出門：親子廁所與尿布台指南", href: "/guide/kids-family-toilet/" },
+  { title: "全臺無障礙廁所使用指南", href: "/guide/accessible-toilet/" },
+];
 
 const itemListLd = {
   "@context": "https://schema.org",
@@ -68,14 +86,14 @@ const breadcrumbLd = {
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{city}公共廁所地圖 — 找廁所！Find Toilet</title>
-    <meta name="description" content={`查詢${city}所有公共廁所位置，共 ${total} 間。涵蓋${top5}等地區，支援 GPS 定位、評等查看。`} />
+    <title>{city}附近公共廁所地圖（{total} 間）— 即時定位・免費公廁查詢｜找廁所</title>
+    <meta name="description" content={`快速查詢${city}附近公共廁所位置，收錄全${city} ${total} 間環境部公廁（含${top5}等 ${districtCount} 個地區），其中 ${accessibleCount} 間無障礙、${familyCount} 間親子／尿布台設施。免下載線上定位導航。`} />
     <link rel="canonical" href={`${BASE_URL}/findtoilet/area/${citySlug}/`} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={`${city}公共廁所地圖 — 找廁所！`} />
-    <meta property="og:description" content={`查詢${city}所有公共廁所，共 ${total} 間公廁。`} />
+    <meta property="og:title" content={`${city}附近公共廁所地圖（${total} 間）— 找廁所！`} />
+    <meta property="og:description" content={`快速定位${city} ${total} 間免費公共廁所，查看特優評等、無障礙與親子設施。`} />
     <meta property="og:url" content={`${BASE_URL}/findtoilet/area/${citySlug}/`} />
     <meta property="og:site_name" content="Kennicraft" />
     <meta property="og:locale" content="zh_TW" />
@@ -83,8 +101,8 @@ const breadcrumbLd = {
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${city}公共廁所地圖 — 找廁所！`} />
-    <meta name="twitter:description" content={`查詢${city}所有公共廁所，共 ${total} 間公廁。`} />
+    <meta name="twitter:title" content={`${city}附近公共廁所地圖（${total} 間）— 找廁所！`} />
+    <meta name="twitter:description" content={`快速定位${city} ${total} 間免費公共廁所，查看特優評等、無障礙與親子設施。`} />
     <meta name="twitter:image" content={`${BASE_URL}/assets/findtoilet/og-image.png`} />
 
     <!-- 預覽期設定：舊生成頁為 index, follow，上線時統一改回 -->
@@ -162,6 +180,9 @@ const breadcrumbLd = {
         .cat-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .cat-tag { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.75rem; background: var(--surface); border: 1px solid var(--divider); border-radius: 10px; font-size: 0.85rem; color: var(--text-secondary); }
         .cat-tag .mi { font-size: 18px; color: var(--blue); }
+        .guide-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.65rem; }
+        .guide-link { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; background: var(--surface); border: 1px solid var(--divider); border-radius: 16px; text-decoration: none; color: var(--text-primary); font-size: 0.9rem; font-weight: 500; transition: border-color 0.2s; }
+        .guide-link:hover { border-color: var(--border-strong); color: var(--blue); }
         .cta-section { text-align: center; padding: 2.5rem 1rem; margin: 2rem 0; background: var(--surface); border: 1px solid var(--divider); border-radius: 20px; }
         .cta-section h2 { margin-bottom: 0.5rem; }
         .cta-section p { color: var(--text-secondary); margin-bottom: 1.25rem; }
@@ -201,9 +222,9 @@ const breadcrumbLd = {
         </nav>
 
         <div class="hero">
-            <h1>{city}公共廁所</h1>
-            <p>查詢{city}所有公共廁所位置，涵蓋{top5}等地區。</p>
-            <a href={`/findtoilet/map/?lat=${lat}&lng=${lng}&zoom=12`} class="map-link">
+            <h1>{city}附近公共廁所地圖</h1>
+            <p>查詢{city}附近 {total} 間免費公共廁所位置，涵蓋{top5}等地區，支援環境部評等、無障礙與親子設施查詢。</p>
+            <a href={`/findtoilet/map/?lat=${lat}&lng=${lng}&zoom=12`} class="map-link" rel="nofollow">
                 <span class="mi">map</span> 在地圖上查看{city}公廁
             </a>
         </div>
@@ -216,6 +237,10 @@ const breadcrumbLd = {
             <div class="stat">
                 <div class="stat-number">{districtCount}</div>
                 <div class="stat-label">個地區</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">{accessibleCount}</div>
+                <div class="stat-label">無障礙設施</div>
             </div>
         </div>
 
@@ -236,6 +261,15 @@ const breadcrumbLd = {
             <div class="cat-tags">
                 {cats.map(([c, n]) => (
                     <span class="cat-tag"><span class="mi">{CATEGORY_ICONS[c] ?? "wc"}</span>{c} ({n})</span>
+                ))}
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="mi">menu_book</span> 實用攻略與線上地圖</h2>
+            <div class="guide-links">
+                {cityGuides.map((g) => (
+                    <a href={g.href} class="guide-link"><span>{g.title}</span><span aria-hidden="true">&rarr;</span></a>
                 ))}
             </div>
         </div>

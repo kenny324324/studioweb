@@ -1,120 +1,105 @@
 ---
 import Base from "../layouts/Base.astro";
+
+const products = [
+  {
+    name: "Mish",
+    icon: "/assets/mish/icon-160.png?v=3",
+    desc: "帳號、同步、書目資料問題與找不到的書。",
+    mail: "mailto:support@kennicraft.com?subject=%5BMish%5D%20%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C",
+    privacy: "/privacy/mish/",
+  },
+  {
+    name: "取貨吧",
+    icon: "/assets/packagetracker/icon-160.png?v=3",
+    desc: "物流商支援、貨態異常、AI 辨識與同步問題。",
+    mail: "mailto:support@kennicraft.com?subject=%5B%E5%8F%96%E8%B2%A8%E5%90%A7%5D%20%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C",
+    privacy: "/privacy/pickup/",
+  },
+  {
+    name: "找廁所",
+    icon: "/assets/findtoilet/icon-160.png?v=3",
+    desc: "定位、資料錯誤或缺漏、設施標示與評價問題。",
+    mail: "mailto:support@kennicraft.com?subject=%5B%E6%89%BE%E5%BB%81%E6%89%80%5D%20%E8%B3%87%E6%96%99%E5%9B%9E%E5%A0%B1%E8%88%87%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C",
+    privacy: "/privacy/find-toilet/",
+  },
+];
 ---
-<Base title="聯絡與支援 — Kennicraft" description="聯絡 Kennicraft：Mish、取貨吧、找廁所的使用問題與錯誤回報、資料更正、合作提案。Email 是最直接的方式，一般事項 72 小時內回覆。" current="support" mainClass="section">
+
+<Base
+  title="聯絡與支援 — Kennicraft"
+  description="聯絡 Kennicraft：Mish、取貨吧、找廁所的使用問題與錯誤回報、資料更正、合作提案。Email 是最直接的方式，一般事項 72 小時內回覆。"
+  current="support"
+>
   <Fragment slot="head">
-    <link rel="canonical" href="https://kennicraft.com/contact/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="聯絡與支援 — Kennicraft">
-    <meta property="og:description" content="各產品的支援管道與我們的回覆時間。">
-    <meta property="og:url" content="https://kennicraft.com/contact/">
-    <meta property="og:locale" content="zh_TW">
+    <link rel="canonical" href="https://kennicraft.com/contact/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="聯絡與支援 — Kennicraft" />
+    <meta property="og:description" content="各產品的支援管道與回覆時間。" />
+    <meta property="og:url" content="https://kennicraft.com/contact/" />
+    <meta property="og:locale" content="zh_TW" />
   </Fragment>
-  <div class="container-content">
-    <div class="prose">
-      <h1>聯絡與支援</h1>
-      <p class="page-meta">Support · 有問題、想合作、或只是想打聲招呼</p>
-      <p>Kennicraft 是獨立經營的產品品牌，所有訊息都由我本人回覆。Email 是最可靠的管道：一般事項 72 小時內回覆，多數狀況 24 小時內會有回音。官方客服信箱為 <a href="mailto:support@kennicraft.com">support@kennicraft.com</a>。</p>
+
+  <section class="pt-28 md:pt-32 pb-12">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[680px]">
+        <p class="font-mono text-[12px] text-primary mb-3">SUPPORT</p>
+        <h1 class="text-[40px] sm:text-[52px] font-bold text-fg leading-[1.08] tracking-display-xl">
+          聯絡與支援
+        </h1>
+        <p class="mt-4 text-[17px] text-fg-3 leading-[1.7]">
+          所有來信都由 Kenny 本人回覆，一般事項 72 小時內會回（多數 24 小時內）。官方支援信箱為 <a href="mailto:support@kennicraft.com" class="text-primary underline underline-offset-4">support@kennicraft.com</a>。
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+        {products.map((p) => (
+          <div class="spring-card surface-card p-6 md:p-7 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <img src={p.icon} alt={p.name} width="44" height="44" class="w-11 h-11 rounded-[12px] border border-line" />
+                <h2 class="text-[22px] font-bold text-fg">{p.name}</h2>
+              </div>
+              <p class="text-[14.5px] text-fg-3 leading-[1.65]">{p.desc}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-line">
+              <a href={p.mail} class="inline-flex items-center h-9 px-4 rounded-full bg-fg text-bg text-[13.5px] font-[500] no-underline hover:bg-primary hover:text-on-primary transition-colors">
+                寄信回報
+              </a>
+              <a href={p.privacy} class="text-[13.5px] font-[500] text-primary no-underline hover:underline">
+                隱私政策 &rarr;
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
+  </section>
 
-    <h2 style="font-size: var(--text-h2); margin-top: var(--space-12); margin-bottom: var(--space-6);">依產品選擇支援</h2>
-    <div class="trust-list">
-      <div class="trust-item">
-        <h3>Mish</h3>
-        <p>讀書筆記與閱讀紀錄。帳號、同步、書目資料問題與找不到的書。</p>
-        <p><a class="action-link" href="mailto:support@kennicraft.com?subject=%5BMish%5D%20%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C">回報 Mish 問題</a><br>
-        <a class="action-link" href="/privacy/mish/">Mish 隱私政策</a></p>
-      </div>
-      <div class="trust-item">
-        <h3>取貨吧</h3>
-        <p>包裹追蹤。物流商支援、貨態異常、AI 辨識與同步問題。</p>
-        <p><a class="action-link" href="mailto:support@kennicraft.com?subject=%5B%E5%8F%96%E8%B2%A8%E5%90%A7%5D%20%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C">回報取貨吧問題</a><br>
-        <a class="action-link" href="/privacy/pickup/">取貨吧隱私政策</a></p>
-      </div>
-      <div class="trust-item">
-        <h3>找廁所</h3>
-        <p>公廁地圖。定位、資料錯誤或缺漏、設施標示與評價問題。</p>
-        <p><a class="action-link" href="mailto:support@kennicraft.com?subject=%5B%E6%89%BE%E5%BB%81%E6%89%80%5D%20%E8%B3%87%E6%96%99%E5%9B%9E%E5%A0%B1%E8%88%87%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C">回報找廁所問題</a><br>
-        <a class="action-link" href="/privacy/find-toilet/">找廁所隱私政策</a></p>
+  <section class="py-10">
+    <div class="container-reading">
+      <div class="prose">
+        <h2>寫信時可以順便附上</h2>
+        <ul>
+          <li>使用的 App（Mish／取貨吧／找廁所）</li>
+          <li>App 版本（在 App 設定頁看得到）</li>
+          <li>iOS 系統版本（設定 &gt; 一般 &gt; 關於本機）</li>
+          <li>發生問題的步驟與截圖（如果方便）</li>
+        </ul>
+
+        <h2>找廁所資料錯誤或缺漏</h2>
+        <p>公廁資料來自環境部公開資料集與使用者現場回報。如果發現某間公廁已關閉、位置有誤，或無障礙／親子設施標示與現場不符，歡迎在 App 內回報或直接來信，我會盡快修正。</p>
+
+        <h2>商務合作與個資權利</h2>
+        <p>旅宿、觀光景點或公部門合作，歡迎來信附上提案方向與時程。個資查詢、更正或刪除請見<a href="/privacy/">隱私政策總覽</a>後選擇對應產品來信，我們會在 30 天內處理完畢。</p>
+
+        <h2>目前不處理的來信</h2>
+        <ul>
+          <li>求職、外包、接案委託</li>
+          <li>投資或併購洽詢</li>
+          <li>SEO 互換連結與 PR 邀稿</li>
+        </ul>
       </div>
     </div>
-
-    <div class="prose" style="margin-top: var(--space-12);">
-      <h2>寫信時，如果可以，請附上</h2>
-      <ul>
-        <li>你使用哪個 App（Mish／取貨吧／找廁所）</li>
-        <li>App 版本（可在 App 設定頁看到）</li>
-        <li>iOS 系統版本（設定 &gt; 一般 &gt; 關於本機）</li>
-        <li>問題發生時的具體步驟，以及（如果方便）截圖</li>
-      </ul>
-      <p>多數的 bug 只發生在特定系統版本或裝置上，附上版本資訊能大幅縮短往返時間。</p>
-
-      <h2>找廁所資料錯誤或缺漏</h2>
-      <p>公廁資料有兩個來源：</p>
-      <ol>
-        <li><strong>環境部公開資料集：</strong>政府資料會定期更新。如果某間公廁已關閉或位置錯誤，我們會在下次資料同步時校正。</li>
-        <li><strong>使用者回報：</strong>在 App 內地點頁留下評價時，可以一併回報現場狀況（缺衛生紙、維修中等），即時反映給其他使用者。</li>
-      </ol>
-      <p>無障礙與親子設施的標示正確性特別重要——如果實地發現標示與現場不符（例如標註無障礙但入口有階梯），請務必來信告訴我們。</p>
-
-      <h2>商務合作、整合、授權</h2>
-      <p>如果你代表旅宿業、觀光景點、公部門或同業，想要合作，歡迎來信並附上：你的身份與提案大綱、預期的整合形式、時程期待。</p>
-
-      <h2>隱私權與個資事項</h2>
-      <p>涉及個資查詢、更正、刪除等權利事項，請見<a href="/privacy/">隱私政策總覽</a>選擇對應產品後來信，我們會在 30 天內處理完畢並正式回覆。</p>
-
-      <h2>我們通常不處理</h2>
-      <ul>
-        <li><strong>求職、外包、接案：</strong>目前不接外部委託案，也不招聘。</li>
-        <li><strong>投資／併購：</strong>目前沒有開放投資意願。</li>
-        <li><strong>SEO、連結交換、PR 文邀稿：</strong>不處理，Email 不會收到回覆。</li>
-      </ul>
-
-      <h2>其他管道</h2>
-      <p>官方網站為 <a href="https://kennicraft.com/">kennicraft.com</a>，官方支援信箱為 <a href="mailto:support@kennicraft.com">support@kennicraft.com</a>。</p>
-
-      <hr>
-      <p class="page-meta">感謝你花時間與我們聯繫。獨立工作室最大的資產就是認真寫信的使用者。</p>
-    </div>
-  </div>
-  <Fragment slot="footer">
-    <footer class="site-footer">
-      <div class="container-shell">
-        <div class="footer-grid">
-          <div class="footer-group">
-            <h2>Products</h2>
-            <ul>
-              <li><a href="/mish/">Mish 讀書筆記</a></li>
-              <li><a href="/packagetracker/">取貨吧 包裹追蹤</a></li>
-              <li><a href="/findtoilet/">找廁所 公廁地圖</a></li>
-            </ul>
-          </div>
-          <div class="footer-group">
-            <h2>Guide</h2>
-            <ul>
-              <li><a href="/guide/">全部文章</a></li>
-            </ul>
-          </div>
-          <div class="footer-group">
-            <h2>Studio</h2>
-            <ul>
-              <li><a href="/about/">關於 Kennicraft</a></li>
-              <li><a href="/contact/" aria-current="page">聯絡與支援</a></li>
-            </ul>
-          </div>
-          <div class="footer-group">
-            <h2>Privacy</h2>
-            <ul>
-              <li><a href="/privacy/">隱私政策總覽</a></li>
-              <li><a href="/privacy/website/">網站隱私說明</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-meta">
-          <span>&copy; 2026 Kennicraft</span>
-          <span>臺灣臺北 · 一人工作室</span>
-        </div>
-      </div>
-    </footer>
-  </Fragment>
+  </section>
 </Base>

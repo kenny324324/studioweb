@@ -51,7 +51,7 @@ import Base from "../layouts/Base.astro";
       <ul>
         <li><strong>App 端：</strong>Swift 與 SwiftUI（取貨吧、找廁所）；Flutter（Mish）</li>
         <li><strong>資料與後端：</strong>SwiftData 與 CloudKit（找廁所評價）、Firebase（取貨吧與 Mish 的帳號、同步與推播）、政府公開資料集、物流查詢服務</li>
-        <li><strong>Web：</strong>Astro 靜態產生，樣式以原生 CSS 為主，部署在 GitHub Pages。頁面輸出仍是純 HTML，只有需要互動的地方才載入 JavaScript。</li>
+        <li><strong>Web：</strong>Astro 靜態產生搭配 Tailwind CSS，部署在 GitHub Pages，維持純靜態輸出與快速載入。</li>
       </ul>
 
       <h2>為什麼先做臺灣市場？</h2>
@@ -70,47 +70,7 @@ import Base from "../layouts/Base.astro";
       </ul>
 
       <hr>
-      <p class="page-meta">感謝你讀到這裡。Kennicraft 不買廣告版位、不做 SEO 競價，我們靠的是你願意把喜歡的 App 告訴身邊的人。</p>
+      <p class="page-meta">感謝你讀到這裡。Kennicraft 不買廣告版位、不做 SEO 競價，靠的是大家把好用的工具分享給身邊的人。</p>
     </article>
   </div>
-  <Fragment slot="footer">
-    <footer class="site-footer">
-      <div class="container-shell">
-        <div class="footer-grid">
-          <div class="footer-group">
-            <h2>Products</h2>
-            <ul>
-              <li><a href="/mish/">Mish 讀書筆記</a></li>
-              <li><a href="/packagetracker/">取貨吧 包裹追蹤</a></li>
-              <li><a href="/findtoilet/">找廁所 公廁地圖</a></li>
-            </ul>
-          </div>
-          <div class="footer-group">
-            <h2>Guide</h2>
-            <ul>
-              <li><a href="/guide/">全部文章</a></li>
-            </ul>
-          </div>
-          <div class="footer-group">
-            <h2>Studio</h2>
-            <ul>
-              <li><a href="/about/" aria-current="page">關於 Kennicraft</a></li>
-              <li><a href="/contact/">聯絡與支援</a></li>
-            </ul>
-          </div>
-          <div class="footer-group">
-            <h2>Privacy</h2>
-            <ul>
-              <li><a href="/privacy/">隱私政策總覽</a></li>
-              <li><a href="/privacy/website/">網站隱私說明</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-meta">
-          <span>&copy; 2026 Kennicraft</span>
-          <span>臺灣臺北 · 一人工作室</span>
-        </div>
-      </div>
-    </footer>
-  </Fragment>
 </Base>

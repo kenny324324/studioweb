@@ -64,14 +64,14 @@ const breadcrumbLd = {
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{city}{district}公共廁所 — 找廁所！Find Toilet</title>
-    <meta name="description" content={`查詢${city}${district}的公共廁所位置，共 ${total} 間公廁。含評等、無障礙設施資訊，GPS 定位一鍵導航。`} />
+    <title>{city}{district}附近公共廁所（{total} 間）— 地圖定位與評等查詢｜找廁所</title>
+    <meta name="description" content={`查詢${city}${district}附近公共廁所，共收錄 ${total} 間環境部公廁資料。查看特優評等、無障礙與親子設施，支援免費線上 GPS 定位導航。`} />
     <link rel="canonical" href={`${BASE_URL}/findtoilet/area/${citySlug}/${dSlug}/`} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={`${city}${district}公共廁所 — 找廁所！`} />
-    <meta property="og:description" content={`查詢${city}${district}公共廁所，共 ${total} 間公廁。`} />
+    <meta property="og:title" content={`${city}${district}附近公共廁所（${total} 間）— 找廁所！`} />
+    <meta property="og:description" content={`查詢${city}${district}附近 ${total} 間免費公共廁所，含環境部評等與無障礙資訊。`} />
     <meta property="og:url" content={`${BASE_URL}/findtoilet/area/${citySlug}/${dSlug}/`} />
     <meta property="og:site_name" content="Kennicraft" />
     <meta property="og:locale" content="zh_TW" />
@@ -79,8 +79,8 @@ const breadcrumbLd = {
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${city}${district}公共廁所 — 找廁所！`} />
-    <meta name="twitter:description" content={`查詢${city}${district}公共廁所，共 ${total} 間公廁。`} />
+    <meta name="twitter:title" content={`${city}${district}附近公共廁所（${total} 間）— 找廁所！`} />
+    <meta name="twitter:description" content={`查詢${city}${district}附近 ${total} 間免費公共廁所，含環境部評等與無障礙資訊。`} />
     <meta name="twitter:image" content={`${BASE_URL}/assets/findtoilet/og-image.png`} />
 
     <!-- 預覽期設定：舊生成頁為 index, follow，上線時統一改回 -->
@@ -197,7 +197,7 @@ const breadcrumbLd = {
         <div class="hero">
             <h1>{city}{district}公共廁所</h1>
             <p>{city}{district}共有 {total} 間公共廁所。</p>
-            <a href={`/findtoilet/map/?lat=${lat}&lng=${lng}&zoom=14`} class="map-link">
+            <a href={`/findtoilet/map/?lat=${lat}&lng=${lng}&zoom=14`} class="map-link" rel="nofollow">
                 <span class="mi">map</span> 在地圖上查看{district}公廁
             </a>
         </div>
@@ -235,7 +235,8 @@ const breadcrumbLd = {
         </div>
 
         <footer>
-            <p>&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a>. 資料來源：環境部公開資料。</p>
+            <p><a href="/findtoilet/map/">全臺公廁即時地圖</a> · <a href={`/findtoilet/area/${citySlug}/`}>返回{city}公廁總覽</a> · <a href="/guide/">找廁所攻略</a></p>
+            <p style="margin-top: 0.4rem;">&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a>. 資料來源：環境部公開資料。</p>
         </footer>
     </div>
 </body>

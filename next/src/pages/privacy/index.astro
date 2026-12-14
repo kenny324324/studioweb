@@ -1,101 +1,88 @@
 ---
 import Base from "../../layouts/Base.astro";
+
+const policies = [
+  {
+    name: "本網站",
+    icon: "/assets/logo-192.png",
+    desc: "Kennicraft 官網（含 Guide 文章與找廁所網頁地圖）的第三方資源、廣告與伺服器紀錄說明。",
+    updated: "2026-07-19",
+    href: "/privacy/website/",
+  },
+  {
+    name: "Mish",
+    icon: "/assets/mish/icon-160.png?v=3",
+    desc: "讀書筆記與閱讀紀錄 App。含帳號、雲端同步、分析與廣告的資料處理。",
+    updated: "2026-07-15",
+    href: "/privacy/mish/",
+  },
+  {
+    name: "取貨吧",
+    icon: "/assets/packagetracker/icon-160.png?v=3",
+    desc: "包裹追蹤 App。含 Apple 與 Google 登入、包裹資料、AI 截圖辨識與雲端同步說明。",
+    updated: "2026-12-06",
+    href: "/privacy/pickup/",
+  },
+  {
+    name: "找廁所",
+    icon: "/assets/findtoilet/icon-160.png?v=3",
+    desc: "公廁地圖 App。定位僅在裝置上即時使用的資料處理說明。",
+    updated: "2025-09-16",
+    href: "/privacy/find-toilet/",
+  },
+];
 ---
-<Base title="隱私政策總覽 — Kennicraft" description="Kennicraft 網站與旗下 App（Mish、取貨吧、找廁所）的隱私政策入口。每個產品的資料處理方式各自獨立說明。" mainClass="section">
+
+<Base
+  title="隱私政策總覽 — Kennicraft"
+  description="Kennicraft 網站與旗下 App（Mish、取貨吧、找廁所）的隱私政策入口。每個產品的資料處理方式各自獨立說明。"
+>
   <Fragment slot="head">
-    <link rel="canonical" href="https://kennicraft.com/privacy/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="隱私政策總覽 — Kennicraft">
-    <meta property="og:description" content="網站與各 App 的資料處理方式，各自獨立說明。">
-    <meta property="og:url" content="https://kennicraft.com/privacy/">
-    <meta property="og:site_name" content="Kennicraft">
-    <meta property="og:locale" content="zh_TW">
+    <link rel="canonical" href="https://kennicraft.com/privacy/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="隱私政策總覽 — Kennicraft" />
+    <meta property="og:description" content="網站與各 App 的資料處理方式，各自獨立說明。" />
+    <meta property="og:url" content="https://kennicraft.com/privacy/" />
+    <meta property="og:site_name" content="Kennicraft" />
+    <meta property="og:locale" content="zh_TW" />
   </Fragment>
-  <div class="container-content">
-    <div class="prose">
-      <h1>隱私政策總覽</h1>
-      <p class="page-meta">Privacy · 網站與各 App 分開說明</p>
-      <p>Kennicraft 的每個產品性質不同，資料處理方式也不同，因此不使用一份共用政策概括所有產品。請依你使用的服務查看對應的政策：</p>
-    </div>
 
-    <div class="product-grid" style="margin-top: var(--space-8);">
-      <article class="product-card">
-        <h2 style="font-size: var(--text-h3);">本網站</h2>
-        <p class="product-desc">Kennicraft 官方網站（含 Guide 文章與找廁所網頁地圖）的資料處理：第三方資源、廣告與伺服器紀錄。</p>
-        <div class="product-links">
-          <a class="action-link" href="/privacy/website/">網站隱私說明</a>
-        </div>
-      </article>
-      <article class="product-card">
-        <h2 style="font-size: var(--text-h3);">Mish</h2>
-        <p class="product-desc">讀書筆記與閱讀紀錄 App。含帳號、雲端同步、分析與廣告的資料處理。</p>
-        <p class="product-desc">政策更新日：2026-07-15</p>
-        <div class="product-links">
-          <a class="action-link" href="/privacy/mish/">Mish 隱私政策</a>
-        </div>
-      </article>
-      <article class="product-card">
-        <h2 style="font-size: var(--text-h3);">取貨吧</h2>
-        <p class="product-desc">包裹追蹤 App。含 Apple 與 Google 登入、包裹資料、AI 截圖辨識與雲端同步的資料處理。</p>
-        <p class="product-desc">政策更新日：2026-12-06</p>
-        <div class="product-links">
-          <a class="action-link" href="/privacy/pickup/">取貨吧隱私政策</a>
-        </div>
-      </article>
-      <article class="product-card">
-        <h2 style="font-size: var(--text-h3);">找廁所</h2>
-        <p class="product-desc">公廁地圖 App。定位僅在裝置上即時使用的資料處理說明。</p>
-        <p class="product-desc">政策更新日：2025-09-16</p>
-        <div class="product-links">
-          <a class="action-link" href="/privacy/find-toilet/">找廁所隱私政策</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="prose" style="margin-top: var(--space-12);">
-      <p>任何隱私相關問題或個資權利行使（查詢、更正、刪除），請來信 <a href="mailto:support@kennicraft.com?subject=%5B%E9%9A%B1%E7%A7%81%5D%20%E5%80%8B%E8%B3%87%E4%BA%8B%E9%A0%85">support@kennicraft.com</a>，我們會在 30 天內回覆。</p>
-    </div>
-  </div>
-  <Fragment slot="footer">
-    <footer class="site-footer">
-      <div class="container-shell">
-        <div class="footer-grid">
-          <div class="footer-group">
-            <h2>Products</h2>
-            <ul>
-              <li><a href="/mish/">Mish 讀書筆記</a></li>
-              <li><a href="/packagetracker/">取貨吧 包裹追蹤</a></li>
-              <li><a href="/findtoilet/">找廁所 公廁地圖</a></li>
-            </ul>
-          </div>
-          <div class="footer-group">
-            <h2>Privacy</h2>
-            <ul>
-              <li><a href="/privacy/website/">網站隱私說明</a></li>
-              <li><a href="/privacy/mish/">Mish</a></li>
-              <li><a href="/privacy/pickup/">取貨吧</a></li>
-              <li><a href="/privacy/find-toilet/">找廁所</a></li>
-            </ul>
-          </div>
-          <div class="footer-group">
-            <h2>Studio</h2>
-            <ul>
-              <li><a href="/about/">關於 Kennicraft</a></li>
-              <li><a href="/contact/">聯絡與支援</a></li>
-            </ul>
-          </div>
-          <div class="footer-group">
-            <h2>Guide</h2>
-            <ul>
-              <li><a href="/guide/">全部文章</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-meta">
-          <span>&copy; 2026 Kennicraft</span>
-          <span>臺灣臺北 · 一人工作室</span>
-        </div>
+  <section class="pt-28 md:pt-32 pb-12">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[680px]">
+        <p class="font-mono text-[12px] text-primary mb-3">PRIVACY</p>
+        <h1 class="text-[40px] sm:text-[52px] font-bold text-fg leading-[1.08] tracking-display-xl">
+          隱私政策總覽
+        </h1>
+        <p class="mt-4 text-[17px] text-fg-3 leading-[1.7]">
+          每個產品需要的資料不同，因此各自獨立說明，不用同一份通用條款帶過。
+        </p>
       </div>
-    </footer>
-  </Fragment>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+        {policies.map((item) => (
+          <a href={item.href} class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-5 no-underline">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <img src={item.icon} alt="" width="40" height="40" class="w-10 h-10 rounded-[11px] border border-line" />
+                  <h2 class="text-[22px] font-bold text-fg group-hover:text-primary transition-colors">{item.name}</h2>
+                </div>
+                <span class="font-mono text-[12px] text-fg-4">更新 {item.updated}</span>
+              </div>
+              <p class="text-[14.5px] text-fg-3 leading-[1.65]">{item.desc}</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-[14px] font-[500] text-primary">
+              <span>查看完整政策</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <p class="mt-10 text-[15px] text-fg-3">
+        任何隱私或個資權利行使（查詢、更正、刪除），請來信 <a href="mailto:support@kennicraft.com?subject=%5B%E9%9A%B1%E7%A7%81%5D%20%E5%80%8B%E8%B3%87%E4%BA%8B%E9%A0%85" class="text-primary underline underline-offset-4">support@kennicraft.com</a>，我們會在 30 天內回覆。
+      </p>
+    </div>
+  </section>
 </Base>

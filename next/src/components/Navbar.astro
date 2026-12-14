@@ -1,0 +1,98 @@
+---
+interface Props {
+  current?: "home" | "apps" | "guide" | "about" | "support";
+  showBack?: boolean;
+  backHref?: string;
+  backLabel?: string;
+}
+
+const {
+  current = "home",
+  showBack = false,
+  backHref = "/",
+  backLabel = "返回首頁",
+} = Astro.props;
+
+const nav = [
+  { key: "home", href: "/", label: "Home" },
+  { key: "apps", href: "/#apps", label: "Apps" },
+  { key: "guide", href: "/guide/", label: "Guide" },
+  { key: "about", href: "/about/", label: "About" },
+  { key: "support", href: "/contact/", label: "Support" },
+] as const;
+---
+
+<nav class="fixed top-0 left-0 right-0 w-full bg-bg/95 backdrop-blur-sm border-b-[1.5px] border-line z-[1000]" aria-label="主要導覽">
+  <div class="max-w-[1400px] mx-auto px-5 md:px-6 grid grid-cols-[1fr_auto_1fr] items-center h-14 max-md:flex max-md:justify-between">
+    <!-- Left: Brand Wordmark or Back Button -->
+    <div class="justify-self-start flex items-center">
+      {showBack ? (
+        <a
+          href={backHref}
+          data-back
+          class="inline-flex items-center gap-2 px-3 h-8 rounded-md bg-fg/[0.04] border border-line text-[14px] font-[500] text-fg no-underline transition-colors duration-200 hover:border-line-strong hover:bg-fg/[0.07]"
+        >
+          <span aria-hidden="true" class="font-mono text-[12px]">&larr;</span>
+          <span>{backLabel}</span>
+        </a>
+      ) : (
+        <a href="/" class="font-brand text-[22px] leading-none tracking-[-0.01em] text-fg no-underline transition-colors duration-200 hover:text-primary">
+          Kennicraft
+        </a>
+      )}
+    </div>
+
+    <!-- Center: Navigation Links -->
+    <ul class="nav-menu justify-self-center flex items-center list-none gap-1 max-md:fixed max-md:left-0 max-md:top-14 max-md:bottom-0 max-md:z-[999] max-md:w-screen max-md:flex-col max-md:items-start max-md:gap-4 max-md:bg-bg max-md:px-6 max-md:pt-10 max-md:pb-8 max-md:border-t max-md:border-line">
+      {nav.map((item) => (
+        <li class="max-md:w-full">
+          <a
+            href={item.href}
+            aria-current={current === item.key ? "page" : undefined}
+            class:list={[
+              "no-underline text-[15px] font-[500] px-3 py-1.5 transition-colors duration-200 max-md:block max-md:px-0 max-md:py-1.5 max-md:text-[30px] max-md:font-bold max-md:leading-[1.15]",
+              current === item.key ? "text-primary" : "text-fg-3 hover:text-primary",
+            ]}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li class="hidden max-md:block max-md:w-full max-md:mt-auto max-md:pt-6">
+        <a
+          href="https://me.kennicraft.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex w-full items-center justify-center gap-2 h-12 rounded-full bg-fg text-bg text-[15px] font-[500] no-underline"
+        >
+          <span>開發者履歷</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Right: Actions -->
+    <div class="justify-self-end flex items-center gap-3 max-md:hidden">
+      <a
+        href="https://me.kennicraft.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-md bg-fg text-bg text-[13px] font-[500] no-underline transition-colors duration-200 hover:bg-primary hover:text-on-primary"
+      >
+        <span>CV</span>
+        <span aria-hidden="true" class="text-[11px]">&nearr;</span>
+      </a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button
+      type="button"
+      class="nav-hamburger hidden max-md:flex h-11 w-11 items-center justify-center flex-col bg-transparent border-0 cursor-pointer"
+      aria-label="開啟選單"
+      aria-expanded="false"
+    >
+      <span class="pointer-events-none block w-[22px] h-[2px] bg-fg my-[2px] rounded-[1px] transition-transform duration-300"></span>
+      <span class="pointer-events-none block w-[22px] h-[2px] bg-fg my-[2px] rounded-[1px] transition-transform duration-300"></span>
+    </button>
+  </div>
+</nav>

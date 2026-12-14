@@ -1,15 +1,39 @@
 ---
 import Base from "../layouts/Base.astro";
+
+const guides = [
+  {
+    tag: "公廁攻略",
+    title: "台北車站 13 個最近最乾淨的公廁",
+    meta: "車站內 · 地下街 · 周邊百貨",
+    href: "/guide/taipei-station-toilet/",
+  },
+  {
+    tag: "使用指南",
+    title: "全臺無障礙廁所怎麼找、誰能用",
+    meta: "設計標準 · 現場注意事項",
+    href: "/guide/accessible-toilet/",
+  },
+  {
+    tag: "開發紀錄",
+    title: "獨立開發第一年：從找廁所到取貨吧",
+    meta: "選題 · 時間分配 · 真實收入",
+    href: "/guide/solo-dev-first-year/",
+  },
+];
 ---
-<Base title="Kennicraft — 臺灣獨立 iOS App 工作室｜Mish、取貨吧、找廁所"
-      description="Kennicraft 是臺灣的一人 iOS 開發工作室，專注做好日常小工具：Mish（讀書筆記與閱讀紀錄）、取貨吧（包裹追蹤）、找廁所（全臺公廁地圖）。"
-      current="home">
+
+<Base
+  title="Kennicraft — 臺灣獨立 iOS App 工作室｜Mish、取貨吧、找廁所"
+  description="Kennicraft 是臺灣的一人 iOS 開發工作室，專注做好日常小工具：Mish（讀書筆記與閱讀紀錄）、取貨吧（包裹追蹤）、找廁所（全臺公廁地圖）。"
+  current="home"
+>
   <Fragment slot="head">
     <meta name="google-site-verification" content="pKMjK0859MtcqL2gR8n0npRlkoIcC2j44IJpKHi6nPs" />
     <link rel="canonical" href="https://kennicraft.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Kennicraft — 臺灣獨立 iOS App 工作室" />
-    <meta property="og:description" content="專注做好日常小工具：Mish 讀書筆記、取貨吧包裹追蹤、找廁所公廁地圖。" />
+    <meta property="og:description" content="台北一人工作室，目前在 App Store 上架 Mish 讀書筆記、取貨吧包裹追蹤、找廁所公廁地圖。" />
     <meta property="og:url" content="https://kennicraft.com/" />
     <meta property="og:site_name" content="Kennicraft" />
     <meta property="og:locale" content="zh_TW" />
@@ -27,162 +51,227 @@ import Base from "../layouts/Base.astro";
     </script>
   </Fragment>
 
-  <!-- Hero -->
-  <section class="hero hero-brand">
-    <div class="container-shell hero-grid">
-      <div>
-      <p class="eyebrow">Kennicraft · Independent App Craft</p>
-      <h1>把日常小事，做成好用的&nbsp;iOS&nbsp;App</h1>
-      <p class="lede">Kennicraft 是位於臺灣臺北的一人開發工作室。從閱讀紀錄、包裹追蹤到找公廁，每個 App 只專心解決一件具體的事：介面貼近 iOS 原生、尊重你的注意力，把小事做到順手。</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#apps">查看我們的 App</a>
-        <a class="action-link" href="/about/">了解 Kennicraft</a>
-      </div>
-      </div>
-      <div class="hero-visual" aria-hidden="true" data-motion="spatial">
-        <picture>
-          <source srcset="/assets/mish/sc1-320.avif" type="image/avif" />
-          <source srcset="/assets/mish/sc1-320.webp" type="image/webp" />
-          <img src="/assets/mish/sc1-320.jpg" alt="" width="320" height="693" loading="lazy" />
-        </picture>
-        <picture>
-          <source srcset="/assets/packagetracker/sc1-320.avif" type="image/avif" />
-          <source srcset="/assets/packagetracker/sc1-320.webp" type="image/webp" />
-          <img src="/assets/packagetracker/sc1-320.jpg" alt="" width="320" height="693" loading="lazy" />
-        </picture>
-        <picture>
-          <source srcset="/assets/findtoilet/sc1-320.avif?v=2" type="image/avif" />
-          <source srcset="/assets/findtoilet/sc1-320.webp?v=2" type="image/webp" />
-          <img src="/assets/findtoilet/sc1-320.jpg?v=2" alt="" width="320" height="693" loading="lazy" />
-        </picture>
+  <!-- Open Airy Hero -->
+  <section class="pt-28 md:pt-36 pb-14 md:pb-20">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[820px]">
+        <div class="flex items-center gap-3 mb-7">
+          <a href="/mish/" class="inline-block transition-transform duration-300 hover:-translate-y-1 hover:-rotate-3" title="Mish">
+            <img src="/assets/mish/icon-160.png?v=3" alt="Mish" width="48" height="48" class="w-11 h-11 md:w-12 md:h-12 rounded-[12px] border border-line" />
+          </a>
+          <a href="/packagetracker/" class="inline-block transition-transform duration-300 hover:-translate-y-1 hover:rotate-2" title="取貨吧">
+            <img src="/assets/packagetracker/icon-160.png?v=3" alt="取貨吧" width="48" height="48" class="w-11 h-11 md:w-12 md:h-12 rounded-[12px] border border-line" />
+          </a>
+          <a href="/findtoilet/" class="inline-block transition-transform duration-300 hover:-translate-y-1 hover:-rotate-2" title="找廁所">
+            <img src="/assets/findtoilet/icon-160.png?v=3" alt="找廁所" width="48" height="48" class="w-11 h-11 md:w-12 md:h-12 rounded-[12px] border border-line" />
+          </a>
+          <span class="ml-2 font-mono text-[12px] text-fg-4 bg-surface border border-line px-3 py-1 rounded-full">
+            Taipei · 3 iOS Apps
+          </span>
+        </div>
+
+        <h1 class="text-[44px] sm:text-[58px] md:text-[72px] font-bold text-fg leading-[1.06] tracking-display-xl">
+          做給日常用的<br />iOS 小工具
+        </h1>
+        <p class="mt-5 text-[17px] md:text-[19px] leading-[1.7] text-fg-3 max-w-[34em]">
+          台北一人工作室。把生活常遇到的事——找廁所、追包裹、記書單——做成三個順手的 App。
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#apps"
+            class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-fg text-bg text-[15px] font-[500] no-underline transition-all duration-200 hover:bg-primary hover:text-on-primary active:scale-[0.97]"
+          >
+            <span>瀏覽三款 App</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+          <a
+            href="/findtoilet/map/"
+            class="inline-flex items-center gap-1.5 h-12 px-5 rounded-full border border-line-strong text-fg text-[15px] font-[500] no-underline transition-colors duration-200 hover:border-fg"
+          >
+            <span>找廁所網頁版地圖</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Apps -->
-  <section class="section" id="apps">
-    <div class="container-shell">
-      <div class="section-head">
-        <p class="eyebrow">01 / Apps</p>
-        <h2>三個 App，各自做好一件事</h2>
-        <p>全部由 Kennicraft 設計與開發（Apps by Kennicraft），在 App Store 上架，繁體中文優先。</p>
-      </div>
-      <div class="product-grid">
-        <article class="product-card">
-          <picture>
-            <source srcset="/assets/mish/icon-160.avif?v=3" type="image/avif" />
-            <source srcset="/assets/mish/icon-160.webp?v=3" type="image/webp" />
-            <img class="app-icon" src="/assets/mish/icon-160.png?v=3" alt="" width="64" height="64" loading="lazy" />
-          </picture>
-          <h3>Mish</h3>
-          <p class="product-claim">安靜地陪你讀完每一本書</p>
-          <p class="product-desc">書櫃與書單管理、專注計時、讀書筆記與閱讀統計。不催你，也不評判你的進度。</p>
-          <div class="product-links">
-            <a class="action-link" href="/mish/">認識 Mish</a>
+  <!-- App Showcase -->
+  <section id="apps" class="pb-16 md:pb-24">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6 space-y-6">
+      <!-- 主打全寬舞台卡：取貨吧 -->
+      <a
+        href="/packagetracker/"
+        class="spring-card group block surface-card overflow-hidden no-underline"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-5 p-7 md:p-10 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <img src="/assets/packagetracker/icon-160.png?v=3" alt="" width="44" height="44" class="w-11 h-11 rounded-[11px] border border-line" />
+                <span class="font-mono text-[12px] text-fg-4">Pickup · SwiftUI</span>
+              </div>
+              <h2 class="text-[32px] md:text-[40px] font-bold text-fg leading-[1.12] tracking-display">
+                取貨吧
+              </h2>
+              <p class="mt-2 text-[19px] font-[500] text-fg-2">
+                所有包裹 一頁掌握
+              </p>
+              <p class="mt-3 text-[15px] text-fg-3 leading-[1.7]">
+                整合 21 家超商、宅配與國際快遞。丟截圖自動辨識單號，支援動態島與到貨提醒。
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[12.5px] px-3 py-1 rounded-full bg-bg border border-line text-fg-3">21 家物流</span>
+              <span class="text-[12.5px] px-3 py-1 rounded-full bg-bg border border-line text-fg-3">AI 截圖辨識</span>
+              <span class="text-[12.5px] px-3 py-1 rounded-full bg-bg border border-line text-fg-3">動態島</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 text-[15px] font-[500] text-primary">
+              <span>看取貨吧介紹</span>
+              <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+            </div>
           </div>
-        </article>
-        <article class="product-card">
-          <picture>
-            <source srcset="/assets/packagetracker/icon-160.avif?v=3" type="image/avif" />
-            <source srcset="/assets/packagetracker/icon-160.webp?v=3" type="image/webp" />
-            <img class="app-icon" src="/assets/packagetracker/icon-160.png?v=3" alt="" width="64" height="64" loading="lazy" />
-          </picture>
-          <h3>取貨吧</h3>
-          <p class="product-claim">所有包裹，一處掌握</p>
-          <p class="product-desc">超商、宅配與國際快遞追蹤，AI 截圖辨識單號、到貨與取貨提醒、桌面小工具。</p>
-          <div class="product-links">
-            <a class="action-link" href="/packagetracker/">認識取貨吧</a>
+
+          <div class="lg:col-span-7 relative min-h-[260px] lg:min-h-[420px] overflow-hidden bg-[#1e140c]">
+            <img
+              src="/assets/packagetracker/detailcover.webp"
+              alt="取貨吧 App 主畫面展示"
+              loading="eager"
+              class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
           </div>
-        </article>
-        <article class="product-card">
-          <picture>
-            <source srcset="/assets/findtoilet/icon-160.avif?v=3" type="image/avif" />
-            <source srcset="/assets/findtoilet/icon-160.webp?v=3" type="image/webp" />
-            <img class="app-icon" src="/assets/findtoilet/icon-160.png?v=3" alt="" width="64" height="64" loading="lazy" />
-          </picture>
-          <h3>找廁所</h3>
-          <p class="product-claim">快速找到附近適合的公共廁所</p>
-          <p class="product-desc">全臺公廁地圖與清單，含評等、無障礙與親子設施資訊，支援中英日韓四種語言。</p>
-          <div class="product-links">
-            <a class="action-link" href="/findtoilet/">認識找廁所</a>
+        </div>
+      </a>
+
+      <!-- 下排兩張滿版封面卡：Mish & 找廁所 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a
+          href="/mish/"
+          class="spring-card group flex flex-col surface-card overflow-hidden no-underline"
+        >
+          <div class="aspect-[16/10] w-full overflow-hidden bg-[#a99e95]">
+            <img
+              src="/assets/mish/cover.webp"
+              alt="Mish App 封面"
+              loading="lazy"
+              class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            />
           </div>
-        </article>
+          <div class="p-7 md:p-8 flex-1 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-[28px] font-bold text-fg">Mish</h2>
+                <span class="font-mono text-[11.5px] text-fg-4">Flutter · iOS</span>
+              </div>
+              <p class="mt-1.5 text-[17px] text-fg-2">專屬書櫃 整理閱讀生活</p>
+              <p class="mt-2.5 text-[15px] text-fg-3 leading-[1.65]">
+                書櫃管理、番茄鐘計時、依頁碼記筆記。不用先註冊帳號，打開就能直接用。
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-[14.5px] font-[500] text-primary">
+              <span>看 Mish 介紹</span>
+              <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+            </span>
+          </div>
+        </a>
+
+        <a
+          href="/findtoilet/"
+          class="spring-card group flex flex-col surface-card overflow-hidden no-underline"
+        >
+          <div class="aspect-[16/10] w-full overflow-hidden bg-[#d8dce6]">
+            <img
+              src="/assets/findtoilet/cover.webp"
+              alt="找廁所 App 封面"
+              loading="lazy"
+              class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            />
+          </div>
+          <div class="p-7 md:p-8 flex-1 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-[28px] font-bold text-fg">找廁所</h2>
+                <span class="font-mono text-[11.5px] text-fg-4">12,000+ 地點</span>
+              </div>
+              <p class="mt-1.5 text-[17px] text-fg-2">一秒找到 最近的公共廁所</p>
+              <p class="mt-2.5 text-[15px] text-fg-3 leading-[1.65]">
+                全臺公廁地圖與現場評等，快速篩選無障礙與親子設施，支援中英日韓四語。
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-[14.5px] font-[500] text-primary">
+              <span>看找廁所介紹</span>
+              <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+            </span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 原則 -->
-  <section class="section">
-    <div class="container-shell">
-      <div class="section-head">
-        <p class="eyebrow">02 / Principles</p>
-        <h2>工作室的三個原則</h2>
+  <!-- 攻略與開發筆記 -->
+  <section class="py-12 md:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="flex items-baseline justify-between gap-4 mb-7">
+        <h2 class="text-[26px] md:text-[32px] font-bold text-fg">攻略與開發筆記</h2>
+        <a href="/guide/" class="text-[14.5px] font-[500] text-primary no-underline hover:underline underline-offset-4">
+          全部文章 &rarr;
+        </a>
       </div>
-      <div class="trust-list">
-        <div class="trust-item">
-          <h3>解決具體的小事</h3>
-          <p>不做「什麼都想做」的 App。每個產品都從一個真實、具體的日常麻煩開始，把那件事做到好用為止。</p>
-        </div>
-        <div class="trust-item">
-          <h3>尊重注意力</h3>
-          <p>不硬塞 onboarding、不濫發推播。打開 App 的第一秒，就能做你來做的那件事。</p>
-        </div>
-        <div class="trust-item">
-          <h3>貼近原生的介面</h3>
-          <p>以 SwiftUI 與原生框架開發，遵循 iOS 介面慣例。各產品的資料處理方式，如實寫在<a href="/privacy/">各自的隱私政策</a>。</p>
-        </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {guides.map((post) => (
+          <a
+            href={post.href}
+            class="spring-card group surface-card p-6 flex flex-col justify-between gap-4 no-underline"
+          >
+            <div>
+              <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                {post.tag}
+              </span>
+              <h3 class="mt-3.5 text-[19px] font-bold text-fg leading-[1.35] group-hover:text-primary transition-colors">
+                {post.title}
+              </h3>
+            </div>
+            <div class="flex items-center justify-between text-[13px] text-fg-4 pt-3 border-t border-line">
+              <span>{post.meta}</span>
+              <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Guide -->
-  <section class="section">
-    <div class="container-shell">
-      <div class="section-head">
-        <p class="eyebrow">03 / Guide</p>
-        <h2>精選文章</h2>
-        <p>圍繞產品領域的實用攻略，以及一人工作室的開發札記。</p>
-      </div>
-      <ul class="post-list">
-        <li>
-          <a class="post-title" href="/guide/taipei-station-toilet/">台北車站找廁所完整攻略：13 個最近最乾淨的選擇</a>
-          <p class="post-excerpt">車站內、地下街、周邊百貨的 13 個公廁選項，標示位置、開放時間與無障礙狀況。</p>
-          <p class="post-meta">公共廁所攻略 · 相關產品：<a href="/findtoilet/">找廁所</a></p>
-        </li>
-        <li>
-          <a class="post-title" href="/guide/accessible-toilet/">全臺無障礙廁所使用指南：怎麼找、誰能用、常見誤解</a>
-          <p class="post-excerpt">無障礙廁所的設計要求、法規標準與使用禮儀，寫給需要的人與想尊重設施的人。</p>
-          <p class="post-meta">公共廁所攻略 · 相關產品：<a href="/findtoilet/">找廁所</a></p>
-        </li>
-        <li>
-          <a class="post-title" href="/guide/solo-dev-first-year/">獨立 App 開發一年心得：從找廁所到取貨吧</a>
-          <p class="post-excerpt">一人工作室做 iOS App 的第一年：產品怎麼選、時間怎麼分、收入從哪來。</p>
-          <p class="post-meta">開發札記</p>
-        </li>
-      </ul>
-      <p><a class="action-link" href="/guide/">瀏覽全部文章</a></p>
-    </div>
-  </section>
-
-  <!-- Contact / Trust -->
-  <section class="section">
-    <div class="container-shell">
-      <div class="section-head">
-        <p class="eyebrow">04 / Contact</p>
-        <h2>聯絡與支援</h2>
-      </div>
-      <div class="trust-list">
-        <div class="trust-item">
-          <h3>使用問題與回報</h3>
-          <p>三個 App 的使用問題、錯誤回報與資料更正，都由 Kenny 本人回覆。<a href="/contact/">前往支援頁</a>。</p>
+  <!-- 支援與隱私橫條 -->
+  <section class="pt-8 pb-6">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="surface-card p-7 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-[24px] md:text-[28px] font-bold text-fg">有使用問題或想許願功能？</h2>
+          <p class="mt-1.5 text-[15px] text-fg-3">來信都由 Kenny 本人回覆，通常 72 小時內會回。</p>
         </div>
-        <div class="trust-item">
-          <h3>Email</h3>
-          <p><a href="mailto:support@kennicraft.com">support@kennicraft.com</a><br />一般事項 72 小時內回覆。</p>
-        </div>
-        <div class="trust-item">
-          <h3>隱私政策</h3>
-          <p>網站與各 App 的資料處理方式分別說明：<a href="/privacy/">隱私政策總覽</a>。</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="mailto:support@kennicraft.com"
+            class="inline-flex items-center h-11 px-5 rounded-full bg-fg text-bg text-[14px] font-[500] no-underline transition-colors hover:bg-primary hover:text-on-primary"
+          >
+            support@kennicraft.com
+          </a>
+          <a
+            href="/contact/"
+            class="inline-flex items-center h-11 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors"
+          >
+            支援說明
+          </a>
+          <a
+            href="/privacy/"
+            class="inline-flex items-center h-11 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors"
+          >
+            隱私政策
+          </a>
         </div>
       </div>
     </div>
