@@ -10,7 +10,7 @@ const guide = defineCollection({
     date: z.string(),
     author: z.string().default("Kenny"),
     readMin: z.number(),
-    category: z.enum(["toilet", "pickup", "dev"]),
+    category: z.enum(["toilet", "pickup", "mish", "dev"]),
     label: z.string(),
   }),
 });

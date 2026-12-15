@@ -52,6 +52,15 @@ const cityGuides: Array<{ title: string; href: string }> = [
   ...(citySlug === "newtaipei"
     ? [{ title: "板橋車站與新板特區找廁所攻略", href: "/guide/banqiao-station-toilet/" }]
     : []),
+  ...(citySlug === "taichung"
+    ? [{ title: "台中車站與逢甲夜市找廁所攻略", href: "/guide/taichung-station-fengjia-toilet/" }]
+    : []),
+  ...(citySlug === "tainan"
+    ? [{ title: "台南中西區與台南車站找廁所攻略", href: "/guide/tainan-downtown-toilet/" }]
+    : []),
+  ...(citySlug === "kaohsiung"
+    ? [{ title: "高雄左營高鐵、巨蛋與駁二找廁所攻略", href: "/guide/kaohsiung-zuoying-pier2-toilet/" }]
+    : []),
   { title: "全臺免費公廁即時定位地圖（網頁版）", href: "/findtoilet/map/" },
   { title: "公廁特優、優等、普通評等制度解析", href: "/guide/toilet-rating-system/" },
   { title: "帶小孩出門：親子廁所與尿布台指南", href: "/guide/kids-family-toilet/" },

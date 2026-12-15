@@ -28,12 +28,26 @@ export const BASE_URL = "https://kennicraft.com";
 /** 行政區頁面產生門檻：少於此數量不產生獨立頁 */
 export const MIN_TOILETS_PER_DISTRICT = 3;
 
+/** 行政區頁面建立搜尋索引與納入 Sitemap 門檻（低於此門檻採 noindex,follow 避免薄內容稀釋） */
+export const INDEXABLE_TOILETS_THRESHOLD = 20;
+
 export const GRADE_LABELS: Record<number, string> = {
   1: "特優級",
   2: "優等級",
   3: "普通級",
   4: "不合格",
 };
+
+/** 依設施 bitmask 轉為可讀標籤 */
+export function facilityLabels(f?: number): string[] {
+  const bits = f ?? 0;
+  const out: string[] = [];
+  if (bits & 4) out.push("無障礙");
+  if (bits & 8) out.push("親子");
+  if (bits & 32) out.push("尿布台");
+  if (bits & 16) out.push("性別友善");
+  return out;
+}
 
 /** 臺 → 台 正規化 */
 export function normalizeCity(name: string): string {

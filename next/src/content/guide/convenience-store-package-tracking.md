@@ -66,6 +66,8 @@ label: "GUIDE"
 
 ## 延伸閱讀
 
+- [黑貓、新竹物流、宅配通、郵局、momo、PChome 怎麼查？台灣宅配單號格式與查詢總整理](/guide/taiwan-courier-tracking-guide/)
+- [海外網購包裹追蹤與 EZ WAY 易利委報關指南](/guide/international-parcel-customs-ezway/)
 - [Pickup 取貨吧 — 21 家物流整合包裹追蹤 App](/packagetracker/)
 - [整合 21 家物流的開發札記：從零做一個包裹追蹤 App](/guide/package-tracking-integration/)
 - [取貨吧隱私政策](/privacy/pickup/)

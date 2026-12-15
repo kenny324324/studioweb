@@ -7,16 +7,23 @@ const ORDER = [
   "taipei-station-toilet",
   "xinyi-ximen-toilet",
   "banqiao-station-toilet",
+  "taichung-station-fengjia-toilet",
+  "tainan-downtown-toilet",
+  "kaohsiung-zuoying-pier2-toilet",
   "kids-family-toilet",
   "accessible-toilet",
   "toilet-rating-system",
   "convenience-store-package-tracking",
+  "taiwan-courier-tracking-guide",
+  "international-parcel-customs-ezway",
+  "reading-notes-book-tracking-guide",
   "package-tracking-integration",
   "solo-dev-first-year",
 ];
 const byOrder = (a: any, b: any) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
 const toilet = posts.filter((p) => p.data.category === "toilet").sort(byOrder);
 const pickup = posts.filter((p) => p.data.category === "pickup").sort(byOrder);
+const mish = posts.filter((p) => p.data.category === "mish").sort(byOrder);
 const dev = posts.filter((p) => p.data.category === "dev").sort(byOrder);
 ---
 
@@ -104,6 +111,36 @@ const dev = posts.filter((p) => p.data.category === "dev").sort(byOrder);
           <a href={`/guide/${p.id}/`} class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-4 no-underline">
             <div>
               <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">取貨指南</span>
+              <h3 class="mt-3.5 text-[20px] font-bold text-fg leading-[1.35] group-hover:text-primary transition-colors">{p.data.title}</h3>
+              <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.65]">{p.data.excerpt}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-line font-mono text-[12px] text-fg-4">
+              <span>{p.data.date} · {p.data.readMin} min read</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 閱讀與筆記方法 -->
+  <section class="py-8 md:py-12">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+        <div>
+          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">閱讀與筆記方法</h2>
+          <p class="mt-1 text-[14.5px] text-fg-3">
+            相關產品：<a href="/mish/" class="text-primary no-underline hover:underline">Mish 讀書筆記</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {mish.map((p) => (
+          <a href={`/guide/${p.id}/`} class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-4 no-underline">
+            <div>
+              <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">閱讀指南</span>
               <h3 class="mt-3.5 text-[20px] font-bold text-fg leading-[1.35] group-hover:text-primary transition-colors">{p.data.title}</h3>
               <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.65]">{p.data.excerpt}</p>
             </div>

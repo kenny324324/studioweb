@@ -10,7 +10,14 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const canonical = `https://kennicraft.com/guide/${post.id}/`;
-const categorySuffix = post.data.category === "dev" ? " · 開發筆記" : post.data.category === "pickup" ? " · 取貨指南" : "";
+const categorySuffix =
+  post.data.category === "dev"
+    ? " · 開發筆記"
+    : post.data.category === "pickup"
+      ? " · 取貨指南"
+      : post.data.category === "mish"
+        ? " · 閱讀指南"
+        : "";
 ---
 <Base
   title={`${post.data.title}｜Kennicraft Guide`}
