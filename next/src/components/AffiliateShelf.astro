@@ -1,0 +1,59 @@
+---
+import {
+  AFFILIATE_DISCLOSURE,
+  getAffiliateOffers,
+  type GuideCategory,
+} from "../lib/monetization";
+
+interface Props {
+  category: GuideCategory;
+  slug: string;
+}
+
+const { category, slug } = Astro.props;
+const offers = getAffiliateOffers(category, slug);
+---
+
+{offers.length > 0 && (
+  <aside
+    aria-label="延伸實用資源"
+    class="not-prose my-8 surface-card p-5 sm:p-6"
+  >
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+      <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-fg-4">
+        USEFUL RESOURCES · 延伸實用資源
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      {offers.map((offer) => (
+        <a
+          href={offer.url}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          class="group flex flex-col justify-between gap-3 p-4 rounded-[12px] bg-bg border border-line no-underline hover:border-primary transition-colors"
+        >
+          <div>
+            <span class="inline-block font-mono text-[11px] text-primary bg-primary-tint px-2 py-0.5 rounded-full">
+              {offer.partner}
+            </span>
+            <p class="mt-2.5 text-[15.5px] font-bold text-fg leading-[1.35] group-hover:text-primary transition-colors">
+              {offer.title}
+            </p>
+            <p class="mt-1.5 text-[13.5px] text-fg-3 leading-[1.6]">
+              {offer.description}
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1 text-[13px] font-[500] text-primary">
+            <span>{offer.cta}</span>
+            <span aria-hidden="true">&nearr;</span>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <p class="mt-4 text-[12px] text-fg-4 leading-[1.6]">
+      {AFFILIATE_DISCLOSURE}
+    </p>
+  </aside>
+)}

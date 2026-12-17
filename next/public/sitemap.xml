@@ -17,23 +17,23 @@
     </url>
     <url>
         <loc>https://kennicraft.com/findtoilet/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-17</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://kennicraft.com/findtoilet/map/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-17</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
         <loc>https://kennicraft.com/mish/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-17</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://kennicraft.com/packagetracker/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-17</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
@@ -63,7 +63,7 @@
     </url>
     <url>
         <loc>https://kennicraft.com/guide/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-17</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -77,13 +77,28 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://kennicraft.com/guide/book-recommendation-list-for-busy-readers/</loc>
+        <lastmod>2026-12-17</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://kennicraft.com/guide/convenience-store-package-tracking/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-17</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/how-to-build-daily-reading-habit/</loc>
+        <lastmod>2026-12-17</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://kennicraft.com/guide/international-parcel-customs-ezway/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-17</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/japan-taobao-consolidation-parcel-guide/</loc>
+        <lastmod>2026-12-17</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -103,7 +118,12 @@
     </url>
     <url>
         <loc>https://kennicraft.com/guide/reading-notes-book-tracking-guide/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-17</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/shopee-spx-pickup-guide/</loc>
+        <lastmod>2026-12-17</lastmod>
         <priority>0.7</priority>
     </url>
     <url>

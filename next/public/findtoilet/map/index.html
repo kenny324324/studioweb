@@ -78,6 +78,8 @@
 
     <!-- 廣告：由 assets/ads-config.js 統一設定；未填入真實 slot 時不載入廣告資源 -->
     <script src="../../assets/ads-config.js"></script>
+    <!-- 贊助與下載追蹤：由 assets/monetization-config.js 統一設定；未填入網址時不顯示贊助入口 -->
+    <script src="../../assets/monetization-config.js"></script>
     <script>
     (function () {
         var s = window.KENNY_ADS && window.KENNY_ADS.slots;
@@ -483,6 +485,41 @@
             color: #fff !important; font-weight: 700; font-size: 13px;
         }
 
+        /* Support developer slots (hidden until assets/monetization-config.js has support.url) */
+        .support-card {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: var(--radius);
+            background: rgba(250, 158, 71, 0.08);
+            border: 1px solid rgba(250, 158, 71, 0.25);
+        }
+        .support-card.visible { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .support-card-body { flex: 1; min-width: 0; }
+        .support-card-title { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+        .support-card-note { font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px; line-height: 1.45; }
+        .support-card-btn {
+            flex-shrink: 0;
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 7px 12px; border-radius: 50px;
+            background: var(--orange); color: #fff;
+            font-size: 0.78rem; font-weight: 600; text-decoration: none;
+            white-space: nowrap;
+        }
+        .sheet-support-link {
+            display: none;
+            margin: 12px 0 4px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.03);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            text-decoration: none;
+            text-align: center;
+        }
+        .sheet-support-link.visible { display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .sheet-support-link strong { color: var(--text); font-weight: 600; }
+
     </style>
 </head>
 <body>
@@ -502,7 +539,7 @@
             <strong>找廁所！Find Toilet</strong>
             <span>免費 — 離線查詢 · 社群評價 · 即時導航</span>
         </div>
-        <a href="https://apps.apple.com/app/id6752564383" class="app-banner-btn">開啟</a>
+        <a href="https://apps.apple.com/tw/app/id6752564383" data-app-campaign="kennicraft_map_banner" class="app-banner-btn">開啟</a>
     </div>
 
     <!-- Map area -->
@@ -578,6 +615,10 @@
         </div>
         <div class="sheet-scroll" id="sheetScroll">
             <div class="sheet-list" id="nearbyList"></div>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="sheet-support-link" id="sheetSupportLink">
+                <span class="mi mi-xs" style="color:var(--orange)">local_cafe</span>
+                <span id="sheetSupportText"></span>
+            </a>
         </div>
     </div>
 
@@ -649,13 +690,25 @@
                     <div class="review-lock-overlay">
                         <div class="review-lock-icon"><span class="mi" style="font-size:28px">lock</span></div>
                         <div class="review-lock-text">下載 App 查看真實評價</div>
-                        <a href="https://apps.apple.com/app/id6752564383" class="review-lock-btn">免費下載</a>
+                        <a href="https://apps.apple.com/tw/app/id6752564383" data-app-campaign="kennicraft_map_review" class="review-lock-btn">免費下載</a>
                     </div>
                 </div>
             </div>
 
             <!-- Ad slot: detail sheet（未設定真實 slot 時保持空白且不佔空間） -->
             <div class="ad-slot" id="detailAdSlot"></div>
+
+            <!-- Support developer card（於 assets/monetization-config.js 填入贊助網址後自動顯示） -->
+            <div class="support-card" id="detailSupportCard">
+                <div class="support-card-body">
+                    <div class="support-card-title" id="detailSupportTitle"></div>
+                    <div class="support-card-note" id="detailSupportNote"></div>
+                </div>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="support-card-btn" id="detailSupportBtn">
+                    <span class="mi mi-xs" style="color:#fff">local_cafe</span>
+                    <span id="detailSupportLabel"></span>
+                </a>
+            </div>
         </div>
     </div>
 
@@ -1300,6 +1353,47 @@
                 setSheetState('medium');
             }
         });
+
+        // ===== Monetization & Support Config =====
+        (function initMonetization() {
+            var m = window.KENNY_MONETIZATION;
+            if (!m) return;
+
+            var pt = (m.appleProviderToken || '').trim();
+            if (pt) {
+                document.querySelectorAll('[data-app-campaign]').forEach(function(link) {
+                    var ct = link.getAttribute('data-app-campaign');
+                    if (!ct) return;
+                    link.href = 'https://apps.apple.com/app/apple-store/id6752564383?pt=' +
+                        encodeURIComponent(pt) + '&ct=' + encodeURIComponent(ct) + '&mt=8';
+                });
+            }
+
+            var sup = m.support;
+            var supUrl = sup && sup.url ? sup.url.trim() : '';
+            if (supUrl) {
+                var detailCard = document.getElementById('detailSupportCard');
+                var detailTitle = document.getElementById('detailSupportTitle');
+                var detailNote = document.getElementById('detailSupportNote');
+                var detailBtn = document.getElementById('detailSupportBtn');
+                var detailLabel = document.getElementById('detailSupportLabel');
+                if (detailCard && detailBtn) {
+                    detailTitle.textContent = sup.detailTitle || '有幫上忙嗎？支持一人開發者';
+                    detailNote.textContent = sup.detailNote || '';
+                    detailLabel.textContent = sup.label || '請開發者喝杯咖啡';
+                    detailBtn.href = supUrl;
+                    detailCard.classList.add('visible');
+                }
+
+                var sheetLink = document.getElementById('sheetSupportLink');
+                var sheetText = document.getElementById('sheetSupportText');
+                if (sheetLink && sheetText) {
+                    sheetText.textContent = sup.listNote || sup.label || '請開發者喝杯咖啡';
+                    sheetLink.href = supUrl;
+                    sheetLink.classList.add('visible');
+                }
+            }
+        })();
 
     })();
     </script>

@@ -59,6 +59,8 @@ label: "GUIDE"
 
 ## 延伸閱讀
 
+- [上班族每天讀書 20 分鐘可行嗎？通勤、睡前建立穩定閱讀習慣的 5 個實作方法](/guide/how-to-build-daily-reading-habit/)
+- [書單越存越長卻沒翻開？2026 給忙碌大人的 8 本高回報入門書單與挑書原則](/guide/book-recommendation-list-for-busy-readers/)
 - [Mish 讀書筆記與閱讀紀錄 — iOS App 介紹](/mish/)
 - [獨立開發第一年心得：一人工作室做三個 App 的真實紀錄](/guide/solo-dev-first-year/)
 - [全部攻略與開發筆記](/guide/)

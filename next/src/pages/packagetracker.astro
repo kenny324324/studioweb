@@ -1,9 +1,23 @@
 ---
 import Base from "../layouts/Base.astro";
+import RelatedGuidesSection from "../components/RelatedGuidesSection.astro";
+import { getCollection } from "astro:content";
 import { appStoreUrl } from "../lib/appLinks";
 
 const downloadHero = appStoreUrl("pickup", "kennicraft_product_pickup_hero");
 const downloadFooter = appStoreUrl("pickup", "kennicraft_product_pickup_footer");
+
+const GUIDE_ORDER = [
+  "convenience-store-package-tracking",
+  "shopee-spx-pickup-guide",
+  "taiwan-courier-tracking-guide",
+  "international-parcel-customs-ezway",
+  "japan-taobao-consolidation-parcel-guide",
+  "package-tracking-integration",
+];
+const relatedGuides = (await getCollection("guide"))
+  .filter((p) => p.data.category === "pickup" || p.id === "package-tracking-integration")
+  .sort((a, b) => GUIDE_ORDER.indexOf(a.id) - GUIDE_ORDER.indexOf(b.id));
 
 const screenshots = [
   { label: "包裹總覽", base: "sc1", alt: "取貨吧主畫面：所有物流的包裹整合在同一清單" },
@@ -310,6 +324,14 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <!-- 相關攻略 -->
+  <RelatedGuidesSection
+    guides={relatedGuides}
+    heading="相關查件與取貨攻略"
+    subheading="超商、蝦皮智取店、國內宅配、海外集運與 EZ WAY 報關實用指南。"
+    badge="取貨指南"
+  />
 
   <!-- FAQ -->
   <section class="py-12 md:py-16">

@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AppPromoCard from "../../components/AppPromoCard.astro";
+import AffiliateShelf from "../../components/AffiliateShelf.astro";
 import { getCollection, render } from "astro:content";
 import type { AppKey } from "../../lib/appLinks";
 
@@ -69,6 +70,7 @@ const campaignTag = `kennicraft_guide_${post.data.category}`;
         <AppPromoCard app={promoApp} campaign={campaignTag} variant="compact" />
       )}
       <Content />
+      <AffiliateShelf category={post.data.category} slug={post.id} />
       <AppPromoCard app={promoApp} campaign={campaignTag} variant="card" />
     </article>
   </div>

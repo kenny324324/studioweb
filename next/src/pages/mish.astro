@@ -1,9 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
+import RelatedGuidesSection from "../components/RelatedGuidesSection.astro";
+import { getCollection } from "astro:content";
 import { appStoreUrl } from "../lib/appLinks";
 
 const downloadHero = appStoreUrl("mish", "kennicraft_product_mish_hero");
 const downloadFooter = appStoreUrl("mish", "kennicraft_product_mish_footer");
+
+const GUIDE_ORDER = [
+  "reading-notes-book-tracking-guide",
+  "how-to-build-daily-reading-habit",
+  "book-recommendation-list-for-busy-readers",
+];
+const relatedGuides = (await getCollection("guide"))
+  .filter((p) => p.data.category === "mish")
+  .sort((a, b) => GUIDE_ORDER.indexOf(a.id) - GUIDE_ORDER.indexOf(b.id));
 
 const screenshots = [
   { label: "專屬書櫃", base: "sc1", alt: "Mish 書櫃畫面：閱讀中、待讀與全部書籍分頁" },
@@ -208,6 +219,14 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <!-- 相關閱讀攻略 -->
+  <RelatedGuidesSection
+    guides={relatedGuides}
+    heading="閱讀方法與精選書單"
+    subheading="零焦慮的輕量讀書筆記、每天 20 分鐘習慣養成與忙碌大人入門書單。"
+    badge="閱讀指南"
+  />
 
   <!-- FAQ -->
   <section class="py-12 md:py-16">

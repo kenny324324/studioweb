@@ -63,7 +63,9 @@ label: "GUIDE"
 
 ## 延伸閱讀
 
+- [日本亞馬遜、樂天與淘寶集運包裹怎麼追？跨國單號轉換、合箱避坑與省運費清單](/guide/japan-taobao-consolidation-parcel-guide/)
 - [7-11、全家、蝦皮店到店包裹怎麼查？台灣超商查貨態與取貨期限總整理](/guide/convenience-store-package-tracking/)
+- [蝦皮店到店、智取店與隔日到貨怎麼取？取貨期限、付款方式與逾期退件處理攻略](/guide/shopee-spx-pickup-guide/)
 - [黑貓、新竹物流、宅配通、郵局、momo、PChome 怎麼查？台灣宅配單號格式與查詢總整理](/guide/taiwan-courier-tracking-guide/)
 - [Pickup 取貨吧 — 21 家物流整合包裹追蹤 App](/packagetracker/)
 

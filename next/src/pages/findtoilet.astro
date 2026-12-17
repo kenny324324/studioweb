@@ -1,9 +1,24 @@
 ---
 import Base from "../layouts/Base.astro";
+import RelatedGuidesSection from "../components/RelatedGuidesSection.astro";
+import { getCollection } from "astro:content";
 import { appStoreUrl } from "../lib/appLinks";
+import { SUPPORT_CONFIG } from "../lib/monetization";
 
 const downloadHero = appStoreUrl("toilet", "kennicraft_product_toilet_hero");
 const downloadFooter = appStoreUrl("toilet", "kennicraft_product_toilet_footer");
+
+const GUIDE_ORDER = [
+  "taipei-station-toilet",
+  "xinyi-ximen-toilet",
+  "banqiao-station-toilet",
+  "taichung-station-fengjia-toilet",
+  "tainan-downtown-toilet",
+  "kaohsiung-zuoying-pier2-toilet",
+];
+const relatedGuides = (await getCollection("guide"))
+  .filter((p) => GUIDE_ORDER.includes(p.id))
+  .sort((a, b) => GUIDE_ORDER.indexOf(a.id) - GUIDE_ORDER.indexOf(b.id));
 
 const features = [
   {
@@ -258,6 +273,14 @@ const faqs = [
     </div>
   </section>
 
+  <!-- 相關公廁攻略 -->
+  <RelatedGuidesSection
+    guides={relatedGuides}
+    heading="熱門車站與商圈找廁所攻略"
+    subheading="整理北中南重點車站、商圈與夜市實測公廁動線、無障礙與親子尿布台位置。"
+    badge="公廁攻略"
+  />
+
   <!-- FAQ -->
   <section class="py-12 md:py-16">
     <div class="max-w-[1400px] mx-auto px-5 md:px-6">
@@ -307,6 +330,12 @@ const faqs = [
           <a href="mailto:support@kennicraft.com?subject=%5B%E6%89%BE%E5%BB%81%E6%89%80%5D%20%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C" class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors">
             寫信回報
           </a>
+          {SUPPORT_CONFIG.url && (
+            <a href={SUPPORT_CONFIG.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-primary hover:text-primary transition-colors">
+              <span>{SUPPORT_CONFIG.label}</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          )}
         </div>
       </div>
     </div>
