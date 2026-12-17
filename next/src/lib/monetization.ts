@@ -38,7 +38,7 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
     title: "領取本月免運券與店到店優惠",
     description: "下單前先領免運券與商城折價券，再搭配 Pickup 取貨吧追蹤每筆貨態不漏領。",
     cta: "前往領券",
-    url: "",
+    url: "https://s.shopee.tw/1LiAm2lYot",
     categories: ["pickup"],
     slugs: [
       "shopee-spx-pickup-guide",
@@ -48,11 +48,11 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
   },
   {
     id: "shopee-crossborder-essentials",
-    partner: "蝦皮購物",
-    title: "網購拆箱與居家收納實用小物",
-    description: "常買跨境與多筆網購必備的開箱器、熱感應遮蔽滾輪與玄關包裹收納籃。",
-    cta: "查看精選",
-    url: "",
+    partner: "蝦皮商城",
+    title: "逛蝦皮商城品牌館與網購收納小物",
+    description: "正品保障與 15 天鑑賞期，日常補貨或挑拆箱收納小物，再統一丟進 Pickup 取貨吧追蹤。",
+    cta: "逛蝦皮商城",
+    url: "https://s.shopee.tw/5fr9wEcbke",
     categories: ["pickup"],
     slugs: [
       "japan-taobao-consolidation-parcel-guide",
