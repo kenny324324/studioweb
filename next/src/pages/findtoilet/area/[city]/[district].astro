@@ -12,6 +12,10 @@ import {
   topToilets,
   type Toilet,
 } from "../../../../lib/toilets";
+import { appStoreUrl } from "../../../../lib/appLinks";
+
+const areaBannerDownload = appStoreUrl("toilet", "kennicraft_area_district_banner");
+const areaCtaDownload = appStoreUrl("toilet", "kennicraft_area_district_cta");
 
 export function getStaticPaths() {
   return getCities().flatMap((c) => {
@@ -282,7 +286,7 @@ const faqLd = {
             <div class="app-banner-name">找廁所！Find Toilet</div>
             <div class="app-banner-desc">在 App Store 免費下載</div>
         </div>
-        <a href="https://apps.apple.com/app/id6752564383" class="app-banner-btn">下載</a>
+        <a href={areaBannerDownload} class="app-banner-btn">下載</a>
     </div>
 
     <div class="container">
@@ -410,7 +414,7 @@ const faqLd = {
         <div class="cta-section">
             <h2>下載找廁所 App</h2>
             <p>GPS 即時定位附近公廁，查看評等、無障礙與親子設施，地下街也能離線查詢</p>
-            <a href="https://apps.apple.com/app/id6752564383" class="cta-btn">免費下載 iOS App</a>
+            <a href={areaCtaDownload} class="cta-btn">免費下載 iOS App</a>
         </div>
 
         <footer>

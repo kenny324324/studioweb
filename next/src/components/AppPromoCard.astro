@@ -1,0 +1,152 @@
+---
+import { APPS, appStoreUrl, type AppKey } from "../lib/appLinks";
+
+interface Props {
+  app: AppKey | "studio";
+  campaign: string;
+  variant?: "compact" | "card";
+}
+
+const { app, campaign, variant = "card" } = Astro.props;
+const single = app === "studio" ? null : APPS[app];
+const studioApps = [APPS.pickup, APPS.toilet, APPS.mish];
+---
+
+{variant === "compact" && single && (
+  <aside
+    aria-label={`${single.name} 快速入口`}
+    class="not-prose my-6 surface-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+  >
+    <div class="flex items-center gap-3.5 min-w-0">
+      <img
+        src={single.icon}
+        alt={`${single.name} App icon`}
+        width="44"
+        height="44"
+        class="w-11 h-11 rounded-[12px] border border-line shrink-0"
+      />
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[15px] font-bold text-fg leading-tight">{single.name}</span>
+          <span class="font-mono text-[11px] text-primary bg-primary-tint px-2 py-0.5 rounded-full">
+            {single.badge}
+          </span>
+        </div>
+        <p class="mt-1 text-[13.5px] text-fg-3 leading-[1.45]">{single.tagline}</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <a
+        href={appStoreUrl(single.key, `${campaign}_top`)}
+        class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-primary text-on-primary text-[13.5px] font-[500] no-underline hover:opacity-90 transition-opacity"
+      >
+        <span>免費下載</span>
+        <span aria-hidden="true">&nearr;</span>
+      </a>
+      <a
+        href={single.secondaryCta.href}
+        class="inline-flex items-center h-10 px-3.5 rounded-full border border-line-strong text-fg text-[13px] font-[500] no-underline hover:border-fg transition-colors"
+      >
+        {single.secondaryCta.label}
+      </a>
+    </div>
+  </aside>
+)}
+
+{variant === "card" && single && (
+  <aside
+    aria-label={`下載 ${single.name}`}
+    class="not-prose mt-10 mb-6 surface-card p-6 sm:p-7 flex flex-col gap-5"
+  >
+    <div class="flex items-start gap-4">
+      <img
+        src={single.icon}
+        alt={`${single.name} App icon`}
+        width="56"
+        height="56"
+        class="w-14 h-14 rounded-[15px] border border-line shrink-0"
+      />
+      <div class="min-w-0">
+        <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+          {single.badge}
+        </span>
+        <h2 class="mt-2 text-[21px] sm:text-[23px] font-bold text-fg leading-[1.25]">
+          {single.name} — {single.tagline}
+        </h2>
+        <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.68]">{single.description}</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 pt-1">
+      <a
+        href={appStoreUrl(single.key, `${campaign}_bottom`)}
+        class="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-primary text-on-primary text-[14.5px] font-[500] no-underline hover:opacity-90 transition-opacity"
+      >
+        <span>{single.primaryCta}</span>
+        <span aria-hidden="true">&nearr;</span>
+      </a>
+      <a
+        href={single.secondaryCta.href}
+        class="inline-flex items-center h-11 px-4 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors"
+      >
+        {single.secondaryCta.label}
+      </a>
+    </div>
+
+    <p class="font-mono text-[12px] text-fg-4">{single.note}</p>
+  </aside>
+)}
+
+{variant === "card" && app === "studio" && (
+  <aside
+    aria-label="Kennicraft 作品一覽"
+    class="not-prose mt-10 mb-6 surface-card p-6 sm:p-7 flex flex-col gap-5"
+  >
+    <div>
+      <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+        KENNICRAFT APPS
+      </span>
+      <h2 class="mt-2 text-[21px] sm:text-[23px] font-bold text-fg leading-[1.25]">
+        文章中提到的三款 iOS 小工具
+      </h2>
+      <p class="mt-1.5 text-[14.5px] text-fg-3 leading-[1.65]">
+        皆為一人工作室獨立開發，免費下載試用。
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+      {studioApps.map((item) => (
+        <div class="rounded-[18px] border border-line bg-bg p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img
+              src={item.icon}
+              alt={`${item.name} App icon`}
+              width="40"
+              height="40"
+              class="w-10 h-10 rounded-[10px] border border-line shrink-0"
+            />
+            <div class="min-w-0">
+              <div class="text-[14.5px] font-bold text-fg leading-tight">{item.name}</div>
+              <div class="text-[12px] text-fg-4 mt-0.5">{item.badge}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <a
+              href={appStoreUrl(item.key, `${campaign}_studio`)}
+              class="inline-flex items-center gap-1 h-9 px-3.5 rounded-full bg-primary text-on-primary text-[12.5px] font-[500] no-underline hover:opacity-90 transition-opacity"
+            >
+              <span>下載</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a
+              href={item.productHref}
+              class="inline-flex items-center h-9 px-3 rounded-full border border-line-strong text-fg text-[12.5px] font-[500] no-underline hover:border-fg transition-colors"
+            >
+              介紹
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </aside>
+)}

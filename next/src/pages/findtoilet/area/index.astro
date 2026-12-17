@@ -1,5 +1,8 @@
 ---
 import { BASE_URL, getCities, grandTotal } from "../../../lib/toilets";
+import { appStoreUrl } from "../../../lib/appLinks";
+
+const areaBannerDownload = appStoreUrl("toilet", "kennicraft_area_index");
 
 const cities = [...getCities()].sort((a, b) => b.total - a.total);
 const total = grandTotal();
@@ -121,7 +124,7 @@ const breadcrumbLd = {
             <div class="app-banner-name">找廁所！Find Toilet</div>
             <div class="app-banner-desc">在 App Store 免費下載</div>
         </div>
-        <a href="https://apps.apple.com/app/id6752564383" class="app-banner-btn">下載</a>
+        <a href={areaBannerDownload} class="app-banner-btn">下載</a>
     </div>
 
     <div class="container">

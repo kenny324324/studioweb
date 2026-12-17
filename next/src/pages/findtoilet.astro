@@ -1,5 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import { appStoreUrl } from "../lib/appLinks";
+
+const downloadHero = appStoreUrl("toilet", "kennicraft_product_toilet_hero");
+const downloadFooter = appStoreUrl("toilet", "kennicraft_product_toilet_footer");
 
 const features = [
   {
@@ -160,7 +164,7 @@ const faqs = [
 
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href="https://apps.apple.com/tw/app/id6752564383"
+              href={downloadHero}
               class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline transition-all duration-200 hover:opacity-90 active:scale-[0.97]"
             >
               <span>App Store 免費下載</span>
@@ -290,7 +294,7 @@ const faqs = [
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-3">
-          <a href="https://apps.apple.com/tw/app/id6752564383" class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline hover:opacity-90 transition-opacity">
+          <a href={downloadFooter} class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline hover:opacity-90 transition-opacity">
             <span>前往 App Store</span>
             <span aria-hidden="true">&nearr;</span>
           </a>

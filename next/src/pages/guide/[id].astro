@@ -1,6 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AppPromoCard from "../../components/AppPromoCard.astro";
 import { getCollection, render } from "astro:content";
+import type { AppKey } from "../../lib/appLinks";
 
 export async function getStaticPaths() {
   const posts = await getCollection("guide");
@@ -18,10 +20,24 @@ const categorySuffix =
       : post.data.category === "mish"
         ? " · 閱讀指南"
         : "";
+
+const promoApp: AppKey | "studio" =
+  post.data.category === "toilet"
+    ? "toilet"
+    : post.data.category === "pickup"
+      ? "pickup"
+      : post.data.category === "mish"
+        ? "mish"
+        : post.id === "package-tracking-integration"
+          ? "pickup"
+          : "studio";
+const pageTheme = promoApp === "studio" ? undefined : promoApp;
+const campaignTag = `kennicraft_guide_${post.data.category}`;
 ---
 <Base
   title={`${post.data.title}｜Kennicraft Guide`}
   description={post.data.description}
+  theme={pageTheme}
   current="guide"
   backHref="/guide/"
   backLabel="全部文章"
@@ -49,7 +65,11 @@ const categorySuffix =
     <article class="prose">
       <p class="page-meta"><a href="/guide/">&larr; Guide</a> · {post.data.author} · {post.data.date} · {post.data.readMin} min read{categorySuffix}</p>
       <h1>{post.data.title}</h1>
+      {promoApp !== "studio" && (
+        <AppPromoCard app={promoApp} campaign={campaignTag} variant="compact" />
+      )}
       <Content />
+      <AppPromoCard app={promoApp} campaign={campaignTag} variant="card" />
     </article>
   </div>
 

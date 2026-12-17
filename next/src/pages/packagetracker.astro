@@ -1,5 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import { appStoreUrl } from "../lib/appLinks";
+
+const downloadHero = appStoreUrl("pickup", "kennicraft_product_pickup_hero");
+const downloadFooter = appStoreUrl("pickup", "kennicraft_product_pickup_footer");
 
 const screenshots = [
   { label: "包裹總覽", base: "sc1", alt: "取貨吧主畫面：所有物流的包裹整合在同一清單" },
@@ -197,7 +201,7 @@ const faqs = [
 
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href="https://apps.apple.com/tw/app/id6758759908"
+              href={downloadHero}
               class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline transition-all duration-200 hover:opacity-90 active:scale-[0.97]"
             >
               <span>App Store 免費下載</span>
@@ -343,7 +347,7 @@ const faqs = [
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-3">
-          <a href="https://apps.apple.com/tw/app/id6758759908" class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline hover:opacity-90 transition-opacity">
+          <a href={downloadFooter} class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline hover:opacity-90 transition-opacity">
             <span>前往 App Store</span>
             <span aria-hidden="true">&nearr;</span>
           </a>
