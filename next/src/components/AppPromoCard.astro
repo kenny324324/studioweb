@@ -70,8 +70,9 @@ const studioApps = [APPS.pickup, APPS.toilet, APPS.mish];
         <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
           {single.badge}
         </span>
-        <h2 class="mt-2 text-[21px] sm:text-[23px] font-bold text-fg leading-[1.25]">
-          {single.name} — {single.tagline}
+        <h2 class="mt-2 text-[20px] sm:text-[22px] font-bold text-fg leading-[1.35] [text-wrap:pretty]">
+          <span class="block">{single.name}</span>
+          <span class="block mt-0.5 text-[16px] sm:text-[17px] font-semibold text-fg-2">{single.tagline}</span>
         </h2>
         <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.68]">{single.description}</p>
       </div>

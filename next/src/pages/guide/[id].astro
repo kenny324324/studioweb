@@ -34,6 +34,10 @@ const promoApp: AppKey | "studio" =
           : "studio";
 const pageTheme = promoApp === "studio" ? undefined : promoApp;
 const campaignTag = `kennicraft_guide_${post.data.category}`;
+const titleMatch = post.data.title.match(/^(.+?[：？])(.+)$/);
+const titleLines = titleMatch
+  ? [titleMatch[1], titleMatch[2].trim()]
+  : [post.data.title];
 ---
 <Base
   title={`${post.data.title}｜Kennicraft Guide`}
@@ -63,13 +67,21 @@ const campaignTag = `kennicraft_guide_${post.data.category}`;
   </Fragment>
 
   <div class="container-reading">
-    <article class="prose">
-      <p class="page-meta"><a href="/guide/">&larr; Guide</a> · {post.data.author} · {post.data.date} · {post.data.readMin} min read{categorySuffix}</p>
-      <h1>{post.data.title}</h1>
+    <article>
+      <header class="guide-header">
+        <p class="page-meta"><a href="/guide/">&larr; Guide</a> · {post.data.author} · {post.data.date} · {post.data.readMin} min read{categorySuffix}</p>
+        <h1 class="guide-title">
+          {titleLines.map((line) => (
+            <span class="block">{line}</span>
+          ))}
+        </h1>
+      </header>
       {promoApp !== "studio" && (
         <AppPromoCard app={promoApp} campaign={campaignTag} variant="compact" />
       )}
-      <Content />
+      <div class="prose">
+        <Content />
+      </div>
       <AffiliateShelf category={post.data.category} slug={post.id} />
       <AppPromoCard app={promoApp} campaign={campaignTag} variant="card" />
     </article>
