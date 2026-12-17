@@ -1,0 +1,111 @@
+---
+import FindToiletMap from "../../components/findtoilet/FindToiletMap";
+---
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>附近廁所地圖查詢（全台 12,800+ 間免費公廁）— GPS 即時定位｜找廁所</title>
+  <meta name="description" content="免下載打開瀏覽器立即 GPS 定位附近廁所！收錄全台超過 12,800 間環境部免費公共廁所，涵蓋捷運站、百貨、公園與超商；可篩選特優評等、無障礙與親子尿布台，一鍵導航。" />
+  <link rel="canonical" href="https://kennicraft.com/findtoilet/map/" />
+  <link rel="icon" type="image/png" href="/assets/findtoilet/icon-160.png?v=2" />
+
+  <!-- Smart App Banner -->
+  <meta name="apple-itunes-app" content="app-id=6752564383" />
+
+  <!-- PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="找廁所" />
+  <link rel="apple-touch-icon" href="/assets/findtoilet/icon-160.png?v=2" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="附近廁所地圖查詢 — 全台 12,800+ 間免費公廁 GPS 定位" />
+  <meta property="og:description" content="免下載即時定位附近公共廁所，收錄全台超過 12,800 間公廁，免費篩選特優評等、無障礙與親子尿布台。" />
+  <meta property="og:url" content="https://kennicraft.com/findtoilet/map/" />
+  <meta property="og:site_name" content="Kennicraft" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:image" content="https://kennicraft.com/assets/findtoilet/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="附近廁所地圖查詢 — 全台 12,800+ 間免費公廁 GPS 定位" />
+  <meta name="twitter:description" content="免下載即時定位附近公共廁所，收錄全台超過 12,800 間公廁，免費篩選特優評等、無障礙與親子尿布台。" />
+  <meta name="twitter:image" content="https://kennicraft.com/assets/findtoilet/og-image.png" />
+
+  <meta name="robots" content="index, follow" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://kennicraft.com/findtoilet/map/" />
+
+  <!-- JSON-LD -->
+  <script is:inline type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "附近公廁地圖 - 找廁所！Find Toilet",
+    "url": "https://kennicraft.com/findtoilet/map/",
+    "description": "線上查詢全台灣附近公共廁所位置，GPS 即時定位，查看評等與設施資訊。涵蓋台北、台中、高雄、台南等全台超過 12,000 個公廁地點。",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "author": { "@type": "Organization", "name": "Kennicraft" }
+  }
+  </script>
+  <script is:inline type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "附近哪裡有公共廁所？", "acceptedAnswer": { "@type": "Answer", "text": "打開找廁所網頁版地圖，允許定位後即可看到附近所有公共廁所位置，包含評等、無障礙設施等資訊。" } },
+      { "@type": "Question", "name": "這個公廁地圖涵蓋哪些地方？", "acceptedAnswer": { "@type": "Answer", "text": "涵蓋全台灣超過 12,000 個公共廁所地點，包含百貨公司、捷運站、火車站、高鐵站、公園、觀光景點、政府機關等場所。" } },
+      { "@type": "Question", "name": "可以篩選無障礙廁所嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以！使用篩選功能即可快速找到無障礙廁所、親子廁所、有尿布台的廁所等。" } }
+    ]
+  }
+  </script>
+  <script is:inline type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Kennicraft", "item": "https://kennicraft.com/" },
+      { "@type": "ListItem", "position": 2, "name": "找廁所", "item": "https://kennicraft.com/findtoilet/" },
+      { "@type": "ListItem", "position": 3, "name": "網頁版地圖", "item": "https://kennicraft.com/findtoilet/map/" }
+    ]
+  }
+  </script>
+
+  <!-- 廣告與贊助追蹤設定 -->
+  <script is:inline src="/assets/ads-config.js"></script>
+  <script is:inline src="/assets/monetization-config.js"></script>
+  <script is:inline>
+  (function () {
+    var s = window.KENNY_ADS && window.KENNY_ADS.slots;
+    if (s && (s.mapDetail || s.mapList)) {
+      var el = document.createElement('script');
+      el.async = true; el.crossOrigin = 'anonymous';
+      el.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + window.KENNY_ADS.client;
+      document.head.appendChild(el);
+    }
+  })();
+  </script>
+
+  <!-- Brand Fonts & Material Symbols -->
+  <link rel="stylesheet" href="/assets/fonts/brand-fonts.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=swap" />
+</head>
+<body>
+  <FindToiletMap client:only="react" />
+
+  <noscript>
+    <div style="padding:2rem;">
+      <h2>附近公廁地圖 — 找廁所！Find Toilet</h2>
+      <p>線上查詢附近公共廁所位置，涵蓋全台灣超過 12,000 個公廁地點。支援 GPS 即時定位，查看廁所評等、無障礙設施、親子友善設備。台北公廁、台中公廁、高雄公廁、台南公廁一次查詢。</p>
+      <p><a href="/findtoilet/">找廁所 App 介紹</a> · <a href="/findtoilet/area/">依縣市查詢公廁</a> · <a href="/">Kennicraft</a> · <a href="/privacy/website/">網站隱私說明</a></p>
+    </div>
+  </noscript>
+</body>
+</html>
