@@ -1,0 +1,299 @@
+---
+import Base from "../../layouts/Base.astro";
+import AffiliateShelf from "../../components/AffiliateShelf.astro";
+import TrailExplorer from "../../components/trails/TrailExplorer";
+import { getCollection } from "astro:content";
+import {
+  STATUS_META,
+  formatUpdatedDate,
+  trailDataset,
+} from "../../lib/trails";
+
+const updatedDate = formatUpdatedDate(trailDataset.updatedAt);
+const totalTrails = trailDataset.stats.total;
+const openCount = trailDataset.stats.byStatus.open ?? 0;
+const closedTrails = trailDataset.trails.filter(
+  (t) => t.status === "closed" || t.status === "partial",
+);
+const counties = Object.entries(trailDataset.stats.byCounty).sort(
+  (a, b) => b[1] - a[1],
+);
+
+const allGuides = await getCollection("guide");
+const trailGuides = allGuides.filter((g) => g.data.category === "trails");
+
+const canonical = "https://kennicraft.com/trails/";
+const pageTitle = `台灣自然步道地圖＆即時路況查詢（全台 ${totalTrails} 條官方步道）｜Kennicraft`;
+const pageDesc = `出發前 3 秒查台灣 ${totalTrails} 條林業保育署官方自然步道是否開放或封閉！支援 GPS 找附近步道、依縣市／難度 1–5 級／半天或一日行程快速篩選，每日自動同步最新封閉與預計開放日期。`;
+---
+
+<Base
+  title={pageTitle}
+  description={pageDesc}
+  theme="trails"
+  current="apps"
+  backHref="/"
+  backLabel="Kennicraft"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="robots" content="index, follow" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: "台灣自然步道地圖＆即時路況查詢",
+        url: canonical,
+        description: pageDesc,
+        applicationCategory: "TravelApplication",
+        operatingSystem: "Web",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "TWD" },
+        author: { "@type": "Organization", name: "Kennicraft" },
+      })}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        name: "台灣官方自然步道基本資料與即時路況整合集",
+        description: `彙整農業部林業及自然保育署全台 ${totalTrails} 條自然步道難度、長度、海拔、入口座標與最新開放／封閉路況。`,
+        url: canonical,
+        dateModified: trailDataset.updatedAt,
+        creator: {
+          "@type": "Organization",
+          name: "農業部林業及自然保育署",
+        },
+        license: "https://data.gov.tw/license",
+      })}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "台灣自然步道現在有沒有封閉要怎麼查？",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `本工具每日自動同步農業部林業及自然保育署「台灣山林悠遊網」即時路況。打開頁面上方即可點擊「暫停開放」或「部分封閉／注意」篩選，並查看封閉路段與官方預計重新開放日期。`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: "新手或帶小孩適合走幾級的自然步道？",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "建議優先篩選「難度 1 級（新手親子）」且行程為「半天」的步道。目前全台共有 47 條官方 1 級自然步道，坡度平緩且多有完善木棧道或碎石步道，並可進一步勾選「小客車可達」方便停車。",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "這裡收錄的步道資料來源與更新頻率是什麼？",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `資料直接來自農業部林業及自然保育署台灣山林悠遊網公開 API，涵蓋全台 ${totalTrails} 條國家級與區域自然步道，系統透過自動化排程每日檢查並更新路況。`,
+            },
+          },
+        ],
+      })}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Kennicraft", item: "https://kennicraft.com/" },
+          { "@type": "ListItem", position: 2, name: "台灣自然步道地圖", item: canonical },
+        ],
+      })}
+    />
+  </Fragment>
+
+  <!-- Hero + 互動地圖工具（首屏直達工具） -->
+  <section class="pt-24 md:pt-28 pb-10">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[780px] mb-6">
+        <p class="font-mono text-[12px] text-primary mb-2">
+          KENNICRAFT TRAILS · 官方開放資料每日同步（最後更新 {updatedDate}）
+        </p>
+        <h1 class="text-[32px] sm:text-[42px] font-bold text-fg leading-[1.12] tracking-tight">
+          台灣自然步道地圖＆即時路況查詢
+        </h1>
+        <p class="mt-3 text-[15.5px] text-fg-3 leading-[1.7]">
+          出發前 3 秒確認全台 <strong class="text-fg">{totalTrails} 條</strong>林業保育署自然步道是否封閉（目前
+          <strong class="text-fg">{openCount} 條全線開放</strong>）。依縣市、難度 1–5 級、半天／一日與小客車可達度快速篩選，一鍵導航到步道口。
+        </p>
+      </div>
+
+      <TrailExplorer client:only="react" />
+    </div>
+  </section>
+
+  <!-- 靜態高價值 SEO/GEO 區：目前封閉／部分封閉步道速查表 -->
+  <section class="py-10 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">
+            LIVE CLOSURE STATUS · {updatedDate}
+          </p>
+          <h2 class="mt-1 text-[24px] md:text-[28px] font-bold text-fg">
+            目前暫停開放與部分封閉步道一覽（共 {closedTrails.length} 條）
+          </h2>
+        </div>
+        <p class="text-[13px] text-fg-4">資料來源：農業部林業及自然保育署</p>
+      </div>
+
+      <div class="overflow-x-auto surface-card">
+        <table class="w-full text-left border-collapse text-[13.5px]">
+          <thead>
+            <tr class="border-b border-line text-fg-4 font-mono text-[12px]">
+              <th class="py-3 px-4 font-medium">步道名稱</th>
+              <th class="py-3 px-4 font-medium">縣市</th>
+              <th class="py-3 px-4 font-medium">狀態</th>
+              <th class="py-3 px-4 font-medium">官方路況說明</th>
+              <th class="py-3 px-4 font-medium whitespace-nowrap">預計開放</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {closedTrails.map((t) => {
+              const st = STATUS_META[t.status];
+              const notice = t.notices[0];
+              return (
+                <tr class="hover:bg-bg/60 transition-colors">
+                  <td class="py-3 px-4 font-[600] text-fg whitespace-nowrap">
+                    <a href={`?trail=${t.id}`} class="text-fg no-underline hover:text-primary hover:underline">
+                      {t.name}
+                    </a>
+                  </td>
+                  <td class="py-3 px-4 text-fg-3 whitespace-nowrap">{t.county}</td>
+                  <td class="py-3 px-4 whitespace-nowrap">
+                    <span
+                      class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px] font-[600]"
+                      style={`color:${st.color};background:${st.bg};`}
+                    >
+                      {st.label}
+                    </span>
+                  </td>
+                  <td class="py-3 px-4 text-fg-2 max-w-[460px] leading-relaxed">
+                    {notice?.title ?? "依官方公告管制中"}
+                  </td>
+                  <td class="py-3 px-4 font-mono text-[12.5px] text-fg-3 whitespace-nowrap">
+                    {notice?.openDate || "另行公告"}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 各縣市快速篩選入口 -->
+  <section class="py-10 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <h2 class="text-[22px] md:text-[26px] font-bold text-fg mb-4">依縣市快速查自然步道</h2>
+      <div class="flex flex-wrap gap-2">
+        {counties.map(([name, cnt]) => (
+          <a
+            href={`?county=${encodeURIComponent(name)}`}
+            class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[14px] font-[500] text-fg no-underline hover:border-primary hover:text-primary transition-colors"
+          >
+            <span>{name}</span>
+            <span class="font-mono text-[12px] text-fg-4">{cnt}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 精選步道攻略（內連導流與轉換主力） -->
+  {trailGuides.length > 0 && (
+    <section class="py-10 border-t border-line">
+      <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">TRAIL GUIDES</p>
+            <h2 class="mt-1 text-[24px] md:text-[28px] font-bold text-fg">熱門步道實戰攻略與裝備清單</h2>
+          </div>
+          <a href="/guide/" class="text-[14px] text-primary no-underline hover:underline">
+            瀏覽全部攻略 &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {trailGuides.map((g) => (
+            <a
+              href={`/guide/${g.id}/`}
+              class="spring-card group surface-card p-6 flex flex-col justify-between gap-4 no-underline"
+            >
+              <div>
+                <span class="inline-block font-mono text-[11px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                  步道攻略
+                </span>
+                <h3 class="mt-3 text-[18px] font-bold text-fg leading-[1.38] group-hover:text-primary transition-colors">
+                  {g.data.title}
+                </h3>
+                <p class="mt-2 text-[14px] text-fg-3 leading-[1.65]">{g.data.excerpt}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-line font-mono text-[12px] text-fg-4">
+                <span>{g.data.date} · {g.data.readMin} min</span>
+                <span aria-hidden="true" class="group-hover:translate-x-1 group-hover:text-primary transition-transform">&rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <AffiliateShelf category="trails" slug="trails-index" />
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ 區（對應 FAQPage JSON-LD） -->
+  <section class="py-10 border-t border-line">
+    <div class="max-w-[920px] mx-auto px-5 md:px-6">
+      <h2 class="text-[22px] md:text-[26px] font-bold text-fg mb-5">常見問題 FAQ</h2>
+      <div class="space-y-3">
+        <details class="surface-card p-5" open>
+          <summary class="cursor-pointer text-[16px] font-bold text-fg">
+            台灣自然步道現在有沒有封閉要怎麼查？
+          </summary>
+          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+            點選上方「暫停開放」或「部分封閉／注意」卡片即可一鍵篩選目前管制中的步道，點開詳情能看到林業保育署公告的封閉路段（例如僅開放至 0.9K）與預計重新開放日期。
+          </p>
+        </details>
+        <details class="surface-card p-5">
+          <summary class="cursor-pointer text-[16px] font-bold text-fg">
+            新手或帶小孩、長輩適合走幾級的步道？
+          </summary>
+          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+            建議優先點選「1 級新手親子」＋「半天」＋「小客車可達」。官方 1 級步道坡度平緩、路面以木棧道或整修良好的土石路為主，多數 1～2 小時就能輕鬆走完。
+          </p>
+        </details>
+        <details class="surface-card p-5">
+          <summary class="cursor-pointer text-[16px] font-bold text-fg">
+            這裡的步道資料多久更新一次？
+          </summary>
+          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+            本工具串接農業部林業及自然保育署「台灣山林悠遊網」開放資料，透過自動化排程每日清晨檢查並同步最新路況。山區豪雨或地震後現場可能臨時管制，出發前仍建議確認氣象與分署電話。
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+</Base>

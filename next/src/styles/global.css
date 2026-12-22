@@ -63,6 +63,13 @@ html[data-product="toilet"] {
   --c-on-primary: #ffffff;
 }
 
+html[data-product="trails"] {
+  --c-primary: #246b47;
+  --c-primary-strong: #1c5739;
+  --c-primary-tint: #e6f2ec;
+  --c-on-primary: #ffffff;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --c-bg: #171717;
@@ -109,6 +116,13 @@ html[data-product="toilet"] {
     --c-primary: #6aa9ff;
     --c-primary-strong: #6aa9ff;
     --c-primary-tint: rgba(106, 169, 255, 0.16);
+    --c-on-primary: #171717;
+  }
+
+  html[data-product="trails"] {
+    --c-primary: #6cc494;
+    --c-primary-strong: #6cc494;
+    --c-primary-tint: rgba(108, 196, 148, 0.16);
     --c-on-primary: #171717;
   }
 }

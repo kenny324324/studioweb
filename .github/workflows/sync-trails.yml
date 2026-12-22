@@ -1,0 +1,79 @@
+name: Daily Sync Taiwan Trails & Status
+
+on:
+  schedule:
+    # 每日 UTC 22:00（台灣時間每日清晨 06:00）自動同步林業保育署最新步道與即時路況
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-trails
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest trail basic info and open status
+        run: |
+          python3 scripts/fetch-trails.py --write
+
+      - name: Detect trail data changes (ignore updatedAt-only diff)
+        id: check
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess, sys
+
+          try:
+              old_raw = subprocess.check_output(
+                  ["git", "show", "HEAD:next/src/data/trails.json"],
+                  stderr=subprocess.DEVNULL,
+              ).decode("utf-8")
+              old_data = json.loads(old_raw)
+          except Exception:
+              old_data = None
+
+          with open("next/src/data/trails.json", "r", encoding="utf-8") as f:
+              new_data = json.load(f)
+
+          changed = (
+              old_data is None
+              or old_data.get("trails") != new_data.get("trails")
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"changed={'true' if changed else 'false'}\n")
+          print("Trail status/data changed:" if changed else "No real trail changes; skipping commit.")
+          EOF
+        env:
+          PYTHONUNBUFFERED: "1"
+
+      - name: Commit updated trails.json
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add next/src/data/trails.json assets/trails/trails.json
+          git commit -m "chore(trails): auto-sync daily trail status ($(date -u +%Y-%m-%d))"
+          git push
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

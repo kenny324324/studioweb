@@ -9,7 +9,7 @@
  *    （同時可填入 assets/monetization-config.js 讓網頁版公廁地圖同步顯示）。
  */
 
-export type GuideCategory = "toilet" | "pickup" | "mish" | "dev";
+export type GuideCategory = "toilet" | "pickup" | "mish" | "trails" | "dev";
 
 export interface AffiliateOffer {
   id: string;
@@ -96,6 +96,124 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
       "taichung-station-fengjia-toilet",
       "tainan-downtown-toilet",
       "kaohsiung-zuoying-pier2-toilet",
+    ],
+  },
+
+  // --- 自然步道＆山林旅遊分潤（AdSense 過審後填入對應聯盟短網址，啟用 AFFILIATE_ENABLED 即可全站生效） ---
+  {
+    id: "klook-forest-recreation-tickets",
+    partner: "KLOOK",
+    title: "國家森林遊樂區優惠門票＆太平山／阿里山一日遊",
+    description: "出發前先訂太平山、阿里山、溪頭或大雪山電子門票與接駁專車，現場免排隊還能省車資。",
+    cta: "查詢森林門票",
+    url: "",
+    categories: ["trails"],
+    slugs: [
+      "trails-index",
+      "yilan-taipingshan-forest-trails-guide",
+      "taichung-guguan-daxueshan-trails-guide",
+      "chiayi-alishan-nantou-forest-trails-guide",
+      "south-taiwan-tainan-kaohsiung-pingtung-trails",
+      "taiwan-seasonal-trails-calendar-guide",
+      "taiwan-trail-closure-status-guide",
+    ],
+  },
+  {
+    id: "kkday-taiwan-hiking-tours",
+    partner: "KKday",
+    title: "台灣熱門自然步道包車接駁＆季節賞景團",
+    description: "不開車也能輕鬆走山毛櫸、鎮西堡、霞喀羅、花東縱谷或阿里山步道，一次搞定交通與保險。",
+    cta: "看步道行程",
+    url: "",
+    categories: ["trails"],
+    slugs: [
+      "trails-index",
+      "yilan-taipingshan-forest-trails-guide",
+      "chiayi-alishan-nantou-forest-trails-guide",
+      "newtaipei-taoyuan-hsinchu-forest-trails",
+      "hualien-taitung-trails-status-guide",
+      "taiwan-seasonal-trails-calendar-guide",
+    ],
+  },
+  {
+    id: "shopee-hiking-gear-essentials",
+    partner: "蝦皮商城",
+    title: "新手一日郊山必備：登山杖、護膝與防滑健行鞋",
+    description: "下坡護膝蓋與抓地力最重要，精選高 CP 值入門鋁合金／碳纖登山杖、纏繞型護膝與止滑鞋。",
+    cta: "逛登山裝備",
+    url: "",
+    categories: ["trails"],
+    slugs: [
+      "trails-index",
+      "beginner-easy-trails-and-gear-checklist",
+      "hiking-knee-brace-trekking-poles-guide",
+      "taichung-guguan-daxueshan-trails-guide",
+      "senior-stroller-friendly-flat-trails-taiwan",
+      "taiwan-trail-closure-status-guide",
+    ],
+  },
+  {
+    id: "coupang-outdoor-supplies",
+    partner: "酷澎 Coupang",
+    title: "戶外補給速配：防蚊液、電解質粉與護膝配件",
+    description: "明天就要出發？快速補齊派卡瑞丁防蚊、透氣護膝、雨衣與行動糧，開箱即刻上山。",
+    cta: "前往酷澎補貨",
+    url: "",
+    categories: ["trails"],
+    slugs: [
+      "beginner-easy-trails-and-gear-checklist",
+      "hiking-knee-brace-trekking-poles-guide",
+      "taiwan-trail-closure-status-guide",
+      "newtaipei-taoyuan-hsinchu-forest-trails",
+      "hualien-taitung-trails-status-guide",
+      "south-taiwan-tainan-kaohsiung-pingtung-trails",
+    ],
+  },
+  {
+    id: "rakuten-outdoor-packs",
+    partner: "臺灣樂天市場",
+    title: "日系山系輕量背包、保溫瓶與防風防水外套",
+    description: "挑耐用好背的 15–25L 一日健行背包與高海拔防風外套，搭配點數回饋更划算。",
+    cta: "逛樂天戶外館",
+    url: "",
+    categories: ["trails"],
+    slugs: [
+      "beginner-easy-trails-and-gear-checklist",
+      "yilan-taipingshan-forest-trails-guide",
+      "taichung-guguan-daxueshan-trails-guide",
+      "chiayi-alishan-nantou-forest-trails-guide",
+      "newtaipei-taoyuan-hsinchu-forest-trails",
+      "senior-stroller-friendly-flat-trails-taiwan",
+      "taiwan-seasonal-trails-calendar-guide",
+    ],
+  },
+  {
+    id: "pinkoi-outdoor-style",
+    partner: "Pinkoi",
+    title: "風格山系設計選物：輕量隨身小包、登山帽與鈦杯",
+    description: "喜歡質感戶外選物？逛台灣與日本獨立設計品牌的機能漁夫帽、胸前小包與水壺袋。",
+    cta: "逛 Pinkoi 戶外選物",
+    url: "",
+    categories: ["trails"],
+    slugs: [
+      "beginner-easy-trails-and-gear-checklist",
+      "hiking-knee-brace-trekking-poles-guide",
+      "senior-stroller-friendly-flat-trails-taiwan",
+      "taiwan-seasonal-trails-calendar-guide",
+    ],
+  },
+  {
+    id: "readmoo-taiwan-trail-books",
+    partner: "Readmoo 讀墨",
+    title: "台灣步道全圖鑑＆山野安全電子書",
+    description: "出發前用手機或閱讀器先翻路線功課與山林植物圖鑑，免背厚重紙本書上山。",
+    cta: "看山林書單",
+    url: "",
+    categories: ["trails"],
+    slugs: [
+      "beginner-easy-trails-and-gear-checklist",
+      "hiking-knee-brace-trekking-poles-guide",
+      "taiwan-seasonal-trails-calendar-guide",
     ],
   },
 ];

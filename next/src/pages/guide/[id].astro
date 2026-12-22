@@ -20,8 +20,11 @@ const categorySuffix =
       ? " · 取貨指南"
       : post.data.category === "mish"
         ? " · 閱讀指南"
-        : "";
+        : post.data.category === "trails"
+          ? " · 步道攻略"
+          : "";
 
+const isTrailGuide = post.data.category === "trails";
 const promoApp: AppKey | "studio" =
   post.data.category === "toilet"
     ? "toilet"
@@ -32,7 +35,7 @@ const promoApp: AppKey | "studio" =
         : post.id === "package-tracking-integration"
           ? "pickup"
           : "studio";
-const pageTheme = promoApp === "studio" ? undefined : promoApp;
+const pageTheme = isTrailGuide ? "trails" : promoApp === "studio" ? undefined : promoApp;
 const campaignTag = `kennicraft_guide_${post.data.category}`;
 const titleMatch = post.data.title.match(/^(.+?[：？])(.+)$/);
 const titleLines = titleMatch
@@ -76,14 +79,47 @@ const titleLines = titleMatch
           ))}
         </h1>
       </header>
-      {promoApp !== "studio" && (
+      {isTrailGuide ? (
+        <a
+          href="/trails/"
+          class="not-prose mb-7 flex items-center justify-between gap-4 rounded-[14px] border border-line bg-surface px-4 py-3.5 no-underline transition-colors hover:border-primary"
+        >
+          <div class="min-w-0">
+            <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-primary">LIVE TRAIL MAP · 免費網頁工具</p>
+            <p class="mt-0.5 text-[15px] font-bold text-fg">出發前 3 秒查全台 115 條自然步道即時開放／封閉狀態</p>
+          </div>
+          <span class="shrink-0 rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-[500] text-on-primary">
+            開地圖 &rarr;
+          </span>
+        </a>
+      ) : promoApp !== "studio" && (
         <AppPromoCard app={promoApp} campaign={campaignTag} variant="compact" />
       )}
       <div class="prose">
         <Content />
       </div>
       <AffiliateShelf category={post.data.category} slug={post.id} />
-      <AppPromoCard app={promoApp} campaign={campaignTag} variant="card" />
+      {isTrailGuide ? (
+        <div class="not-prose mt-8 surface-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">KENNICRAFT TRAILS</p>
+            <h2 class="mt-1.5 text-[20px] font-bold text-fg">台灣自然步道＆即時路況互動地圖</h2>
+            <p class="mt-1 text-[14px] text-fg-3 leading-[1.6]">
+              整合林業保育署官方資料，免費篩選縣市、難度 1–5 級、半天／一日行程與最新封閉路段，並可直接導航至步道口或查看附近免費公廁。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="/trails/" class="inline-flex items-center justify-center h-10 px-4 rounded-full bg-primary text-on-primary text-[14px] font-[500] no-underline hover:opacity-90 transition-opacity">
+              查詢步道地圖 &rarr;
+            </a>
+            <a href="/findtoilet/map/" class="inline-flex items-center justify-center h-10 px-4 rounded-full border border-line bg-bg text-fg text-[14px] font-[500] no-underline hover:border-primary transition-colors">
+              找附近公廁
+            </a>
+          </div>
+        </div>
+      ) : (
+        <AppPromoCard app={promoApp} campaign={campaignTag} variant="card" />
+      )}
     </article>
   </div>
 

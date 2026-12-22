@@ -1,0 +1,77 @@
+name: Monthly Sync MOENV Toilets
+
+on:
+  schedule:
+    # 每月 1 號 UTC 19:00（台灣時間每月 2 號凌晨 03:00）自動同步一次
+    - cron: "0 19 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-toilets
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check MOENV_API_KEY secret
+        id: secret_check
+        env:
+          MOENV_API_KEY: ${{ secrets.MOENV_API_KEY }}
+        run: |
+          if [ -z "$MOENV_API_KEY" ]; then
+            echo "⚠️ 尚未於 GitHub Repo Secrets 設定 MOENV_API_KEY，本次略過自動同步。"
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch and transform MOENV toilet dataset
+        if: steps.secret_check.outputs.has_key == 'true'
+        env:
+          MOENV_API_KEY: ${{ secrets.MOENV_API_KEY }}
+        run: |
+          python3 scripts/update-toilets.py --source api
+
+      - name: Detect changes
+        id: check
+        if: steps.secret_check.outputs.has_key == 'true'
+        run: |
+          if git diff --quiet assets/findtoilet/toilets.json next/src/data/toilets.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "公廁資料無變動，略過 commit 與部署。"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "偵測到公廁資料更新，準備 commit 並重新建置部署。"
+          fi
+
+      - name: Commit updated toilets.json
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/findtoilet/toilets.json next/src/data/toilets.json
+          git commit -m "chore(findtoilet): auto-sync MOENV toilet dataset ($(date -u +%Y-%m-%d))"
+          git push
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
