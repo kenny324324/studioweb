@@ -1,0 +1,279 @@
+---
+import Base from "../../layouts/Base.astro";
+import AffiliateShelf from "../../components/AffiliateShelf.astro";
+import CampingExplorer from "../../components/camping/CampingExplorer";
+import { getCollection } from "astro:content";
+import { campingDataset } from "../../lib/camping";
+
+const { stats, dataDate, datasetId, datasetUrl } = campingDataset;
+const allGuides = await getCollection("guide");
+const campingGuides = allGuides.filter((g) => g.data.category === "camping");
+
+const canonical = "https://kennicraft.com/camping/";
+const pageTitle = `全台合法露營場查詢＆避雷地圖（觀光署 ${stats.total.toLocaleString()} 家實查）｜Kennicraft`;
+const pageDesc = `訂位前 3 秒輸入露營區名稱驗明正身！整合交通部觀光署全台 ${stats.total.toLocaleString()} 家露營場開放資料（合法僅 ${stats.legal} 家 / ${stats.legalRate}%），一眼查合法登記、違反法規明細與縣市合法率排行。`;
+---
+
+<Base
+  title={pageTitle}
+  description={pageDesc}
+  theme="camping"
+  current="apps"
+  backHref="/"
+  backLabel="Kennicraft"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="robots" content="index, follow" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: "全台合法露營場查詢＆避雷地圖",
+        url: canonical,
+        description: pageDesc,
+        applicationCategory: "TravelApplication",
+        operatingSystem: "Web",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "TWD" },
+        author: { "@type": "Organization", name: "Kennicraft" },
+      })}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        name: "全台露營場資料（合法與違反相關法規彙整）",
+        description: `彙整交通部觀光署政府資料開放平臺（資料集 ${datasetId}）全台 ${stats.total} 家露營場合法狀態、違反法規原因、縣市鄉鎮與地圖座標。`,
+        url: canonical,
+        dateModified: dataDate,
+        creator: { "@type": "Organization", name: "交通部觀光署" },
+        license: "https://data.gov.tw/license",
+      })}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "台灣現在有多少合法露營區？怎麼查一間露營區合不合法？",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `依交通部觀光署開放資料（基準日 ${dataDate}），全台建檔營業中露營場共 ${stats.total} 家，其中「符合相關法規露營場」為 ${stats.legal} 家（約 ${stats.legalRate}%）。在本工具搜尋框輸入露營區名稱即可 3 秒檢索官方合規狀態與違規法規項目。`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: "苗栗、南投、新竹的露營區合法率大概是多少？",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "依觀光署 2026 年季報統計，全台營地數前三名的苗栗縣（401 家中 11 家合法，2.7%）、南投縣（384 家中 14 家合法，3.6%）、新竹縣（273 家中 8 家合法，2.9%）合法比例偏低；宜蘭縣（27.6%）、台中市（22.5%）與高雄市（28.4%）則有較多合法休閒農場與登記露營場可選。",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "被列在違反相關法規名單內，是不是一定不能去？",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "名單來自交通部觀光署每季盤點資料，部分露營場可能位於農牧或林業用地正申請輔導合法化，或於資料更新後已補取得登記證。訂位前建議向營主確認最新登記證文號、公共意外責任險與豪雨退費條款以保障自身安全。",
+            },
+          },
+        ],
+      })}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Kennicraft", item: "https://kennicraft.com/" },
+          { "@type": "ListItem", position: 2, name: "全台合法露營場查詢", item: canonical },
+        ],
+      })}
+    />
+  </Fragment>
+
+  <!-- Hero ＋ 互動查詢地圖 -->
+  <section class="pt-24 md:pt-28 pb-10">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[820px] mb-6">
+        <p class="font-mono text-[12px] text-primary mb-2">
+          KENNICRAFT CAMPING · 交通部觀光署開放資料（資料集 #{datasetId}｜基準日 {dataDate}）
+        </p>
+        <h1 class="text-[32px] sm:text-[42px] font-bold text-fg leading-[1.12] tracking-tight">
+          全台合法露營場查詢＆避雷地圖
+        </h1>
+        <p class="mt-3 text-[15.5px] text-fg-3 leading-[1.7]">
+          全台觀光署建檔 <strong class="text-fg">{stats.total.toLocaleString()} 家</strong>營業中露營場，僅{" "}
+          <strong class="text-fg">{stats.legal} 家（{stats.legalRate}%）</strong>符合相關法規。訂位前輸入營區名 3 秒查詢合法／違規原因，並搭配內建 4 項避雷自檢表安心出發。
+        </p>
+      </div>
+
+      <CampingExplorer client:only="react" />
+    </div>
+  </section>
+
+  <!-- 靜態 SEO/GEO 黃金數據區：全台各縣市露營場合法率排行表 -->
+  <section class="py-10 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">
+            COUNTY LEGALITY INDEX · {dataDate}
+          </p>
+          <h2 class="mt-1 text-[24px] md:text-[28px] font-bold text-fg">
+            全台各縣市露營場數量與合法率一覽表
+          </h2>
+        </div>
+        <p class="text-[13px] text-fg-4">
+          來源：<a href={datasetUrl} target="_blank" rel="noopener noreferrer" class="underline text-fg-3">政府資料開放平臺 #{datasetId}</a>
+        </p>
+      </div>
+
+      <div class="overflow-x-auto surface-card">
+        <table class="w-full text-left border-collapse text-[13.5px]">
+          <thead>
+            <tr class="border-b border-line text-fg-4 font-mono text-[12px]">
+              <th class="py-3 px-4 font-medium">縣市</th>
+              <th class="py-3 px-4 font-medium">建檔總數</th>
+              <th class="py-3 px-4 font-medium">符合相關法規</th>
+              <th class="py-3 px-4 font-medium">違反相關法規</th>
+              <th class="py-3 px-4 font-medium">合法率</th>
+              <th class="py-3 px-4 font-medium">快速查詢</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {stats.byCounty.map((c) => (
+              <tr class="hover:bg-bg/60 transition-colors">
+                <td class="py-3 px-4 font-[600] text-fg whitespace-nowrap">{c.county}</td>
+                <td class="py-3 px-4 font-mono text-fg-2">{c.total}</td>
+                <td class="py-3 px-4 font-mono font-[600] text-[#15803d]">{c.legal}</td>
+                <td class="py-3 px-4 font-mono text-fg-3">{c.illegal}</td>
+                <td class="py-3 px-4 font-mono">
+                  <span
+                    class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-[600]"
+                    style={
+                      c.legalRate >= 25
+                        ? "color:#15803d;background:rgba(21,128,61,0.12);"
+                        : c.legalRate >= 10
+                          ? "color:#b45309;background:rgba(180,83,9,0.12);"
+                          : "color:#b91c1c;background:rgba(185,28,28,0.11);"
+                    }
+                  >
+                    {c.legalRate}%
+                  </span>
+                </td>
+                <td class="py-3 px-4 whitespace-nowrap">
+                  {c.legal > 0 ? (
+                    <a
+                      href={`?county=${encodeURIComponent(c.county)}&legal=ok`}
+                      class="text-primary no-underline hover:underline text-[13px] font-[500]"
+                    >
+                      看合法 {c.legal} 家 &rarr;
+                    </a>
+                  ) : (
+                    <a
+                      href={`?county=${encodeURIComponent(c.county)}`}
+                      class="text-fg-4 no-underline hover:underline text-[13px]"
+                    >
+                      查看清單
+                    </a>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精選露營避雷與裝備攻略 -->
+  {campingGuides.length > 0 && (
+    <section class="py-10 border-t border-line">
+      <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">CAMPING GUIDES</p>
+            <h2 class="mt-1 text-[24px] md:text-[28px] font-bold text-fg">合法露營名單與新手裝備避雷攻略</h2>
+          </div>
+          <a href="/guide/" class="text-[14px] text-primary no-underline hover:underline">
+            瀏覽全部攻略 &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {campingGuides.map((g) => (
+            <a
+              href={`/guide/${g.id}/`}
+              class="spring-card group surface-card p-6 flex flex-col justify-between gap-4 no-underline"
+            >
+              <div>
+                <span class="inline-block font-mono text-[11px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                  露營攻略
+                </span>
+                <h3 class="mt-3 text-[18.5px] font-bold text-fg leading-[1.38] group-hover:text-primary transition-colors">
+                  {g.data.title}
+                </h3>
+                <p class="mt-2 text-[14px] text-fg-3 leading-[1.65]">{g.data.excerpt}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-line font-mono text-[12px] text-fg-4">
+                <span>{g.data.date} · {g.data.readMin} min</span>
+                <span aria-hidden="true" class="group-hover:translate-x-1 group-hover:text-primary transition-transform">&rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <AffiliateShelf category="camping" slug="camping-index" />
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ 區 -->
+  <section class="py-10 border-t border-line">
+    <div class="max-w-[920px] mx-auto px-5 md:px-6">
+      <h2 class="text-[22px] md:text-[26px] font-bold text-fg mb-5">常見問題 FAQ</h2>
+      <div class="space-y-3">
+        <details class="surface-card p-5" open>
+          <summary class="cursor-pointer text-[16px] font-bold text-fg">
+            台灣現在有多少合法露營區？怎麼查一間露營區合不合法？
+          </summary>
+          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+            依交通部觀光署公開資料（基準日 {dataDate}），全台建檔 {stats.total.toLocaleString()} 家營業中露營場中，列為「符合相關法規露營場」共 {stats.legal} 家（約 {stats.legalRate}%）。在頁面上方搜尋框輸入露營區關鍵字，即可 3 秒對照官方狀態與法規事由。
+          </p>
+        </details>
+        <details class="surface-card p-5">
+          <summary class="cursor-pointer text-[16px] font-bold text-fg">
+            為什麼許多熱門山區露營場會被標註「違反區域計畫法」或「農業發展條例」？
+          </summary>
+          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+            台灣過去許多營地設於非都市土地的農牧用地或林業用地，未依《露營場管理要點》完成土地許可與登記程序。交通部觀光署自修法後開放 1 公頃以下農林用地申請輔導合法化，若營地已於最新一季後取得核准，請以各縣市政府核發之登記證為準。
+          </p>
+        </details>
+        <details class="surface-card p-5">
+          <summary class="cursor-pointer text-[16px] font-bold text-fg">
+            資料來源與更新頻率為何？會和露營區業者有利益衝突嗎？
+          </summary>
+          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+            本工具為中立第三方查詢頁，所有名單與狀態皆直接轉載自交通部觀光署政府資料開放平臺（資料集 #{datasetId}，官方每季更新），不接受付費修改合規狀態。
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+</Base>

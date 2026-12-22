@@ -9,7 +9,7 @@
  *    （同時可填入 assets/monetization-config.js 讓網頁版公廁地圖同步顯示）。
  */
 
-export type GuideCategory = "toilet" | "pickup" | "mish" | "trails" | "dev";
+export type GuideCategory = "toilet" | "pickup" | "mish" | "trails" | "camping" | "dev";
 
 export interface AffiliateOffer {
   id: string;
@@ -214,6 +214,94 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
       "beginner-easy-trails-and-gear-checklist",
       "hiking-knee-brace-trekking-poles-guide",
       "taiwan-seasonal-trails-calendar-guide",
+    ],
+  },
+
+  // --- 全台合法露營＆戶外裝備分潤（AdSense 過審後填入專屬連結並開啟 AFFILIATE_ENABLED） ---
+  {
+    id: "klook-glamping-taiwan",
+    partner: "KLOOK",
+    title: "台灣免裝備豪華露營＆合法休閒農場住宿優惠",
+    description: "第一次露營不想買整套裝備？直接預訂一泊二食／一泊三食合法露營園區，拎包入住最安心。",
+    cta: "看豪華露營優惠",
+    url: "",
+    categories: ["camping"],
+    slugs: [
+      "camping-index",
+      "taiwan-legal-camping-check-guide",
+      "miaoli-hsinchu-legal-camping-guide",
+      "nantou-taichung-yilan-legal-camping-guide",
+      "beginner-camping-gear-checklist-guide",
+    ],
+  },
+  {
+    id: "kkday-glamping-taiwan",
+    partner: "KKday",
+    title: "宜蘭・苗栗・南投・台中人氣懶人露營＆露營車預訂",
+    description: "精選熱門合法園區免搭帳體驗與親子露營車專案，查看空房與退改規定一次搞定。",
+    cta: "逛 KKday 露營專區",
+    url: "",
+    categories: ["camping"],
+    slugs: [
+      "camping-index",
+      "miaoli-hsinchu-legal-camping-guide",
+      "nantou-taichung-yilan-legal-camping-guide",
+      "beginner-camping-gear-checklist-guide",
+    ],
+  },
+  {
+    id: "shopee-camping-gear",
+    partner: "蝦皮商城",
+    title: "露營必備裝備：折疊露營椅、蛋捲桌、充氣睡墊與營燈",
+    description: "從新手最值得先買的睡眠與客廳裝備挑起，搭配蝦皮免運與品牌館折扣入手最省預算。",
+    cta: "逛露營裝備館",
+    url: "",
+    categories: ["camping"],
+    slugs: [
+      "camping-index",
+      "beginner-camping-gear-checklist-guide",
+      "taiwan-legal-camping-check-guide",
+    ],
+  },
+  {
+    id: "coupang-camping-supplies",
+    partner: "酷澎 Coupang",
+    title: "露營出發前速配：保冷冰桶、卡式爐瓦斯與防蚊用品",
+    description: "週末臨時決定上山？快速補齊防蚊液、營釘錘、延長線與露營食材收納盒，隔日收貨超方便。",
+    cta: "前往酷澎補貨",
+    url: "",
+    categories: ["camping"],
+    slugs: [
+      "beginner-camping-gear-checklist-guide",
+      "miaoli-hsinchu-legal-camping-guide",
+      "nantou-taichung-yilan-legal-camping-guide",
+    ],
+  },
+  {
+    id: "rakuten-camping-power",
+    partner: "臺灣樂天市場",
+    title: "日系露營帳篷、天幕、焚火台與戶外儲能行動電源",
+    description: "升級耐風雨帳篷、黑膠天幕與露營專用大容量行動電源，搭配樂天點數回饋更划算。",
+    cta: "逛樂天露營裝備",
+    url: "",
+    categories: ["camping"],
+    slugs: [
+      "camping-index",
+      "beginner-camping-gear-checklist-guide",
+      "taiwan-legal-camping-check-guide",
+    ],
+  },
+  {
+    id: "pinkoi-camping-style",
+    partner: "Pinkoi",
+    title: "美學露營風格選物：質感營燈、鈦金屬杯與野餐地墊",
+    description: "打造高顏值風格營位！挑台灣與日本獨立設計品牌的手工露營燈罩、收納箱與風格餐具。",
+    cta: "逛 Pinkoi 露營選物",
+    url: "",
+    categories: ["camping"],
+    slugs: [
+      "beginner-camping-gear-checklist-guide",
+      "nantou-taichung-yilan-legal-camping-guide",
     ],
   },
 ];

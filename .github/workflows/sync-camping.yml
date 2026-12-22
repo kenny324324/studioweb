@@ -1,0 +1,77 @@
+name: Quarterly Sync Taiwan Camping Dataset
+
+on:
+  schedule:
+    # 每年 1、4、7、10 月的 5 號 UTC 20:00（台灣時間隔日 04:00）自動檢查觀光署季更資料
+    - cron: "0 20 5 1,4,7,10 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-camping
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest Tourism Administration camping CSV
+        run: |
+          python3 scripts/fetch-camping.py --data-date "$(date -u +%Y-%m-%d)" --write
+
+      - name: Detect camping data changes (ignore updatedAt-only diff)
+        id: check
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess
+
+          try:
+              old_raw = subprocess.check_output(
+                  ["git", "show", "HEAD:next/src/data/camping.json"],
+                  stderr=subprocess.DEVNULL,
+              ).decode("utf-8")
+              old_data = json.loads(old_raw)
+          except Exception:
+              old_data = None
+
+          with open("next/src/data/camping.json", "r", encoding="utf-8") as f:
+              new_data = json.load(f)
+
+          changed = (
+              old_data is None
+              or old_data.get("camps") != new_data.get("camps")
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"changed={'true' if changed else 'false'}\n")
+          print("Camping dataset changed:" if changed else "No camping dataset changes; skipping commit.")
+          EOF
+
+      - name: Commit updated camping.json
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add next/src/data/camping.json assets/camping/camping.json
+          git commit -m "chore(camping): auto-sync Taiwan camping dataset ($(date -u +%Y-%m-%d))"
+          git push
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

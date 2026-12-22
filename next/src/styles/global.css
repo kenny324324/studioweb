@@ -70,6 +70,13 @@ html[data-product="trails"] {
   --c-on-primary: #ffffff;
 }
 
+html[data-product="camping"] {
+  --c-primary: #b45309;
+  --c-primary-strong: #92400e;
+  --c-primary-tint: #fef3c7;
+  --c-on-primary: #ffffff;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --c-bg: #171717;
@@ -123,6 +130,13 @@ html[data-product="trails"] {
     --c-primary: #6cc494;
     --c-primary-strong: #6cc494;
     --c-primary-tint: rgba(108, 196, 148, 0.16);
+    --c-on-primary: #171717;
+  }
+
+  html[data-product="camping"] {
+    --c-primary: #f59e0b;
+    --c-primary-strong: #fbbf24;
+    --c-primary-tint: rgba(245, 158, 11, 0.16);
     --c-on-primary: #171717;
   }
 }

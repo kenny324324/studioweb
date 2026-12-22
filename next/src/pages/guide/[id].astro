@@ -22,9 +22,12 @@ const categorySuffix =
         ? " · 閱讀指南"
         : post.data.category === "trails"
           ? " · 步道攻略"
-          : "";
+          : post.data.category === "camping"
+            ? " · 露營避雷"
+            : "";
 
 const isTrailGuide = post.data.category === "trails";
+const isCampingGuide = post.data.category === "camping";
 const promoApp: AppKey | "studio" =
   post.data.category === "toilet"
     ? "toilet"
@@ -35,7 +38,13 @@ const promoApp: AppKey | "studio" =
         : post.id === "package-tracking-integration"
           ? "pickup"
           : "studio";
-const pageTheme = isTrailGuide ? "trails" : promoApp === "studio" ? undefined : promoApp;
+const pageTheme = isTrailGuide
+  ? "trails"
+  : isCampingGuide
+    ? "camping"
+    : promoApp === "studio"
+      ? undefined
+      : promoApp;
 const campaignTag = `kennicraft_guide_${post.data.category}`;
 const titleMatch = post.data.title.match(/^(.+?[：？])(.+)$/);
 const titleLines = titleMatch
@@ -92,6 +101,19 @@ const titleLines = titleMatch
             開地圖 &rarr;
           </span>
         </a>
+      ) : isCampingGuide ? (
+        <a
+          href="/camping/"
+          class="not-prose mb-7 flex items-center justify-between gap-4 rounded-[14px] border border-line bg-surface px-4 py-3.5 no-underline transition-colors hover:border-primary"
+        >
+          <div class="min-w-0">
+            <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-primary">LEGAL CAMPING CHECK · 免費查詢工具</p>
+            <p class="mt-0.5 text-[15px] font-bold text-fg">訂位前 3 秒查全台 1,807 家露營區合法／違規與法規明細</p>
+          </div>
+          <span class="shrink-0 rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-[500] text-on-primary">
+            查營地 &rarr;
+          </span>
+        </a>
       ) : promoApp !== "studio" && (
         <AppPromoCard app={promoApp} campaign={campaignTag} variant="compact" />
       )}
@@ -105,15 +127,33 @@ const titleLines = titleMatch
             <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">KENNICRAFT TRAILS</p>
             <h2 class="mt-1.5 text-[20px] font-bold text-fg">台灣自然步道＆即時路況互動地圖</h2>
             <p class="mt-1 text-[14px] text-fg-3 leading-[1.6]">
-              整合林業保育署官方資料，免費篩選縣市、難度 1–5 級、半天／一日行程與最新封閉路段，並可直接導航至步道口或查看附近免費公廁。
+              整合林業保育署官方資料，免費篩選縣市、難度 1–5 級、半天／一日行程與最新封閉路段，並可直接導航至步道口或順遊合法露營區。
             </p>
           </div>
           <div class="flex flex-wrap gap-2.5 shrink-0">
             <a href="/trails/" class="inline-flex items-center justify-center h-10 px-4 rounded-full bg-primary text-on-primary text-[14px] font-[500] no-underline hover:opacity-90 transition-opacity">
               查詢步道地圖 &rarr;
             </a>
-            <a href="/findtoilet/map/" class="inline-flex items-center justify-center h-10 px-4 rounded-full border border-line bg-bg text-fg text-[14px] font-[500] no-underline hover:border-primary transition-colors">
-              找附近公廁
+            <a href="/camping/" class="inline-flex items-center justify-center h-10 px-4 rounded-full border border-line bg-bg text-fg text-[14px] font-[500] no-underline hover:border-primary transition-colors">
+              查合法露營區
+            </a>
+          </div>
+        </div>
+      ) : isCampingGuide ? (
+        <div class="not-prose mt-8 surface-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">KENNICRAFT CAMPING</p>
+            <h2 class="mt-1.5 text-[20px] font-bold text-fg">全台 1,807 家合法露營場查詢＆避雷地圖</h2>
+            <p class="mt-1 text-[14px] text-fg-3 leading-[1.6]">
+              資料來自交通部觀光署政府資料開放平臺，輸入營地名稱 3 秒確認是否符合法規，並提供訂位前 4 項避雷自檢表與周邊步道查詢。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="/camping/" class="inline-flex items-center justify-center h-10 px-4 rounded-full bg-primary text-on-primary text-[14px] font-[500] no-underline hover:opacity-90 transition-opacity">
+              查詢合法露營場 &rarr;
+            </a>
+            <a href="/trails/" class="inline-flex items-center justify-center h-10 px-4 rounded-full border border-line bg-bg text-fg text-[14px] font-[500] no-underline hover:border-primary transition-colors">
+              順遊自然步道
             </a>
           </div>
         </div>
