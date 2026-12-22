@@ -3,6 +3,24 @@ import Base from "../layouts/Base.astro";
 
 const guides = [
   {
+    tag: "步道攻略",
+    title: "2026 台灣自然步道封閉＆即時路況查詢指南",
+    meta: "林業保育署即時路況 · 10 條熱門管制清單",
+    href: "/guide/taiwan-trail-closure-status-guide/",
+  },
+  {
+    tag: "露營避雷",
+    title: "台灣 1,807 家露營區只有 11.2% 合法？實查與避雷",
+    meta: "觀光署開放資料 · 各縣市合法率排行",
+    href: "/guide/taiwan-legal-camping-check-guide/",
+  },
+  {
+    tag: "步道攻略",
+    title: "宜蘭 16 條自然步道評比：太平山、林美石磐、聖母山莊",
+    meta: "長度與海拔對照 · 最新開放狀態",
+    href: "/guide/yilan-taipingshan-forest-trails-guide/",
+  },
+  {
     tag: "公廁攻略",
     title: "台北車站 13 個最近最乾淨的公廁",
     meta: "車站內 · 地下街 · 周邊百貨",
@@ -89,7 +107,21 @@ const guides = [
             href="/findtoilet/map/"
             class="inline-flex items-center gap-1.5 h-12 px-5 rounded-full border border-line-strong text-fg text-[15px] font-[500] no-underline transition-colors duration-200 hover:border-fg"
           >
-            <span>找廁所網頁版地圖</span>
+            <span>找廁所地圖</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a
+            href="/trails/"
+            class="inline-flex items-center gap-1.5 h-12 px-5 rounded-full border border-line-strong text-fg text-[15px] font-[500] no-underline transition-colors duration-200 hover:border-fg"
+          >
+            <span>自然步道地圖</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a
+            href="/camping/"
+            class="inline-flex items-center gap-1.5 h-12 px-5 rounded-full border border-line-strong text-fg text-[15px] font-[500] no-underline transition-colors duration-200 hover:border-fg"
+          >
+            <span>合法露營查詢</span>
             <span aria-hidden="true">&nearr;</span>
           </a>
         </div>
@@ -204,6 +236,83 @@ const guides = [
             <span class="inline-flex items-center gap-1.5 text-[14.5px] font-[500] text-primary">
               <span>看找廁所介紹</span>
               <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 免費台灣公開資料網頁工具 -->
+  <section id="web-tools" class="pb-16 md:pb-20">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <p class="font-mono text-[12px] text-primary mb-1.5">OPEN DATA WEB TOOLS · 免下載打開即用</p>
+          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">台灣戶外公開資料地圖工具</h2>
+        </div>
+        <p class="text-[14px] text-fg-3">整合林業保育署與觀光署官方資料，手機開瀏覽器直接查</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a
+          href="/trails/"
+          class="spring-card group surface-card p-7 md:p-8 flex flex-col justify-between gap-5 no-underline"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block font-mono text-[11.5px] font-[600] px-2.5 py-0.5 rounded-full" style="color:#1f7a53;background:rgba(31,122,83,0.12);">
+                115 條官方步道 · 每日同步路況
+              </span>
+              <span class="font-mono text-[11.5px] text-fg-4">Web Map</span>
+            </div>
+            <h3 class="mt-4 text-[26px] font-bold text-fg group-hover:text-primary transition-colors">
+              台灣自然步道＆即時路況地圖
+            </h3>
+            <p class="mt-2 text-[15px] text-fg-3 leading-[1.7]">
+              串接林業保育署官方開放資料，出發前 3 秒確認步道是否因落石或颱風封閉、查看預計開放日，支援 GPS 找附近路線與難度 1–5 級篩選。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-line">
+            <div class="flex flex-wrap gap-1.5 text-[12px] text-fg-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">即時封閉查詢</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">GPS 距離排序</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">11 篇路線攻略</span>
+            </div>
+            <span class="inline-flex items-center gap-1 text-[14.5px] font-[500] text-primary">
+              <span>開啟地圖</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </span>
+          </div>
+        </a>
+
+        <a
+          href="/camping/"
+          class="spring-card group surface-card p-7 md:p-8 flex flex-col justify-between gap-5 no-underline"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block font-mono text-[11.5px] font-[600] px-2.5 py-0.5 rounded-full" style="color:#b45309;background:rgba(180,83,9,0.12);">
+                1,807 家露營場 · 觀光署實查
+              </span>
+              <span class="font-mono text-[11.5px] text-fg-4">Web Map</span>
+            </div>
+            <h3 class="mt-4 text-[26px] font-bold text-fg group-hover:text-primary transition-colors">
+              全台合法露營場查詢＆避雷地圖
+            </h3>
+            <p class="mt-2 text-[15px] text-fg-3 leading-[1.7]">
+              轉載交通部觀光署公開盤點資料，輸入營地名稱 3 秒確認符合／違反法規與具體條文，附各縣市合法率排行與訂位前 4 項避雷自檢表。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-line">
+            <div class="flex flex-wrap gap-1.5 text-[12px] text-fg-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">合法 203 家標示</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">縣市鄉鎮篩選</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">訂位自檢表</span>
+            </div>
+            <span class="inline-flex items-center gap-1 text-[14.5px] font-[500] text-primary">
+              <span>開始查詢</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
             </span>
           </div>
         </a>

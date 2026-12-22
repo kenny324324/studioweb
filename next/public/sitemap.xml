@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://kennicraft.com/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <priority>0.9</priority>
     </url>
     <url>
@@ -37,6 +37,18 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://kennicraft.com/trails/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/camping/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
         <loc>https://kennicraft.com/privacy/</loc>
         <lastmod>2026-12-03</lastmod>
         <priority>0.4</priority>
@@ -63,7 +75,82 @@
     </url>
     <url>
         <loc>https://kennicraft.com/guide/</loc>
-        <lastmod>2026-12-17</lastmod>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/taiwan-trail-closure-status-guide/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/yilan-taipingshan-forest-trails-guide/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/taichung-guguan-daxueshan-trails-guide/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/chiayi-alishan-nantou-forest-trails-guide/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/newtaipei-taoyuan-hsinchu-forest-trails/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/hualien-taitung-trails-status-guide/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/south-taiwan-tainan-kaohsiung-pingtung-trails/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/senior-stroller-friendly-flat-trails-taiwan/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/taiwan-seasonal-trails-calendar-guide/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/beginner-easy-trails-and-gear-checklist/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/hiking-knee-brace-trekking-poles-guide/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/taiwan-legal-camping-check-guide/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/miaoli-hsinchu-legal-camping-guide/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/nantou-taichung-yilan-legal-camping-guide/</loc>
+        <lastmod>2026-12-22</lastmod>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/beginner-camping-gear-checklist-guide/</loc>
+        <lastmod>2026-12-22</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
