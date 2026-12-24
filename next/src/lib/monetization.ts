@@ -90,6 +90,7 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
     url: "",
     categories: ["toilet"],
     slugs: [
+      "taiwan-new-year-eve-toilet-guide",
       "taipei-101-new-year-eve-toilet",
       "kaohsiung-station-formosa-dreammall-toilet",
       "taichung-hsr-wuri-yichung-centralpark-toilet",
@@ -113,6 +114,7 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
     url: "",
     categories: ["toilet"],
     slugs: [
+      "taiwan-new-year-eve-toilet-guide",
       "taipei-101-new-year-eve-toilet",
       "kaohsiung-station-formosa-dreammall-toilet",
       "taichung-hsr-wuri-yichung-centralpark-toilet",

@@ -116,8 +116,8 @@ label: "GUIDE"
 
 - [新竹市 182 間公廁地區總覽](/findtoilet/area/hsinchu-city/)（含 [東區 90 間](/findtoilet/area/hsinchu-city/東/)、[北區 58 間](/findtoilet/area/hsinchu-city/北/)）
 - [新竹縣 249 間公廁地區總覽](/findtoilet/area/hsinchu/)（含 [竹北市 53 間](/findtoilet/area/hsinchu/竹北/)）
-- [高鐵桃園青埔、桃園與中壢找廁所：華泰名品城、Xpark 與跨年攻略](/guide/taoyuan-hsr-station-zhongli-toilet/)
-- [高鐵台中烏日、一中街與勤美找廁所：三鐵轉乘與水湳中央公園跨年攻略](/guide/taichung-hsr-wuri-yichung-centralpark-toilet/)
+- [高鐵桃園青埔、桃園與中壢找廁所：華泰名品城、Xpark 與車站攻略](/guide/taoyuan-hsr-station-zhongli-toilet/)
+- [高鐵台中烏日、一中街與勤美找廁所：三鐵轉乘與水湳中央公園攻略](/guide/taichung-hsr-wuri-yichung-centralpark-toilet/)
 - [全臺無障礙廁所使用指南：怎麼找、誰能用、常見誤解](/guide/accessible-toilet/)
 
 ---

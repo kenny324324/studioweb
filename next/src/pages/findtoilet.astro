@@ -9,17 +9,18 @@ const downloadHero = appStoreUrl("toilet", "kennicraft_product_toilet_hero");
 const downloadFooter = appStoreUrl("toilet", "kennicraft_product_toilet_footer");
 
 const GUIDE_ORDER = [
+  "taiwan-new-year-eve-toilet-guide",
   "taipei-101-new-year-eve-toilet",
-  "kaohsiung-station-formosa-dreammall-toilet",
-  "taichung-hsr-wuri-yichung-centralpark-toilet",
-  "taoyuan-hsr-station-zhongli-toilet",
-  "hsinchu-station-bigcity-hsr-toilet",
-  "taipei-nangang-songshan-dome-toilet",
   "taipei-station-toilet",
+  "taipei-nangang-songshan-dome-toilet",
   "xinyi-ximen-toilet",
   "banqiao-station-toilet",
+  "taoyuan-hsr-station-zhongli-toilet",
+  "hsinchu-station-bigcity-hsr-toilet",
+  "taichung-hsr-wuri-yichung-centralpark-toilet",
   "taichung-station-fengjia-toilet",
   "tainan-downtown-toilet",
+  "kaohsiung-station-formosa-dreammall-toilet",
   "kaohsiung-zuoying-pier2-toilet",
 ];
 const relatedGuides = (await getCollection("guide"))

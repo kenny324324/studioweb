@@ -73,7 +73,7 @@ label: "GUIDE"
 ## 延伸閱讀
 
 - [高雄市 1,188 間公廁地區總覽](/findtoilet/area/kaohsiung/)（含 [左營區](/findtoilet/area/kaohsiung/左營/)、[鼓山區](/findtoilet/area/kaohsiung/鼓山/)、[鹽埕區](/findtoilet/area/kaohsiung/鹽埕/)）
-- [高雄車站、美麗島與夢時代找廁所：六合夜市、三多商圈與亞灣跨年攻略](/guide/kaohsiung-station-formosa-dreammall-toilet/)
+- [高雄車站、美麗島與夢時代找廁所：六合夜市、三多商圈與亞灣攻略](/guide/kaohsiung-station-formosa-dreammall-toilet/)
 - [台南中西區與台南車站找廁所攻略](/guide/tainan-downtown-toilet/)
 - [台中車站與逢甲夜市找廁所攻略](/guide/taichung-station-fengjia-toilet/)
 - [全臺無障礙廁所使用指南](/guide/accessible-toilet/)

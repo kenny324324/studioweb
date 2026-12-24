@@ -73,7 +73,7 @@ label: "GUIDE"
 ## 延伸閱讀
 
 - [台中市 1,383 間公廁地區總覽](/findtoilet/area/taichung/)（含 [西屯區 138 間](/findtoilet/area/taichung/西屯/)、[東區](/findtoilet/area/taichung/東/)、[西區](/findtoilet/area/taichung/西/)）
-- [高鐵台中烏日、一中街與勤美找廁所：三鐵轉乘與水湳中央公園跨年攻略](/guide/taichung-hsr-wuri-yichung-centralpark-toilet/)
+- [高鐵台中烏日、一中街與勤美找廁所：三鐵轉乘與水湳中央公園攻略](/guide/taichung-hsr-wuri-yichung-centralpark-toilet/)
 - [台南中西區與台南車站找廁所攻略](/guide/tainan-downtown-toilet/)
 - [高雄左營高鐵、巨蛋與駁二找廁所攻略](/guide/kaohsiung-zuoying-pier2-toilet/)
 - [公廁分級制度解析：特優、優等、良好、普通差在哪](/guide/toilet-rating-system/)

@@ -131,6 +131,7 @@ label: "GUIDE"
 
 ## 延伸閱讀
 
+- [2027 全台跨年找廁所總整理：台北、桃園、台中、高雄四大主場](/guide/taiwan-new-year-eve-toilet-guide/)
 - [台北市 1,232 間公廁地區總覽](/findtoilet/area/taipei/)（含 [信義區 106 間](/findtoilet/area/taipei/信義/)、[大安區 107 間](/findtoilet/area/taipei/大安/)、[松山區 81 間](/findtoilet/area/taipei/松山/)）
 - [南港松山車站與東區大巨蛋找廁所：北流、展覽館、饒河夜市看球攻略](/guide/taipei-nangang-songshan-dome-toilet/)
 - [台北信義區與西門町找廁所攻略：逛街看電影不排隊的實戰選擇](/guide/xinyi-ximen-toilet/)

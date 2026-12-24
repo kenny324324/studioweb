@@ -66,7 +66,7 @@ label: "GUIDE"
 ## 延伸閱讀
 
 - [新北市板橋區 216 間公廁清單](/findtoilet/area/newtaipei/板橋/)（[新北市公廁總覽](/findtoilet/area/newtaipei/)）
-- [高鐵桃園青埔、桃園與中壢找廁所：華泰名品城、Xpark 與跨年攻略](/guide/taoyuan-hsr-station-zhongli-toilet/)
+- [高鐵桃園青埔、桃園與中壢找廁所：華泰名品城、Xpark 與車站攻略](/guide/taoyuan-hsr-station-zhongli-toilet/)
 - [台北車站找廁所完整攻略：13 個最近最乾淨的選擇](/guide/taipei-station-toilet/)
 - [台北信義區與西門町找廁所攻略：逛街看電影不排隊的實戰選擇](/guide/xinyi-ximen-toilet/)
 - [帶小孩出門：親子廁所與尿布台完整指南](/guide/kids-family-toilet/)
