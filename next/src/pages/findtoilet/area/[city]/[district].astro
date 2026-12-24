@@ -79,6 +79,7 @@ const sampleFamilyNames = topToilets(familyToilets, 3).map((t) => t.n).join("、
 const relatedGuides: Array<{ title: string; href: string }> = [
   ...(citySlug === "taipei"
     ? [
+        { title: "2027 台北 101 跨年與大巨蛋找廁所攻略", href: "/guide/taipei-101-new-year-eve-toilet/" },
         { title: "台北車站找廁所完整攻略", href: "/guide/taipei-station-toilet/" },
         { title: "台北信義區與西門町找廁所攻略", href: "/guide/xinyi-ximen-toilet/" },
       ]
@@ -87,13 +88,19 @@ const relatedGuides: Array<{ title: string; href: string }> = [
     ? [{ title: "板橋車站與新板特區找廁所攻略", href: "/guide/banqiao-station-toilet/" }]
     : []),
   ...(citySlug === "taichung"
-    ? [{ title: "台中車站與逢甲夜市找廁所攻略", href: "/guide/taichung-station-fengjia-toilet/" }]
+    ? [
+        { title: "高鐵台中烏日、一中街、勤美與水湳中央公園攻略", href: "/guide/taichung-hsr-wuri-yichung-centralpark-toilet/" },
+        { title: "台中車站與逢甲夜市找廁所攻略", href: "/guide/taichung-station-fengjia-toilet/" },
+      ]
     : []),
   ...(citySlug === "tainan"
     ? [{ title: "台南中西區與台南車站找廁所攻略", href: "/guide/tainan-downtown-toilet/" }]
     : []),
   ...(citySlug === "kaohsiung"
-    ? [{ title: "高雄左營高鐵、巨蛋與駁二找廁所攻略", href: "/guide/kaohsiung-zuoying-pier2-toilet/" }]
+    ? [
+        { title: "高雄火車站、美麗島（六合夜市）與夢時代跨年攻略", href: "/guide/kaohsiung-station-formosa-dreammall-toilet/" },
+        { title: "高雄左營高鐵、巨蛋與駁二找廁所攻略", href: "/guide/kaohsiung-zuoying-pier2-toilet/" },
+      ]
     : []),
   { title: "公廁特優、優等、普通評等解析", href: "/guide/toilet-rating-system/" },
   { title: "親子廁所與尿布台使用指南", href: "/guide/kids-family-toilet/" },

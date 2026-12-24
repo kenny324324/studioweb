@@ -75,8 +75,23 @@
     </url>
     <url>
         <loc>https://kennicraft.com/guide/</loc>
-        <lastmod>2026-12-22</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/taipei-101-new-year-eve-toilet/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/kaohsiung-station-formosa-dreammall-toilet/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/taichung-hsr-wuri-yichung-centralpark-toilet/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://kennicraft.com/guide/taiwan-trail-closure-status-guide/</loc>
@@ -190,7 +205,7 @@
     </url>
     <url>
         <loc>https://kennicraft.com/guide/kaohsiung-zuoying-pier2-toilet/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -220,7 +235,7 @@
     </url>
     <url>
         <loc>https://kennicraft.com/guide/taichung-station-fengjia-toilet/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
@@ -245,7 +260,7 @@
     </url>
     <url>
         <loc>https://kennicraft.com/guide/xinyi-ximen-toilet/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <priority>0.7</priority>
     </url>
     <url>
