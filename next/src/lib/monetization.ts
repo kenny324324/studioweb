@@ -349,7 +349,7 @@ export function getAffiliateOffers(category: GuideCategory, slug: string): Affil
 
 /** 一人開發者贊助連結（Portaly / Buy Me a Coffee 建好後填入） */
 export const SUPPORT_CONFIG = {
-  url: "",
+  url: "https://portaly.cc/kennicraft/support",
   label: "請一人開發者喝杯咖啡",
   description: "如果你常使用找廁所網頁版地圖或攻略，歡迎小額贊助支持 Kennicraft 持續維護更新。",
 };
