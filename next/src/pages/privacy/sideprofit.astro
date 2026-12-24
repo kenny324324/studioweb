@@ -1,0 +1,205 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base
+  title="SideProfit 隱私權政策 / Privacy Policy — Kennicraft"
+  description="SideProfit 副業與小本生意記帳 App 完整中英文隱私權政策：涵蓋本機優先儲存、選配 Apple 登入與雲端備份、收據照片、即時匯率、訂閱權益、分析與當機診斷及資料刪除方式。"
+  theme="sideprofit"
+  mainClass="section"
+  backClass="container-reading"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href="https://kennicraft.com/privacy/sideprofit/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SideProfit 隱私權政策 / Privacy Policy — Kennicraft" />
+    <meta property="og:description" content="SideProfit 完整中英文隱私權政策，說明本機儲存、選配雲端同步、收據照片、訂閱管理、分析診斷與帳號資料刪除方式。" />
+    <meta property="og:url" content="https://kennicraft.com/privacy/sideprofit/" />
+    <meta property="og:site_name" content="Kennicraft" />
+    <meta property="og:locale" content="zh_TW" />
+  </Fragment>
+  <div class="container-reading">
+    <article class="prose">
+      <h1>SideProfit 隱私權政策</h1>
+      <p class="page-meta"><a href="/privacy/">← 隱私政策總覽</a> · 適用產品：SideProfit: Profit Tracker（iOS） · 更新日期：2026-12-24 · <a href="#english">English Version ↓</a></p>
+
+      <p>感謝你使用 <strong>SideProfit</strong>（由 Kennicraft 開發與維護）。SideProfit 採用「本機優先」架構設計，我們重視你的財務與個人隱私，並致力於以透明方式說明我們如何收集、使用、儲存與保護資訊。</p>
+      <p><strong>我們不會顯示第三方廣告、不會收集廣告識別碼（IDFA）、不會出售你的個人資料，也不會跨 App 或跨網站追蹤你。</strong></p>
+
+      <h2>1. 我們可能收集或處理的資訊</h2>
+
+      <h3>帳號與登入資料（僅限選擇雲端同步時）</h3>
+      <p>SideProfit 支援免註冊、免登入直接使用。只有在你主動於「設定」中選擇使用 <strong>Sign in with Apple</strong> 開啟雲端備份與跨裝置同步時，我們才會透過 Firebase Authentication 處理：</p>
+      <ul>
+        <li>Firebase 使用者識別碼（UID）與 Apple 登入識別資訊</li>
+        <li>電子郵件地址（若你選擇 Apple「隱藏我的電子郵件」，則為 Apple 中繼信箱）</li>
+        <li>顯示名稱（僅限你在首次登入時主動授權提供）</li>
+        <li>帳號建立與最近登入時間</li>
+      </ul>
+
+      <h3>專案、帳務紀錄與收據照片</h3>
+      <p>依你的使用方式，SideProfit 會儲存你主動輸入的內容，包含：</p>
+      <ul>
+        <li>專案名稱、類型、目標、封存狀態與自訂圖示</li>
+        <li>收入與支出明細（金額、幣別、日期、數量與單價、自訂或預設分類、週期性帳單規則與備註）</li>
+        <li>工時紀錄與預設時薪設定</li>
+        <li>收據或憑證照片（Pro 功能，透過系統相片選擇器選取，無需授權存取整個相簿）</li>
+      </ul>
+      <p><strong>未登入或免費版使用者</strong>的所有帳務與收據資料僅儲存在你的裝置本機，不會上傳至我們的伺服器。只有在你具備 SideProfit Pro 並登入 Apple 帳號時，上述資料才會加密同步至你的專屬雲端空間。</p>
+
+      <h3>訂閱與購買資訊</h3>
+      <p>所有訂閱方案（SideProfit Pro 月訂／年訂與免費試用）皆由 Apple App Store 透過 StoreKit 2 處理。我們不會接收或儲存你的信用卡號碼或完整付款資訊，僅會讀取訂閱方案狀態、試用資格與有效期限，以解鎖對應的 Pro 功能。</p>
+
+      <h3>使用分析與當機診斷</h3>
+      <p>為了了解功能使用狀況、修正閃退並提升穩定性，我們使用 <strong>Firebase Analytics</strong>（無廣告 IDFA 版本）與 <strong>Firebase Crashlytics</strong> 處理：</p>
+      <ul>
+        <li>App 版本、iOS 版本與裝置機型</li>
+        <li>匿名 App 執行個體識別碼（若已登入帳號，則可與帳號識別碼關聯以協助排查同步異常）</li>
+        <li>基本功能互動事件（例如完成導覽、建立專案、新增紀錄類型、匯出 CSV 或檢視付費方案）</li>
+        <li>當機堆疊、非致命錯誤日誌與技術效能診斷資料</li>
+      </ul>
+      <p>分析與診斷事件<strong>不包含</strong>你的具體金額、帳務備註內容或收據影像。</p>
+
+      <h3>即時匯率查詢</h3>
+      <p>為了提供多幣別換算，App 會定期向公開匯率服務（ExchangeRate-API <code>open.er-api.com</code> 與歐洲央行 Frankfurter API <code>api.frankfurter.dev</code>）下載公開匯率表。查詢時不會傳送你的帳務資料、專案名稱或帳號資訊，僅包含一般網路連線所需的技術資訊（如 IP 位址）。</p>
+
+      <h3>本機通知與客服來信</h3>
+      <p>若你開啟記帳或續訂提醒，提醒完全透過裝置本機的 Apple UserNotifications 排程，我們不會收集推播權杖（Push Token）。若你透過 Email 聯絡客服，你的信件內容與聯絡信箱僅用於回覆與協助排解問題。</p>
+
+      <h2>2. 本機儲存與雲端同步</h2>
+      <p>未登入時，所有資料均儲存於裝置本機的 SwiftData 資料庫與 UserDefaults。刪除 App 或更換裝置前，建議先透過「設定 → 匯出 CSV」自行備份，或登入並啟用 Pro 雲端同步。</p>
+      <p>啟用 Pro 雲端備份後，帳務資料會儲存在 Google Firebase Cloud Firestore，收據照片則儲存在 Google Firebase Storage，並受安全規則保護，僅限已驗證之本人帳號讀取與寫入。</p>
+
+      <h2>3. 我們如何使用資訊</h2>
+      <ul>
+        <li>提供本機與雲端專案記帳、利潤分析、週期帳單與 CSV 匯出功能</li>
+        <li>驗證 Apple 登入身分並提供跨裝置雲端備份與同步</li>
+        <li>管理 SideProfit Pro 訂閱與還原購買權益</li>
+        <li>提供多幣別即時匯率換算</li>
+        <li>透過匿名分析與當機紀錄改善穩定性與產品體驗</li>
+        <li>回覆客服詢問、維護服務安全並履行法律義務</li>
+      </ul>
+
+      <h2>4. 第三方服務提供者</h2>
+      <p>為了提供上述核心功能，我們使用下列服務提供者（各依其隱私權政策處理資料）：</p>
+      <ul>
+        <li><strong>Apple</strong>：Sign in with Apple、StoreKit 2 訂閱與 App Store 服務</li>
+        <li><strong>Google Firebase</strong>：Authentication、Cloud Firestore、Firebase Storage、Cloud Functions、Firebase Analytics（無 IDFA）與 Firebase Crashlytics</li>
+        <li><strong>ExchangeRate-API / Frankfurter（ECB）</strong>：公開匯率資料查詢</li>
+      </ul>
+      <p>我們絕不出售你的資料，也不與廣告聯播網或資料仲介分享你的資料。</p>
+
+      <h2>5. 資料保存、匯出與帳號刪除</h2>
+      <p>你對自己的帳務資料保有完整控制權，可隨時：</p>
+      <ul>
+        <li>在「<strong>設定 → 匯出 CSV</strong>」將所有帳務明細匯出為標準試算表檔案</li>
+        <li>在 App 中刪除個別專案、收支紀錄、自訂分類或收據照片</li>
+        <li>若已登入帳號，於「<strong>設定 → 刪除帳號</strong>」一鍵永久刪除你的帳號、所有 Firestore 雲端帳務資料與 Firebase Storage 收據檔案</li>
+        <li>刪除 App 以移除裝置上的所有本機資料</li>
+        <li>透過下方 Email 聯絡我們申請查詢、更正或刪除資料</li>
+      </ul>
+      <p>刪除帳號請求完成後，你的雲端帳務與收據檔案將由後端系統即時連鎖清除；部分系統暫存備份或法令要求之稽核紀錄僅會於必要期間內受限保留。</p>
+
+      <h2>6. 資料安全與跨境傳輸</h2>
+      <p>我們採用傳輸加密（HTTPS/TLS）、Firebase 帳號級存取控制規則與最小權限原則保護你的資料。SideProfit 的雲端服務託管於 Google Cloud / Firebase 基礎設施（主要區域包含 <code>us-central1</code> 與全球節點），資料可能會在你所在地區以外處理與儲存。</p>
+
+      <h2>7. 兒童隱私與政策更新</h2>
+      <p>SideProfit 並非為未滿 13 歲兒童設計，我們不會刻意收集未滿法定年齡兒童的個人資料。本政策如因功能或法令調整而更新，將同步更新本頁日期並於重大變更時提供適當通知。</p>
+
+      <h2>8. 聯絡我們</h2>
+      <p>如對本隱私權政策、資料處理方式或帳號刪除有任何疑問，請來信：<a href="mailto:support@kennicraft.com?subject=%5BSideProfit%5D%20Privacy%20Inquiry">support@kennicraft.com</a></p>
+
+      <hr id="english" />
+
+      <h1>SideProfit Privacy Policy</h1>
+      <p class="page-meta">Applies to: SideProfit: Profit Tracker (iOS) by Kennicraft · Last updated: December 24, 2026</p>
+
+      <p>Thank you for using <strong>SideProfit</strong>, developed and maintained by Kennicraft. SideProfit is designed with a local-first architecture. We respect your financial and personal privacy and are committed to explaining clearly how information is handled.</p>
+      <p><strong>We do not show third-party ads, do not collect the Advertising Identifier (IDFA), do not sell your personal data, and do not track you across other apps or websites.</strong></p>
+
+      <h2>1. Information We May Collect or Process</h2>
+
+      <h3>Account and Sign-In Information (Optional Cloud Sync Only)</h3>
+      <p>You can use SideProfit without creating an account or signing in. Only if you choose to enable cloud backup and cross-device sync via <strong>Sign in with Apple</strong> in Settings will Firebase Authentication process:</p>
+      <ul>
+        <li>Firebase user identifier (UID) and Apple sign-in credentials</li>
+        <li>Email address (including Apple’s Hide My Email relay address, if selected)</li>
+        <li>Display name (only if you choose to share it on first sign-in)</li>
+        <li>Account creation and last sign-in timestamps</li>
+      </ul>
+
+      <h3>Projects, Financial Entries, and Receipt Photos</h3>
+      <p>Depending on how you use the app, SideProfit stores the business records you enter, including:</p>
+      <ul>
+        <li>Project names, categories, goals, archive status, and custom icons</li>
+        <li>Income and expense entries (amounts, currencies, dates, unit quantities and unit prices, built-in or custom categories, recurring rules, and notes)</li>
+        <li>Time logs and default hourly rates</li>
+        <li>Receipt photos (Pro feature, selected via Apple’s system photo picker without requiring full photo library access)</li>
+      </ul>
+      <p><strong>For guest and Free users</strong>, all projects, entries, and receipts remain stored exclusively on your device and are never uploaded to our servers. Only when you have an active SideProfit Pro subscription and sign in with Apple are these records synced to your private cloud space.</p>
+
+      <h3>Subscriptions and Purchases</h3>
+      <p>Subscriptions (SideProfit Pro Monthly / Yearly and introductory free trials) are processed exclusively by the Apple App Store via StoreKit 2. We never receive or store your credit card number or billing details; we only check your subscription status, trial eligibility, and expiration state to unlock Pro features.</p>
+
+      <h3>Analytics and Crash Diagnostics</h3>
+      <p>To understand feature usage, diagnose crashes, and improve reliability, we use <strong>Firebase Analytics</strong> (configured without IDFA / ad tracking) and <strong>Firebase Crashlytics</strong> to process:</p>
+      <ul>
+        <li>App version, iOS version, and device model</li>
+        <li>App-instance identifier (and account UID when signed in, to help diagnose sync issues)</li>
+        <li>Basic product interaction events (such as onboarding completion, project creation, entry type, CSV export, and paywall views)</li>
+        <li>Crash stack traces, non-fatal error logs, and technical diagnostic data</li>
+      </ul>
+      <p>Analytics and crash reports <strong>do not include</strong> your transaction amounts, financial notes, or receipt images.</p>
+
+      <h3>Live Exchange Rates</h3>
+      <p>To convert multi-currency entries, SideProfit periodically fetches public currency exchange-rate tables from ExchangeRate-API (<code>open.er-api.com</code>) and the European Central Bank Frankfurter API (<code>api.frankfurter.dev</code>). No ledger entries, project names, or account information are sent—only standard network request metadata such as IP address.</p>
+
+      <h3>Local Notifications and Support Emails</h3>
+      <p>Optional reminder notifications are scheduled locally on your device using Apple UserNotifications; we do not collect push tokens. If you email us for support, your message and email address are used solely to respond to your inquiry.</p>
+
+      <h2>2. Local Storage and Cloud Sync</h2>
+      <p>When using SideProfit without signing in, all data is stored locally in Apple SwiftData and UserDefaults on your device. Before deleting the app or switching devices, we recommend exporting a CSV backup or enabling Pro cloud sync.</p>
+      <p>When Pro cloud sync is enabled, ledger records are stored in Google Firebase Cloud Firestore and receipt images are stored in Google Firebase Storage, protected by owner-only access rules so only your authenticated account can read or write your data.</p>
+
+      <h2>3. How We Use Information</h2>
+      <ul>
+        <li>Provide project profit tracking, margin/ROI analytics, recurring entries, and CSV exports</li>
+        <li>Authenticate optional Sign in with Apple and provide encrypted cloud backup and sync</li>
+        <li>Verify SideProfit Pro subscriptions and restore purchases</li>
+        <li>Provide up-to-date multi-currency conversion</li>
+        <li>Fix crashes, troubleshoot bugs, and improve product experience</li>
+        <li>Respond to support requests, prevent abuse, and comply with legal obligations</li>
+      </ul>
+
+      <h2>4. Third-Party Service Providers</h2>
+      <p>To deliver core features, we rely on the following providers (each operating under its own privacy policy):</p>
+      <ul>
+        <li><strong>Apple</strong>: Sign in with Apple, StoreKit 2 subscriptions, and App Store services</li>
+        <li><strong>Google Firebase</strong>: Authentication, Cloud Firestore, Firebase Storage, Cloud Functions, Firebase Analytics (no-IDFA core), and Firebase Crashlytics</li>
+        <li><strong>ExchangeRate-API / Frankfurter (ECB)</strong>: Public exchange-rate feeds</li>
+      </ul>
+      <p>We never sell your data and never share it with advertising networks or data brokers.</p>
+
+      <h2>5. Retention, Export, and Account Deletion</h2>
+      <p>You remain in full control of your data and can at any time:</p>
+      <ul>
+        <li>Export all records as a CSV file from <strong>Settings → Export CSV</strong></li>
+        <li>Delete individual projects, transactions, custom categories, or receipt images inside the app</li>
+        <li>Permanently delete your signed-in account and all synced cloud records (Firestore ledger data, Firebase Storage receipt files, and authentication record) directly in-app via <strong>Settings → Delete Account</strong></li>
+        <li>Remove all local data by uninstalling the app</li>
+        <li>Contact us below to request access, correction, or deletion of your data</li>
+      </ul>
+      <p>When you delete your account, cloud records and receipt files are cascade-deleted immediately. Residual system backups or legally required records may be retained briefly as necessary.</p>
+
+      <h2>6. Data Security and International Transfers</h2>
+      <p>We protect data using encryption in transit (HTTPS/TLS), authenticated per-user security rules, and least-privilege access controls. Cloud sync services operate on Google Cloud / Firebase infrastructure (including <code>us-central1</code> and global edge regions), so data may be processed and stored outside your country of residence.</p>
+
+      <h2>7. Children’s Privacy and Policy Updates</h2>
+      <p>SideProfit is not directed to children under 13, and we do not knowingly collect personal data from children. If this policy is materially updated, we will revise the date above and provide appropriate notice.</p>
+
+      <h2>8. Contact Us</h2>
+      <p>For questions about this Privacy Policy, data practices, or deletion requests, please contact: <a href="mailto:support@kennicraft.com?subject=%5BSideProfit%5D%20Privacy%20Inquiry">support@kennicraft.com</a></p>
+
+      <p class="page-meta">回到 <a href="/contact/">聯絡與支援</a> · <a href="/privacy/">隱私政策總覽</a></p>
+    </article>
+  </div>
+</Base>

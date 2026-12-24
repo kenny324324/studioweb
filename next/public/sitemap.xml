@@ -50,7 +50,12 @@
     </url>
     <url>
         <loc>https://kennicraft.com/privacy/</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-24</lastmod>
+        <priority>0.4</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/privacy/sideprofit/</loc>
+        <lastmod>2026-12-24</lastmod>
         <priority>0.4</priority>
     </url>
     <url>

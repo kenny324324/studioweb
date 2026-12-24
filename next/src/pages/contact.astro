@@ -3,6 +3,13 @@ import Base from "../layouts/Base.astro";
 
 const products = [
   {
+    name: "SideProfit",
+    icon: "/assets/sideprofit/icon-160.png",
+    desc: "專案記帳、多幣別匯率、週期性帳單、收據同步、CSV 匯出與 Pro 訂閱問題。",
+    mail: "mailto:support@kennicraft.com?subject=%5BSideProfit%5D%20Support",
+    privacy: "/privacy/sideprofit/",
+  },
+  {
     name: "Mish",
     icon: "/assets/mish/icon-160.png?v=3",
     desc: "帳號、同步、書目資料問題與找不到的書。",
@@ -28,7 +35,7 @@ const products = [
 
 <Base
   title="聯絡與支援 — Kennicraft"
-  description="聯絡 Kennicraft：Mish、取貨吧、找廁所的使用問題與錯誤回報、資料更正、合作提案。Email 是最直接的方式，一般事項 72 小時內回覆。"
+  description="聯絡 Kennicraft：SideProfit、Mish、取貨吧、找廁所的使用問題與錯誤回報、資料更正、合作提案。Email 是最直接的方式，一般事項 72 小時內回覆。"
   current="support"
 >
   <Fragment slot="head">
@@ -52,7 +59,7 @@ const products = [
         </p>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
         {products.map((p) => (
           <div class="spring-card surface-card p-6 md:p-7 flex flex-col justify-between gap-5">
             <div>
@@ -81,7 +88,7 @@ const products = [
       <div class="prose">
         <h2>寫信時可以順便附上</h2>
         <ul>
-          <li>使用的 App（Mish／取貨吧／找廁所）</li>
+          <li>使用的 App（SideProfit／Mish／取貨吧／找廁所）</li>
           <li>App 版本（在 App 設定頁看得到）</li>
           <li>iOS 系統版本（設定 &gt; 一般 &gt; 關於本機）</li>
           <li>發生問題的步驟與截圖（如果方便）</li>

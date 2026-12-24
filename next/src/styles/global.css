@@ -42,6 +42,13 @@
 }
 
 /* 產品點綴色：永遠沿用工作室中性底色，僅覆寫 primary（按鈕／標籤／強調） */
+html[data-product="sideprofit"] {
+  --c-primary: #c8502f;
+  --c-primary-strong: #a93f22;
+  --c-primary-tint: #fdece6;
+  --c-on-primary: #ffffff;
+}
+
 html[data-product="mish"] {
   --c-primary: #6f4524;
   --c-primary-strong: #6f4524;
@@ -103,6 +110,13 @@ html[data-product="camping"] {
     --c-success: #6cc4a4;
     --c-warning: #ffc570;
     --c-error: #f08a8f;
+  }
+
+  html[data-product="sideprofit"] {
+    --c-primary: #f08a6b;
+    --c-primary-strong: #f4a087;
+    --c-primary-tint: rgba(240, 138, 107, 0.16);
+    --c-on-primary: #171717;
   }
 
   html[data-product="mish"] {
