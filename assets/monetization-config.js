@@ -10,7 +10,7 @@
 window.KENNY_MONETIZATION = {
   appleProviderToken: '',
   support: {
-    url: '',
+    url: 'https://portaly.cc/kennicraft/support',
     label: '請開發者喝杯咖啡',
     detailTitle: '有幫上忙嗎？支持一人開發者',
     detailNote: '這個免費公廁地圖由一人獨立維護，歡迎小額贊助支持持續更新。',
