@@ -132,6 +132,7 @@ label: "GUIDE"
 ## 延伸閱讀
 
 - [台北市 1,232 間公廁地區總覽](/findtoilet/area/taipei/)（含 [信義區 106 間](/findtoilet/area/taipei/信義/)、[大安區 107 間](/findtoilet/area/taipei/大安/)、[松山區 81 間](/findtoilet/area/taipei/松山/)）
+- [南港松山車站與東區大巨蛋找廁所：北流、展覽館、饒河夜市看球攻略](/guide/taipei-nangang-songshan-dome-toilet/)
 - [台北信義區與西門町找廁所攻略：逛街看電影不排隊的實戰選擇](/guide/xinyi-ximen-toilet/)
 - [台北車站找廁所完整攻略：13 個最近最乾淨的選擇](/guide/taipei-station-toilet/)
 - [板橋車站與新板特區找廁所攻略：三鐵共構＋耶誕城逛街不迷路](/guide/banqiao-station-toilet/)
