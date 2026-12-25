@@ -1,6 +1,6 @@
 ---
 title: "UK Vinted & Whatnot Sellers: HMRC Side Hustle Tax & Deductible Expenses Checklist (2026)"
-description: "Practical guide for UK Vinted, Whatnot, Depop, and eBay resellers on HMRC digital platform reporting, the £1,000 trading allowance, allowable business expenses, and keeping clean CSV + receipt records."
+description: "UK Vinted, Whatnot, Depop & eBay reseller guide: HMRC platform reporting, £1,000 trading allowance, deductible expenses & clean CSV receipt records."
 excerpt: "Understand when UK reselling crosses HMRC thresholds, which stock, postage, packaging, and fee expenses reduce taxable profit, and how to stay audit-ready in 10 seconds a day."
 date: "2026-12-25"
 author: "Kenny"
