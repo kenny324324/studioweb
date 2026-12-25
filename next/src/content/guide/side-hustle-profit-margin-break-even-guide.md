@@ -1,6 +1,6 @@
 ---
 title: "Side Hustle P&L vs. Excel: How to Calculate Real Profit Margin %, ROI % & Break-Even"
-description: "Learn the exact formulas for Net Profit, Profit Margin %, ROI %, and Break-Even for reselling, small wholesale orders, and side hustles—and when to replace Excel with a mobile profit tracker."
+description: "Formulas for Net Profit, Profit Margin %, ROI % & Break-Even across reselling, wholesale orders & side hustles—and when to replace Excel on mobile."
 excerpt: "Clear formulas and worked examples for net profit, margin %, ROI %, and break-even—plus an honest comparison of Excel spreadsheets vs. a dedicated iOS profit tracker."
 date: "2026-12-25"
 author: "Kenny"
