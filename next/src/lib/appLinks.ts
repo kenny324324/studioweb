@@ -10,7 +10,7 @@
  */
 export const APPLE_PROVIDER_TOKEN = "";
 
-export type AppKey = "toilet" | "pickup" | "mish";
+export type AppKey = "toilet" | "pickup" | "mish" | "sideprofit";
 
 export interface AppMeta {
   key: AppKey;
@@ -69,13 +69,30 @@ export const APPS: Record<AppKey, AppMeta> = {
     productHref: "/mish/",
     note: "免費下載 · 訪客免註冊即可用 · 支援跨裝置同步",
   },
+  sideprofit: {
+    key: "sideprofit",
+    appId: "6775373808",
+    name: "SideProfit: Profit Tracker",
+    badge: "免登入本機優先",
+    tagline: "算清每一筆轉賣、接案與副業的真實淨利、毛利率與回本進度",
+    description:
+      "專為二手轉賣（Vinted / Whatnot / eBay）、批發接單、裝修接案與副業設計的 iOS 利潤追蹤器。支援 21 國即時匯率、數量×單價計算、自訂分類、收據照片與 CSV 匯出。",
+    icon: "/assets/sideprofit/icon-160.png",
+    primaryCta: "免費下載 SideProfit App",
+    secondaryCta: { label: "了解產品功能", href: "/sideprofit/zh/" },
+    productHref: "/sideprofit/",
+    note: "免費下載 · 免註冊免登入 · 年訂提供 7 天免費試用",
+  },
 };
 
-export function appStoreUrl(app: AppKey, campaign: string): string {
+export function appStoreUrl(app: AppKey, campaign: string, storefront: "tw" | "global" = "tw"): string {
   const { appId } = APPS[app];
   const pt = APPLE_PROVIDER_TOKEN.trim();
   if (pt) {
     return `https://apps.apple.com/app/apple-store/id${appId}?pt=${encodeURIComponent(pt)}&ct=${encodeURIComponent(campaign)}&mt=8`;
+  }
+  if (storefront === "global" || app === "sideprofit") {
+    return `https://apps.apple.com/app/id${appId}`;
   }
   return `https://apps.apple.com/tw/app/id${appId}`;
 }

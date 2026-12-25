@@ -13,6 +13,7 @@ import {
   type Toilet,
 } from "../../../../lib/toilets";
 import { appStoreUrl } from "../../../../lib/appLinks";
+import SupportCard from "../../../../components/SupportCard.astro";
 
 const areaBannerDownload = appStoreUrl("toilet", "kennicraft_area_district_banner");
 const areaCtaDownload = appStoreUrl("toilet", "kennicraft_area_district_cta");
@@ -436,6 +437,8 @@ const faqLd = {
             <p>GPS 即時定位附近公廁，查看評等、無障礙與親子設施，地下街也能離線查詢</p>
             <a href={areaCtaDownload} class="cta-btn">免費下載 iOS App</a>
         </div>
+
+        <SupportCard />
 
         <footer>
             <p><a href="/findtoilet/map/">全臺公廁即時地圖</a> · <a href={`/findtoilet/area/${citySlug}/`}>返回{city}公廁總覽</a> · <a href="/guide/">找廁所攻略</a></p>

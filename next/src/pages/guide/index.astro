@@ -1,9 +1,13 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 
 const posts = await getCollection("guide");
 const ORDER = [
+  "side-hustle-profit-tracking-app-guide",
+  "reseller-order-profit-margin-break-even-guide",
+  "shopee-carousell-cross-border-reseller-profit-guide",
+  "freelance-renovation-project-cost-tracking-guide",
   "taiwan-legal-camping-check-guide",
   "miaoli-hsinchu-legal-camping-guide",
   "nantou-taichung-yilan-legal-camping-guide",
@@ -46,25 +50,94 @@ const ORDER = [
   "package-tracking-integration",
   "solo-dev-first-year",
 ];
-const byOrder = (a: any, b: any) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
-const camping = posts.filter((p) => p.data.category === "camping").sort(byOrder);
-const trails = posts.filter((p) => p.data.category === "trails").sort(byOrder);
-const toilet = posts.filter((p) => p.data.category === "toilet").sort(byOrder);
-const pickup = posts.filter((p) => p.data.category === "pickup").sort(byOrder);
-const mish = posts.filter((p) => p.data.category === "mish").sort(byOrder);
-const dev = posts.filter((p) => p.data.category === "dev").sort(byOrder);
+const byOrder = (a: CollectionEntry<"guide">, b: CollectionEntry<"guide">) =>
+  ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
+
+interface GuideSection {
+  id: string;
+  badge: string;
+  title: string;
+  relationLabel: string;
+  links: { label: string; href: string }[];
+  items: CollectionEntry<"guide">[];
+}
+
+const sections: GuideSection[] = [
+  {
+    id: "sideprofit",
+    badge: "副業利潤指南",
+    title: "副業、轉賣與接單利潤追蹤指南",
+    relationLabel: "相關產品",
+    links: [{ label: "SideProfit 利潤追蹤", href: "/sideprofit/zh/" }],
+    items: posts.filter((p) => p.data.category === "sideprofit" && p.data.lang === "zh-Hant").sort(byOrder),
+  },
+  {
+    id: "camping",
+    badge: "露營攻略",
+    title: "合法露營區與裝備避雷攻略",
+    relationLabel: "相關工具",
+    links: [{ label: "全台 1,807 家合法露營場查詢地圖", href: "/camping/" }],
+    items: posts.filter((p) => p.data.category === "camping").sort(byOrder),
+  },
+  {
+    id: "trails",
+    badge: "步道攻略",
+    title: "台灣自然步道與健行攻略",
+    relationLabel: "相關工具",
+    links: [{ label: "台灣自然步道＆即時路況地圖", href: "/trails/" }],
+    items: posts.filter((p) => p.data.category === "trails").sort(byOrder),
+  },
+  {
+    id: "toilet",
+    badge: "公廁攻略",
+    title: "公共廁所與友善設施",
+    relationLabel: "相關產品",
+    links: [
+      { label: "找廁所", href: "/findtoilet/" },
+      { label: "網頁版地圖", href: "/findtoilet/map/" },
+    ],
+    items: posts.filter((p) => p.data.category === "toilet").sort(byOrder),
+  },
+  {
+    id: "pickup",
+    badge: "取貨指南",
+    title: "物流與取貨指南",
+    relationLabel: "相關產品",
+    links: [{ label: "Pickup 取貨吧", href: "/packagetracker/" }],
+    items: posts.filter((p) => p.data.category === "pickup").sort(byOrder),
+  },
+  {
+    id: "mish",
+    badge: "閱讀指南",
+    title: "閱讀與筆記方法",
+    relationLabel: "相關產品",
+    links: [{ label: "Mish 讀書筆記", href: "/mish/" }],
+    items: posts.filter((p) => p.data.category === "mish").sort(byOrder),
+  },
+  {
+    id: "dev",
+    badge: "開發筆記",
+    title: "獨立開發筆記",
+    relationLabel: "相關產品",
+    links: [
+      { label: "取貨吧", href: "/packagetracker/" },
+      { label: "Mish", href: "/mish/" },
+    ],
+    items: posts.filter((p) => p.data.category === "dev").sort(byOrder),
+  },
+].filter((section) => section.items.length > 0);
 ---
 
 <Base
   title="Guide — Kennicraft 攻略與開發筆記"
-  description="Kennicraft 的公開文章集合：公共廁所使用攻略、無障礙與親子設施指南、以及獨立 App 開發者的工程與商業筆記。"
+  description="Kennicraft 的公開文章集合：副業利潤追蹤、自然步道與露營攻略、公共廁所使用攻略、物流查件指南，以及獨立 App 開發者的工程與商業筆記。"
   current="guide"
 >
   <Fragment slot="head">
     <link rel="canonical" href="https://kennicraft.com/guide/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Guide — Kennicraft 攻略與開發筆記" />
-    <meta property="og:description" content="公共廁所使用攻略、無障礙設施、親子友善、獨立開發筆記。" />
+    <meta property="og:description" content="副業利潤、步道露營、公共廁所攻略、物流取貨與獨立開發筆記。" />
     <meta property="og:url" content="https://kennicraft.com/guide/" />
     <meta property="og:locale" content="zh_TW" />
     <script is:inline type="application/ld+json">
@@ -78,7 +151,7 @@ const dev = posts.filter((p) => p.data.category === "dev").sort(byOrder);
     </script>
   </Fragment>
 
-  <section class="pt-28 md:pt-32 pb-12">
+  <section class="pt-28 md:pt-32 pb-10">
     <div class="max-w-[1400px] mx-auto px-5 md:px-6">
       <div class="max-w-[680px]">
         <p class="font-mono text-[12px] text-primary mb-3">GUIDE · 2026 –</p>
@@ -86,193 +159,85 @@ const dev = posts.filter((p) => p.data.category === "dev").sort(byOrder);
           攻略與開發筆記
         </h1>
         <p class="mt-4 text-[17px] text-fg-3 leading-[1.7]">
-          整理公廁實測攻略、物流串接細節，以及一人做 iOS App 過程的真實紀錄。只寫實際做過與查證過的內容。
+          整理副業利潤追蹤、步道與露營實查、公廁動線、物流串接細節，以及一人做 iOS App 過程的真實紀錄。只寫實際做過與查證過的內容。
         </p>
       </div>
+
+      <!-- Quick Category Jump Pills -->
+      <div class="mt-7 flex flex-wrap gap-2">
+        {sections.map((section) => (
+          <a
+            href={`#${section.id}`}
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface border border-line text-[13px] font-[500] text-fg-2 no-underline transition-colors hover:border-primary hover:text-primary"
+          >
+            <span>{section.badge}</span>
+            <span class="font-mono text-[11px] text-fg-4">{section.items.length}</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- 全台合法露營與避雷攻略 -->
-  {camping.length > 0 && (
-    <section class="py-8 md:py-12">
+  {sections.map((section) => (
+    <section id={section.id} class="py-10 md:py-12">
       <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
-            <h2 class="text-[26px] md:text-[32px] font-bold text-fg">合法露營區與裝備避雷攻略</h2>
-            <p class="mt-1 text-[14.5px] text-fg-3">
-              相關工具：<a href="/camping/" class="text-primary no-underline hover:underline">全台 1,807 家合法露營場查詢地圖</a>
-            </p>
+            <span class="inline-block font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-3">
+              {section.badge}
+            </span>
+            <h2 class="text-[26px] md:text-[32px] font-bold text-fg leading-[1.15]">
+              {section.title}
+            </h2>
           </div>
+          <p class="text-[14px] text-fg-3 shrink-0">
+            {section.relationLabel}：
+            {section.links.map((link, i) => (
+              <>
+                {i > 0 && <span class="mx-1.5 text-fg-4">·</span>}
+                <a href={link.href} class="text-primary no-underline hover:underline underline-offset-4">
+                  {link.label} &rarr;
+                </a>
+              </>
+            ))}
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {camping.map((p) => (
-            <a href={`/guide/${p.id}/`} class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-4 no-underline">
-              <div>
-                <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">露營攻略</span>
-                <h3 class="mt-3.5 text-[20px] font-bold text-fg leading-[1.35] group-hover:text-primary transition-colors">{p.data.title}</h3>
-                <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.65]">{p.data.excerpt}</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-line font-mono text-[12px] text-fg-4">
-                <span>{p.data.date} · {p.data.readMin} min read</span>
-                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
-              </div>
-            </a>
+        <ul class="divide-y divide-line border-y border-line list-none p-0 m-0">
+          {section.items.map((p, idx) => (
+            <li>
+              <a
+                href={`/guide/${p.id}/`}
+                class="group flex items-start justify-between gap-4 sm:gap-8 py-5 no-underline rounded-sm transition-colors"
+              >
+                <div class="flex items-start gap-3.5 sm:gap-5 min-w-0">
+                  <span class="font-mono text-[12px] text-fg-4 pt-1 shrink-0 tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-[17px] sm:text-[18.5px] font-bold text-fg leading-[1.4] group-hover:text-primary transition-colors">
+                      {p.data.title}
+                    </h3>
+                    <p class="mt-1.5 text-[14.5px] text-fg-3 leading-[1.65] max-w-[66ch] line-clamp-2">
+                      {p.data.excerpt}
+                    </p>
+                  </div>
+                </div>
+                <div class="shrink-0 flex items-center gap-3 pt-1 font-mono text-[12px] text-fg-4">
+                  <span class="hidden md:inline whitespace-nowrap">{p.data.date}</span>
+                  <span class="hidden sm:inline whitespace-nowrap">{p.data.readMin} min</span>
+                  <span
+                    aria-hidden="true"
+                    class="text-[15px] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
+                  >
+                    &rarr;
+                  </span>
+                </div>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
-  )}
-
-  <!-- 台灣自然步道與健行攻略 -->
-  {trails.length > 0 && (
-    <section class="py-8 md:py-12">
-      <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-          <div>
-            <h2 class="text-[26px] md:text-[32px] font-bold text-fg">台灣自然步道與健行攻略</h2>
-            <p class="mt-1 text-[14.5px] text-fg-3">
-              相關工具：<a href="/trails/" class="text-primary no-underline hover:underline">台灣自然步道＆即時路況地圖</a>
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {trails.map((p) => (
-            <a href={`/guide/${p.id}/`} class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-4 no-underline">
-              <div>
-                <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">步道攻略</span>
-                <h3 class="mt-3.5 text-[20px] font-bold text-fg leading-[1.35] group-hover:text-primary transition-colors">{p.data.title}</h3>
-                <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.65]">{p.data.excerpt}</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-line font-mono text-[12px] text-fg-4">
-                <span>{p.data.date} · {p.data.readMin} min read</span>
-                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- 公共廁所與友善設施 -->
-  <section class="py-8 md:py-12">
-    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-        <div>
-          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">公共廁所與友善設施</h2>
-          <p class="mt-1 text-[14.5px] text-fg-3">
-            相關產品：<a href="/findtoilet/" class="text-primary no-underline hover:underline">找廁所</a> · <a href="/findtoilet/map/" class="text-primary no-underline hover:underline">網頁版地圖</a>
-          </p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {toilet.map((p) => (
-          <a href={`/guide/${p.id}/`} class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-4 no-underline">
-            <div>
-              <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">公廁攻略</span>
-              <h3 class="mt-3.5 text-[20px] font-bold text-fg leading-[1.35] group-hover:text-primary transition-colors">{p.data.title}</h3>
-              <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.65]">{p.data.excerpt}</p>
-            </div>
-            <div class="flex items-center justify-between pt-3 border-t border-line font-mono text-[12px] text-fg-4">
-              <span>{p.data.date} · {p.data.readMin} min read</span>
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 物流與取貨指南 -->
-  <section class="py-8 md:py-12">
-    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-        <div>
-          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">物流與取貨指南</h2>
-          <p class="mt-1 text-[14.5px] text-fg-3">
-            相關產品：<a href="/packagetracker/" class="text-primary no-underline hover:underline">Pickup 取貨吧</a>
-          </p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {pickup.map((p) => (
-          <a href={`/guide/${p.id}/`} class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-4 no-underline">
-            <div>
-              <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">取貨指南</span>
-              <h3 class="mt-3.5 text-[20px] font-bold text-fg leading-[1.35] group-hover:text-primary transition-colors">{p.data.title}</h3>
-              <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.65]">{p.data.excerpt}</p>
-            </div>
-            <div class="flex items-center justify-between pt-3 border-t border-line font-mono text-[12px] text-fg-4">
-              <span>{p.data.date} · {p.data.readMin} min read</span>
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 閱讀與筆記方法 -->
-  <section class="py-8 md:py-12">
-    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-        <div>
-          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">閱讀與筆記方法</h2>
-          <p class="mt-1 text-[14.5px] text-fg-3">
-            相關產品：<a href="/mish/" class="text-primary no-underline hover:underline">Mish 讀書筆記</a>
-          </p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {mish.map((p) => (
-          <a href={`/guide/${p.id}/`} class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-4 no-underline">
-            <div>
-              <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">閱讀指南</span>
-              <h3 class="mt-3.5 text-[20px] font-bold text-fg leading-[1.35] group-hover:text-primary transition-colors">{p.data.title}</h3>
-              <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.65]">{p.data.excerpt}</p>
-            </div>
-            <div class="flex items-center justify-between pt-3 border-t border-line font-mono text-[12px] text-fg-4">
-              <span>{p.data.date} · {p.data.readMin} min read</span>
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 獨立開發筆記 -->
-  <section class="py-8 md:py-12">
-    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-        <div>
-          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">獨立開發筆記</h2>
-          <p class="mt-1 text-[14.5px] text-fg-3">
-            相關產品：<a href="/packagetracker/" class="text-primary no-underline hover:underline">取貨吧</a> · <a href="/mish/" class="text-primary no-underline hover:underline">Mish</a>
-          </p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {dev.map((p) => (
-          <a href={`/guide/${p.id}/`} class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-4 no-underline">
-            <div>
-              <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">開發筆記</span>
-              <h3 class="mt-3.5 text-[20px] font-bold text-fg leading-[1.35] group-hover:text-primary transition-colors">{p.data.title}</h3>
-              <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.65]">{p.data.excerpt}</p>
-            </div>
-            <div class="flex items-center justify-between pt-3 border-t border-line font-mono text-[12px] text-fg-4">
-              <span>{p.data.date} · {p.data.readMin} min read</span>
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  ))}
 </Base>

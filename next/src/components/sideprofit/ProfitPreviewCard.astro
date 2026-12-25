@@ -1,0 +1,350 @@
+---
+interface Props {
+  lang?: "en" | "zh-Hant";
+}
+
+const { lang = "en" } = Astro.props;
+
+interface Entry {
+  title: string;
+  meta: string;
+  amount: string;
+  positive: boolean;
+}
+
+interface Scenario {
+  id: string;
+  tab: string;
+  badge: string;
+  project: string;
+  currency: string;
+  netProfit: string;
+  revenue: string;
+  expenses: string;
+  margin: string;
+  roi: string;
+  stageLabel: string;
+  goalLabel: string;
+  progressPct: number;
+  entries: Entry[];
+}
+
+const scenariosEn: Scenario[] = [
+  {
+    id: "reselling",
+    tab: "Reselling",
+    badge: "Vinted · Whatnot · eBay",
+    project: "UK Vintage & Whatnot",
+    currency: "GBP £",
+    netProfit: "+£667.50",
+    revenue: "£1,480.00",
+    expenses: "£812.50",
+    margin: "45.1%",
+    roi: "82.2%",
+    stageLabel: "Break-even cleared ✓",
+    goalLabel: "67% of £1,000 target",
+    progressPct: 67,
+    entries: [
+      { title: "Vintage Carhartt Jacket (Whatnot)", meta: "Product Sales · 1 × £68.00", amount: "+£68.00", positive: true },
+      { title: "Wholesale Bale Lot #14", meta: "Inventory (COGS) · 15 × £18.50", amount: "-£277.50", positive: false },
+    ],
+  },
+  {
+    id: "wholesale",
+    tab: "Client Orders",
+    badge: "Wholesale · B2B Orders",
+    project: "Q4 Corporate Gift Batch",
+    currency: "USD $",
+    netProfit: "+$1,245.00",
+    revenue: "$3,200.00",
+    expenses: "$1,955.00",
+    margin: "38.9%",
+    roi: "63.7%",
+    stageLabel: "Break-even cleared ✓",
+    goalLabel: "83% of $1,500 target",
+    progressPct: 83,
+    entries: [
+      { title: "Custom Leather Diaries", meta: "Order Revenue · 80 × $40.00", amount: "+$3,200.00", positive: true },
+      { title: "Blank Stock & Laser Engraving", meta: "COGS & Outsourcing · 80 × $21.50", amount: "-$1,720.00", positive: false },
+    ],
+  },
+  {
+    id: "contracting",
+    tab: "Freelance / Job",
+    badge: "Contracting · Services",
+    project: "Studio Renovation Job #08",
+    currency: "EUR €",
+    netProfit: "+€2,840.00",
+    revenue: "€6,500.00",
+    expenses: "€3,660.00",
+    margin: "43.7%",
+    roi: "77.6%",
+    stageLabel: "Break-even cleared ✓",
+    goalLabel: "95% of €3,000 target",
+    progressPct: 95,
+    entries: [
+      { title: "Final Milestone Payment", meta: "Client Invoice · Paid", amount: "+€3,500.00", positive: true },
+      { title: "Timber & Hardware Supply", meta: "Materials · 12 × €115.00", amount: "-€1,380.00", positive: false },
+    ],
+  },
+  {
+    id: "sidehustle",
+    tab: "Side Hustle",
+    badge: "Indie · Digital · Etsy",
+    project: "Printables & Micro-SaaS",
+    currency: "USD $",
+    netProfit: "+$412.40",
+    revenue: "$540.00",
+    expenses: "$127.60",
+    margin: "76.4%",
+    roi: "323.2%",
+    stageLabel: "Break-even cleared ✓",
+    goalLabel: "82% of $500 monthly goal",
+    progressPct: 82,
+    entries: [
+      { title: "Monthly Store Payout", meta: "Product Sales · Auto-FX", amount: "+$540.00", positive: true },
+      { title: "Platform & Payment Fees", meta: "Marketplace Fees · Recurring", amount: "-$78.60", positive: false },
+    ],
+  },
+];
+
+const scenariosZh: Scenario[] = [
+  {
+    id: "reselling",
+    tab: "二手轉賣／代購",
+    badge: "Vinted · Whatnot · 蝦皮代購",
+    project: "日韓選物與二手轉賣",
+    currency: "GBP £ / TWD",
+    netProfit: "+NT$26,840",
+    revenue: "NT$59,400",
+    expenses: "NT$32,560",
+    margin: "45.2%",
+    roi: "82.4%",
+    stageLabel: "已回本 ✓",
+    goalLabel: "達成 NT$40,000 目標的 67%",
+    progressPct: 67,
+    entries: [
+      { title: "古著外套直播售出", meta: "商品銷售 · 1 × NT$2,800", amount: "+NT$2,800", positive: true },
+      { title: "批發選物進貨第 14 批", meta: "進貨成本 · 15 × NT$750", amount: "-NT$11,250", positive: false },
+    ],
+  },
+  {
+    id: "wholesale",
+    tab: "批發接單",
+    badge: "客製禮品 · 小額批發",
+    project: "企業客製禮品訂單 #04",
+    currency: "TWD NT$",
+    netProfit: "+NT$39,800",
+    revenue: "NT$102,400",
+    expenses: "NT$62,600",
+    margin: "38.9%",
+    roi: "63.6%",
+    stageLabel: "已回本 ✓",
+    goalLabel: "達成 NT$48,000 目標的 83%",
+    progressPct: 83,
+    entries: [
+      { title: "客製皮革筆記本尾款", meta: "客戶訂單 · 80 × NT$1,280", amount: "+NT$102,400", positive: true },
+      { title: "空白本體與雷雕加工", meta: "進貨與委外 · 80 × NT$680", amount: "-NT$54,400", positive: false },
+    ],
+  },
+  {
+    id: "contracting",
+    tab: "接案／工程案",
+    badge: "裝修工程 · 接案專案",
+    project: "信義區室內裝修案",
+    currency: "TWD NT$",
+    netProfit: "+NT$142,000",
+    revenue: "NT$325,000",
+    expenses: "NT$183,000",
+    margin: "43.7%",
+    roi: "77.6%",
+    stageLabel: "已回本 ✓",
+    goalLabel: "達成 NT$150,000 目標的 95%",
+    progressPct: 95,
+    entries: [
+      { title: "完工驗收尾款入帳", meta: "服務收入 · 已收款", amount: "+NT$175,000", positive: true },
+      { title: "木作板材與五金採購", meta: "材料費 · 12 × NT$5,800", amount: "-NT$69,600", positive: false },
+    ],
+  },
+  {
+    id: "sidehustle",
+    tab: "副業／獨立開發",
+    badge: "一人公司 · 數位商品",
+    project: "副業商品與工具訂閱",
+    currency: "USD $ → TWD",
+    netProfit: "+NT$13,200",
+    revenue: "NT$17,280",
+    expenses: "NT$4,080",
+    margin: "76.4%",
+    roi: "323.5%",
+    stageLabel: "已回本 ✓",
+    goalLabel: "達成 NT$16,000 月目標的 82%",
+    progressPct: 82,
+    entries: [
+      { title: "本月數位商品結算", meta: "商品銷售 · 即時匯率換算", amount: "+NT$17,280", positive: true },
+      { title: "金流與平台抽成", meta: "平台手續費 · 定期項目", amount: "-NT$2,510", positive: false },
+    ],
+  },
+];
+
+const scenarios = lang === "en" ? scenariosEn : scenariosZh;
+const labels = lang === "en"
+  ? {
+      previewPill: "Interactive Preview · 4 Business Templates",
+      netProfit: "Net Profit",
+      revenue: "Revenue",
+      expenses: "Total Costs",
+      margin: "Profit Margin",
+      roi: "ROI",
+      recent: "Recent Entries (Qty × Unit Price supported)",
+      footerHint: "Local-first SwiftData · 21 live currencies · No login required",
+    }
+  : {
+      previewPill: "互動預覽 · 4 大商業專案範本",
+      netProfit: "真實淨利",
+      revenue: "總收入",
+      expenses: "總成本",
+      margin: "毛利率",
+      roi: "投資報酬率 ROI",
+      recent: "近期收支紀錄（支援數量 × 單價自動計算）",
+      footerHint: "本機優先儲存 · 21 國即時匯率 · 免登入直接使用",
+    };
+---
+
+<div class="rounded-[28px] border border-line bg-surface p-5 sm:p-6 shadow-[0_12px_40px_rgba(31,31,30,0.06)]" data-sp-preview>
+  <!-- Compact Top Bar: Template Switcher Tabs + Version -->
+  <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-line">
+    <div class="flex flex-wrap gap-1.5" role="tablist" aria-label={labels.previewPill}>
+      {scenarios.map((s, idx) => (
+        <button
+          type="button"
+          role="tab"
+          data-sp-tab={s.id}
+          aria-selected={idx === 0 ? "true" : "false"}
+          class:list={[
+            "px-3 py-1 rounded-full text-[12.5px] font-[500] border transition-colors cursor-pointer",
+            idx === 0
+              ? "bg-primary text-on-primary border-primary"
+              : "bg-bg text-fg-3 border-line hover:border-fg-3",
+          ]}
+        >
+          {s.tab}
+        </button>
+      ))}
+    </div>
+    <span class="font-mono text-[11px] text-fg-4">iOS · v1.1</span>
+  </div>
+
+  <!-- Panels -->
+  <div class="mt-4">
+    {scenarios.map((s, idx) => (
+      <div data-sp-panel={s.id} role="tabpanel" hidden={idx !== 0}>
+        <!-- Project Header & Net Profit -->
+        <div class="rounded-[20px] bg-bg border border-line p-4 sm:p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="font-mono text-[11px] text-fg-4">{s.badge}</p>
+              <h3 class="mt-0.5 text-[19px] sm:text-[20px] font-bold text-fg leading-tight">{s.project}</h3>
+            </div>
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-surface border border-line text-fg-3 shrink-0">
+              {s.currency}
+            </span>
+          </div>
+
+          <div class="mt-3.5 flex flex-wrap items-baseline justify-between gap-3">
+            <div>
+              <p class="text-[12px] text-fg-4">{labels.netProfit}</p>
+              <p class="mt-0.5 font-mono text-[30px] sm:text-[34px] font-bold leading-none tracking-tight" style="color: var(--c-success);">
+                {s.netProfit}
+              </p>
+            </div>
+            <div class="flex gap-4 text-right">
+              <div>
+                <p class="text-[11px] text-fg-4">{labels.margin}</p>
+                <p class="font-mono text-[15px] font-bold text-fg">{s.margin}</p>
+              </div>
+              <div>
+                <p class="text-[11px] text-fg-4">{labels.roi}</p>
+                <p class="font-mono text-[15px] font-bold text-primary">{s.roi}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two-stage Break-even -> Target Progress Bar -->
+          <div class="mt-4">
+            <div class="flex items-center justify-between text-[11.5px] mb-1.5">
+              <span class="font-[500]" style="color: var(--c-success);">{s.stageLabel}</span>
+              <span class="font-mono text-fg-4">{s.goalLabel}</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-surface overflow-hidden border border-line/60">
+              <div
+                class="h-full rounded-full transition-all duration-300"
+                style={`width: ${s.progressPct}%; background: linear-gradient(90deg, var(--c-success), var(--c-primary));`}
+              />
+            </div>
+          </div>
+
+          <!-- Revenue vs Cost strip -->
+          <div class="mt-3.5 pt-3 border-t border-line grid grid-cols-2 gap-3 text-[12.5px]">
+            <div>
+              <span class="text-fg-4">{labels.revenue}</span>
+              <p class="font-mono font-[600] text-fg mt-0.5">{s.revenue}</p>
+            </div>
+            <div class="text-right">
+              <span class="text-fg-4">{labels.expenses}</span>
+              <p class="font-mono font-[600] text-fg mt-0.5">{s.expenses}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Ledger Entries -->
+        <div class="mt-3.5">
+          <p class="font-mono text-[11px] text-fg-4 mb-2 px-1">{labels.recent}</p>
+          <ul class="space-y-2 list-none p-0 m-0">
+            {s.entries.map((entry) => (
+              <li class="rounded-[14px] bg-bg border border-line px-3.5 py-2.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-[13.5px] font-[600] text-fg truncate">{entry.title}</p>
+                  <p class="text-[11.5px] text-fg-4 mt-0.5 truncate">{entry.meta}</p>
+                </div>
+                <span
+                  class="font-mono text-[13px] font-[600] shrink-0"
+                  style={entry.positive ? "color: var(--c-success);" : "color: var(--c-fg-2);"}
+                >
+                  {entry.amount}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll("[data-sp-preview]").forEach((root) => {
+      const tabs = root.querySelectorAll("[data-sp-tab]");
+      const panels = root.querySelectorAll("[data-sp-panel]");
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-sp-tab");
+          tabs.forEach((t) => {
+            const active = t.getAttribute("data-sp-tab") === target;
+            t.setAttribute("aria-selected", String(active));
+            t.classList.toggle("bg-primary", active);
+            t.classList.toggle("text-on-primary", active);
+            t.classList.toggle("border-primary", active);
+            t.classList.toggle("bg-bg", !active);
+            t.classList.toggle("text-fg-3", !active);
+            t.classList.toggle("border-line", !active);
+          });
+          panels.forEach((p) => {
+            p.hidden = p.getAttribute("data-sp-panel") !== target;
+          });
+        });
+      });
+    });
+  })();
+</script>

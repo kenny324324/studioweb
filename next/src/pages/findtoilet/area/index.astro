@@ -1,6 +1,7 @@
 ---
 import { BASE_URL, getCities, grandTotal } from "../../../lib/toilets";
 import { appStoreUrl } from "../../../lib/appLinks";
+import SupportCard from "../../../components/SupportCard.astro";
 
 const areaBannerDownload = appStoreUrl("toilet", "kennicraft_area_index");
 
@@ -146,6 +147,8 @@ const breadcrumbLd = {
         </div>
 
         <div data-ad-unit="area" data-ad-format="auto"></div>
+
+        <SupportCard />
 
         <footer>
             <p>&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a>. 資料來源：環境部公開資料。</p>

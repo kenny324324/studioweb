@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import AppPromoCard from "../../components/AppPromoCard.astro";
 import AffiliateShelf from "../../components/AffiliateShelf.astro";
+import SupportCard from "../../components/SupportCard.astro";
 import { getCollection, render } from "astro:content";
 import type { AppKey } from "../../lib/appLinks";
 
@@ -13,6 +14,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const canonical = `https://kennicraft.com/guide/${post.id}/`;
+const isEn = post.data.lang === "en";
 const categorySuffix =
   post.data.category === "dev"
     ? " · 開發筆記"
@@ -20,11 +22,15 @@ const categorySuffix =
       ? " · 取貨指南"
       : post.data.category === "mish"
         ? " · 閱讀指南"
-        : post.data.category === "trails"
-          ? " · 步道攻略"
-          : post.data.category === "camping"
-            ? " · 露營避雷"
-            : "";
+        : post.data.category === "sideprofit"
+          ? isEn
+            ? " · Profit Guide"
+            : " · 副業利潤指南"
+          : post.data.category === "trails"
+            ? " · 步道攻略"
+            : post.data.category === "camping"
+              ? " · 露營避雷"
+              : "";
 
 const isTrailGuide = post.data.category === "trails";
 const isCampingGuide = post.data.category === "camping";
@@ -35,9 +41,11 @@ const promoApp: AppKey | "studio" =
       ? "pickup"
       : post.data.category === "mish"
         ? "mish"
-        : post.id === "package-tracking-integration"
-          ? "pickup"
-          : "studio";
+        : post.data.category === "sideprofit"
+          ? "sideprofit"
+          : post.id === "package-tracking-integration"
+            ? "pickup"
+            : "studio";
 const pageTheme = isTrailGuide
   ? "trails"
   : isCampingGuide
@@ -46,6 +54,16 @@ const pageTheme = isTrailGuide
       ? undefined
       : promoApp;
 const campaignTag = `kennicraft_guide_${post.data.category}`;
+const supportDescription =
+  post.data.category === "toilet"
+    ? undefined
+    : isEn
+      ? "Enjoyed this guide or SideProfit? Consider buying an indie iOS developer a coffee to support ongoing updates."
+      : isTrailGuide
+        ? "如果這篇步道攻略或免費路況地圖對你有幫助，歡迎小額贊助支持 Kennicraft 持續維護更新。"
+        : isCampingGuide
+          ? "如果這篇露營攻略或免費合法營地查詢工具對你有幫助，歡迎小額贊助支持 Kennicraft 持續維護更新。"
+          : "如果這篇文章或 Kennicraft 的小工具對你有幫助，歡迎小額贊助支持一人開發者持續維護與寫作。";
 const titleMatch = post.data.title.match(/^(.+?[：？])(.+)$/);
 const titleLines = titleMatch
   ? [titleMatch[1], titleMatch[2].trim()]
@@ -56,9 +74,10 @@ const titleLines = titleMatch
   description={post.data.description}
   theme={pageTheme}
   current="guide"
-  backHref="/guide/"
-  backLabel="全部文章"
+  backHref={post.data.category === "sideprofit" ? (isEn ? "/sideprofit/" : "/sideprofit/zh/") : "/guide/"}
+  backLabel={post.data.category === "sideprofit" ? (isEn ? "SideProfit" : "SideProfit 產品頁") : "全部文章"}
   mainClass="section"
+  lang={post.data.lang}
 >
   <Fragment slot="head">
     <link rel="canonical" href={canonical} />
@@ -66,7 +85,7 @@ const titleLines = titleMatch
     <meta property="og:title" content={post.data.title} />
     <meta property="og:description" content={post.data.description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale" content={isEn ? "en_US" : "zh_TW"} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Article",
@@ -115,7 +134,7 @@ const titleLines = titleMatch
           </span>
         </a>
       ) : promoApp !== "studio" && (
-        <AppPromoCard app={promoApp} campaign={campaignTag} variant="compact" />
+        <AppPromoCard app={promoApp} campaign={campaignTag} variant="compact" lang={post.data.lang} />
       )}
       <div class="prose">
         <Content />
@@ -158,8 +177,9 @@ const titleLines = titleMatch
           </div>
         </div>
       ) : (
-        <AppPromoCard app={promoApp} campaign={campaignTag} variant="card" />
+        <AppPromoCard app={promoApp} campaign={campaignTag} variant="card" lang={post.data.lang} />
       )}
+      <SupportCard description={supportDescription} />
     </article>
   </div>
 

@@ -1,0 +1,452 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProfitPreviewCard from "../../components/sideprofit/ProfitPreviewCard.astro";
+import RelatedGuidesSection from "../../components/RelatedGuidesSection.astro";
+import { getCollection } from "astro:content";
+import { appStoreUrl } from "../../lib/appLinks";
+
+const downloadHero = appStoreUrl("sideprofit", "kennicraft_product_sideprofit_zh_hero", "global");
+const downloadFooter = appStoreUrl("sideprofit", "kennicraft_product_sideprofit_zh_footer", "global");
+
+const GUIDE_ORDER = [
+  "side-hustle-profit-tracking-app-guide",
+  "reseller-order-profit-margin-break-even-guide",
+  "shopee-carousell-cross-border-reseller-profit-guide",
+  "freelance-renovation-project-cost-tracking-guide",
+];
+const relatedGuides = (await getCollection("guide"))
+  .filter((p) => p.data.category === "sideprofit" && p.data.lang === "zh-Hant")
+  .sort((a, b) => GUIDE_ORDER.indexOf(a.id) - GUIDE_ORDER.indexOf(b.id));
+
+const features = [
+  {
+    tag: "免登入",
+    title: "本機優先，打開 5 秒就開始記",
+    body: "不用先註冊帳號或綁定銀行。所有免費版帳務與收據資料預設只存在你的 iPhone 本機（SwiftData），隱私完全掌握在自己手裡。",
+  },
+  {
+    tag: "真實毛利",
+    title: "淨利、毛利率 %、ROI % 與回本進度條",
+    body: "把進貨成本、運費、包材與平台抽成全部扣除，兩段式進度條先看什麼時候回本，再追蹤離你的獲利目標還有多遠。",
+  },
+  {
+    tag: "高速記帳",
+    title: "內建「數量 × 單價」與一鍵複製",
+    body: "補貨或接批發單直接輸入 40 × 130 自動換算，常用耗材、包材與重複支出可一鍵複製，不必反覆切去計算機。",
+  },
+  {
+    tag: "高度彈性",
+    title: "4 大商業範本、16 種專案與自訂分類",
+    body: "內建二手轉賣、批發訂單、裝修／接案工程與副業專案範本，並開放自由新增自訂收支分類，完全貼合你的生意型態。",
+  },
+  {
+    tag: "多幣別",
+    title: "21 國即時匯率與 CSV 報表匯出",
+    body: "支援 TWD、GBP、USD、EUR、JPY、KRW、INR 等 21 種貨幣即時換算，海外代購與跨國接案也能一鍵匯出乾淨的 CSV 試算表。",
+  },
+  {
+    tag: "Pro 進階",
+    title: "收據照片、週期帳單與雲端同步",
+    body: "幫每筆成本附上發票或快遞收據照片、管理每月固定帳單、結案後封存專案，並可選配 Sign in with Apple 跨裝置加密備份。",
+  },
+];
+
+const workflows = [
+  {
+    tag: "二手轉賣與代購",
+    title: "Vinted、Whatnot、蝦皮與日韓代購",
+    body: "快速記錄每批進貨、國際運費、包材與平台手續費，一眼看出哪一批貨最賺錢、毛利率多少，報稅或對帳前直接匯出 CSV。",
+  },
+  {
+    tag: "批發與客製訂單",
+    title: "企業禮品、小額貿易、手工接單",
+    body: "每一筆客戶訂單獨立開一個專案，用「數量 × 單價」記錄採購與委外加工費，結案後封存保留完整歷史毛利。",
+  },
+  {
+    tag: "接案與裝修工程",
+    title: "室內裝修、活動外燴、設計接案",
+    body: "把材料費、外包師傅工資與各階段工程款分案管理，不再把個人生活費和案場成本混成一團，清楚知道每個案子實賺多少。",
+  },
+  {
+    tag: "副業與一人公司",
+    title: "小型電商、數位商品、獨立開發",
+    body: "追蹤主機月費、廣告投放與多幣別平台結算收入，不用花時間維護複雜 Excel 公式，也不需要買昂貴的會計軟體。",
+  },
+];
+
+const comparisonRows = [
+  {
+    criterion: "上手速度",
+    sideprofit: "5 秒開始、免註冊免登入",
+    spreadsheet: "要自己拉公式與維護排版",
+    personal: "快，但生活費與生意混在一起",
+    accounting: "需設定會計科目與綁定帳戶",
+  },
+  {
+    criterion: "單一專案損益與回本追蹤",
+    sideprofit: "內建淨利、毛利率 %、ROI % 與進度條",
+    spreadsheet: "需手動設計欄位與圖表",
+    personal: "不支援",
+    accounting: "操作繁瑣、門檻高",
+  },
+  {
+    criterion: "手機記帳（數量×單價／收據）",
+    sideprofit: "原生 iOS、一鍵複製與收據照片",
+    spreadsheet: "手機編輯表格極不順手",
+    personal: "僅有基本金額紀錄",
+    accounting: "表單冗長、適合電腦端",
+  },
+  {
+    criterion: "多幣別與報表匯出",
+    sideprofit: "21 國即時匯率 ＋ UTF-8 CSV 匯出",
+    spreadsheet: "需手動查匯率更新",
+    personal: "多半只支援單一幣別",
+    accounting: "常需升級高階月費方案",
+  },
+  {
+    criterion: "費用結構",
+    sideprofit: "免費核心 · 年訂 NT$990（7 天免費試用）",
+    spreadsheet: "免費但耗費大量整理時間",
+    personal: "免費含廣告",
+    accounting: "每年數千至上萬元",
+  },
+];
+
+const currencies = [
+  "TWD", "USD", "GBP", "EUR", "JPY", "KRW", "HKD",
+  "INR", "CAD", "AUD", "SGD", "CNY", "CHF", "MYR",
+  "THB", "TRY", "SAR", "AED", "PHP", "IDR", "VND",
+];
+
+const faqs = [
+  {
+    q: "SideProfit 可以免費使用嗎？一定要註冊帳號嗎？",
+    a: "可以免費下載使用，而且完全不需要註冊或登入！免費版就能建立 1 個專案、記錄真實淨利、毛利率 %、ROI %、自訂分類與數量×單價計算。若你需要多專案同時追蹤、收據照片雲端備份、Sign in with Apple 跨裝置同步或完整 CSV 匯出，可升級 SideProfit Pro（年訂方案提供 7 天免費試用）。",
+  },
+  {
+    q: "SideProfit 跟一般個人記帳 App 有什麼不同？",
+    a: "一般記帳 App 是為了記錄吃飯、交通等生活花費，沒有「專案」與「成本結構」概念。SideProfit 專為副業、轉賣、批發訂單與接案工程設計，能針對每個專案獨立算出扣除進貨、運費、包材與抽成後的真實淨利、毛利率 %、ROI % 以及回本進度。",
+  },
+  {
+    q: "支援哪些幣別？海外代購或跨國接案好用嗎？",
+    a: "內建 21 國即時匯率（包含 TWD、USD、GBP、EUR、JPY、KRW、HKD、INR、CAD、AUD 等），初次開啟即可選擇預設幣別，記錄外幣進貨或平台結算時會自動換算，並支援匯出不亂碼的 UTF-8 CSV 報表。",
+  },
+  {
+    q: "我的財務與帳務資料安全嗎？會被上傳嗎？",
+    a: "未登入與免費版使用者的所有專案、帳務與收據資料僅儲存在你的 iPhone 本機（Apple SwiftData），不會上傳至任何伺服器。只有在你訂閱 SideProfit Pro 並主動開啟 Sign in with Apple 雲端同步時，資料才會加密同步至你的專屬雲端空間。",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<Base
+  title="SideProfit 副業與小本生意記帳 App — 淨利、毛利率 % 與回本追蹤（iOS）｜Kennicraft"
+  description="專為二手轉賣、代購、批發接單、裝修接案與副業設計的 iOS 利潤追蹤器。免登入本機優先，內建淨利、毛利率 %、ROI %、數量×單價計算、自訂分類、21 國即時匯率與 CSV 匯出。"
+  theme="sideprofit"
+  current="apps"
+  lang="zh-Hant"
+  backHref="/"
+  backLabel="返回首頁"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href="https://kennicraft.com/sideprofit/zh/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://kennicraft.com/sideprofit/zh/" />
+    <link rel="alternate" hreflang="en" href="https://kennicraft.com/sideprofit/" />
+    <link rel="alternate" hreflang="x-default" href="https://kennicraft.com/sideprofit/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SideProfit — 算清每一筆副業與小本生意的真實淨利" />
+    <meta property="og:description" content="免註冊、免維護 Excel。專為轉賣、代購、批發接單與接案設計的 iOS 淨利、毛利率與回本追蹤 App。" />
+    <meta property="og:url" content="https://kennicraft.com/sideprofit/zh/" />
+    <meta property="og:site_name" content="Kennicraft" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://kennicraft.com/assets/sideprofit/icon-160.png" />
+
+    <script is:inline type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "SideProfit: Profit Tracker｜副業與小本生意利潤追蹤",
+      "operatingSystem": "iOS",
+      "applicationCategory": "FinanceApplication",
+      "inLanguage": ["zh-Hant", "en", "ja", "ko"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+      "downloadUrl": "https://apps.apple.com/app/id6775373808",
+      "softwareVersion": "1.1.0",
+      "author": { "@type": "Organization", "name": "Kennicraft", "url": "https://kennicraft.com/" },
+      "description": "專為二手轉賣、批發接單、裝修接案與副業設計的本機優先 iOS 利潤追蹤器，即時計算淨利、毛利率 %、ROI % 與回本進度。"
+    }
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script is:inline type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Kennicraft", "item": "https://kennicraft.com/" },
+        { "@type": "ListItem", "position": 2, "name": "SideProfit 副業利潤追蹤", "item": "https://kennicraft.com/sideprofit/zh/" }
+      ]
+    }
+    </script>
+  </Fragment>
+
+  <!-- Hero -->
+  <section class="pt-24 md:pt-28 pb-12 md:pb-20">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6">
+          <div class="flex items-center gap-3.5 mb-6">
+            <img
+              src="/assets/sideprofit/icon-160.png"
+              alt="SideProfit App icon"
+              width="56"
+              height="56"
+              fetchpriority="high"
+              class="w-14 h-14 rounded-[15px] border border-line"
+            />
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-block font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                  SideProfit · iOS
+                </span>
+                <a
+                  href="/sideprofit/"
+                  class="font-mono text-[11.5px] px-2.5 py-0.5 rounded-full border border-line-strong text-fg-3 no-underline hover:border-fg hover:text-fg transition-colors"
+                >
+                  English →
+                </a>
+              </div>
+              <p class="mt-1 text-[13.5px] text-fg-3">副業・轉賣・接單利潤追蹤</p>
+            </div>
+          </div>
+
+          <h1 class="text-[38px] sm:text-[48px] md:text-[54px] font-bold text-fg leading-[1.1] tracking-display-xl">
+            算清真實淨利<br />不再只看營業額
+          </h1>
+          <p class="mt-5 text-[16.5px] md:text-[17.5px] leading-[1.7] text-fg-3 max-w-[32em]">
+            專為<strong>二手轉賣與代購</strong>、<strong>批發接單</strong>、<strong>裝修接案</strong>與<strong>副業小本生意</strong>設計的 iOS 利潤追蹤器。扣掉進貨、運費、包材與抽成後，一眼看懂毛利率 %、ROI % 與回本進度。
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={downloadHero}
+              class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline transition-all duration-200 hover:opacity-90 active:scale-[0.97]"
+            >
+              <span>App Store 免費下載</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a
+              href="#compare"
+              class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14.5px] font-[500] no-underline transition-colors hover:border-fg"
+            >
+              與 Excel / 記帳比較
+            </a>
+          </div>
+
+          <p class="mt-4 font-mono text-[12px] text-fg-4">
+            免費下載 · 免登入直接用 · 21 國即時匯率 · 年訂 7 天試用
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <ProfitPreviewCard lang="zh-Hant" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心功能 -->
+  <section class="py-12 md:py-20">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[620px] mb-10">
+        <p class="font-mono text-[12px] text-primary mb-2">v1.1 核心功能</p>
+        <h2 class="text-[28px] md:text-[38px] font-bold text-fg leading-[1.15]">只留算清利潤真正需要的工具</h2>
+        <p class="mt-2.5 text-[16px] text-fg-3 leading-[1.65]">
+          沒有複雜會計科目，也不把生活開銷混進生意裡。用手機 10 秒記完一筆帳，隨時掌握回本與獲利進度。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {features.map((feat) => (
+          <div class="spring-card surface-card p-6 flex flex-col">
+            <span class="self-start font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-4">{feat.tag}</span>
+            <h3 class="text-[19px] font-bold text-fg leading-[1.3]">{feat.title}</h3>
+            <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.65]">{feat.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 大適用場景 -->
+  <section class="py-12 md:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[620px] mb-10">
+        <p class="font-mono text-[12px] text-primary mb-2">4 大商業專案範本 · 16 種專案類型</p>
+        <h2 class="text-[28px] md:text-[36px] font-bold text-fg leading-[1.15]">貼合真實小本生意的四種用法</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {workflows.map((wf) => (
+          <div class="surface-card p-6 md:p-7">
+            <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-3.5">
+              {wf.tag}
+            </span>
+            <h3 class="text-[20px] font-bold text-fg">{wf.title}</h3>
+            <p class="mt-2 text-[15px] text-fg-3 leading-[1.7]">{wf.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 工具對照表 -->
+  <section id="compare" class="py-12 md:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[660px] mb-8">
+        <p class="font-mono text-[12px] text-primary mb-2">方案對照</p>
+        <h2 class="text-[28px] md:text-[36px] font-bold text-fg leading-[1.15]">SideProfit vs. Excel、生活記帳 App 與會計軟體</h2>
+        <p class="mt-2 text-[15.5px] text-fg-3 leading-[1.65]">
+          專業會計軟體太重、生活記帳無法拆專案算毛利、Excel 在手機上不好輸入——SideProfit 剛好補上這個空缺。
+        </p>
+      </div>
+
+      <div class="surface-card overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="border-b border-line text-[13px] font-mono text-fg-4">
+              <th class="py-4 px-5 font-[500]">比較項目</th>
+              <th class="py-4 px-5 font-[700] text-primary">SideProfit (iOS)</th>
+              <th class="py-4 px-5 font-[500]">Excel / Google Sheets</th>
+              <th class="py-4 px-5 font-[500]">一般生活記帳 App</th>
+              <th class="py-4 px-5 font-[500]">專業會計軟體</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line text-[14.5px]">
+            {comparisonRows.map((row) => (
+              <tr>
+                <td class="py-4 px-5 font-[600] text-fg">{row.criterion}</td>
+                <td class="py-4 px-5 font-[600] text-fg bg-primary-tint/35">{row.sideprofit}</td>
+                <td class="py-4 px-5 text-fg-3">{row.spreadsheet}</td>
+                <td class="py-4 px-5 text-fg-3">{row.personal}</td>
+                <td class="py-4 px-5 text-fg-3">{row.accounting}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 國匯率與透明方案 -->
+  <section class="py-12 md:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 surface-card p-6 md:p-8 flex flex-col justify-between gap-5">
+        <div>
+          <p class="font-mono text-[12px] text-primary mb-2">MULTI-CURRENCY</p>
+          <h2 class="text-[24px] md:text-[28px] font-bold text-fg">支援 21 種貨幣即時匯率</h2>
+          <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.65]">
+            首次開啟即可確認你的預設幣別；海外進貨、跨境電商或外幣接案收款皆自動換算成統一淨利。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {currencies.map((code) => (
+            <span class="font-mono text-[12.5px] px-3 py-1 rounded-full bg-bg border border-line text-fg-2">
+              {code}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 surface-card p-6 md:p-8 flex flex-col justify-between gap-5">
+        <div>
+          <p class="font-mono text-[12px] text-primary mb-2">方案說明</p>
+          <h2 class="text-[24px] md:text-[28px] font-bold text-fg">免費核心即可上手 · Pro 選配升級</h2>
+          <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.65]">
+            免費版包含 1 個專案、自訂分類、數量×單價計算、毛利率 %、ROI % 與回本進度條，完全無廣告、不強迫登入。
+          </p>
+          <ul class="mt-4 space-y-2 text-[14.5px] text-fg-2 list-disc pl-5">
+            <li><strong>SideProfit Pro 月訂：</strong>NT$150 / 月（依 App Store 實際顯示為準）</li>
+            <li><strong>SideProfit Pro 年訂：</strong>NT$990 / 年，享 <strong>7 天免費試用</strong></li>
+            <li>解鎖無限專案數、收據照片雲端備份、Sign in with Apple 跨裝置同步與 CSV 匯出。</li>
+          </ul>
+        </div>
+        <p class="font-mono text-[12px] text-fg-4">
+          訂閱透過 Apple App Store（StoreKit 2）安全扣款，隨時可在 iOS 設定取消。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 相關指南 -->
+  <RelatedGuidesSection
+    guides={relatedGuides}
+    heading="副業記帳與毛利計算實戰指南"
+    subheading="搞懂轉賣、代購、批發接單與接案的真實成本結構、毛利率公式與報稅紀錄方式。"
+    badge="副業利潤指南"
+  />
+
+  <!-- FAQ -->
+  <section class="py-12 md:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="mb-7">
+        <h2 class="text-[28px] md:text-[34px] font-bold text-fg leading-[1.15]">常見問題</h2>
+        <p class="mt-2 text-[15px] text-fg-3">關於免費方案、資料隱私、21 國幣別與訂閱試用。</p>
+      </div>
+
+      <div class="studio-faq divide-y divide-line border-y border-line">
+        {faqs.map((item) => (
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[17px] font-bold text-fg leading-[1.4]">
+              <span>{item.q}</span>
+              <span aria-hidden="true" class="faq-plus shrink-0 font-mono text-[20px] font-[400] text-fg-4 transition-transform duration-200">+</span>
+            </summary>
+            <p class="mt-3 pr-8 text-[15px] text-fg-3 leading-[1.7] max-w-[70ch]">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 下載與支援 -->
+  <section id="support" class="pt-8 pb-6">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="surface-card p-7 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="flex items-center gap-4">
+          <img src="/assets/sideprofit/icon-160.png" alt="" width="56" height="56" class="w-14 h-14 rounded-[15px] border border-line shrink-0" />
+          <div>
+            <h2 class="text-[24px] md:text-[28px] font-bold text-fg">SideProfit: Profit Tracker</h2>
+            <p class="mt-1 text-[15px] text-fg-3">iOS 免費下載，免註冊直接開始追蹤每一筆生意的真實利潤。</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href={downloadFooter} class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline hover:opacity-90 transition-opacity">
+            <span>前往 App Store</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="/privacy/sideprofit/" class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors">
+            隱私政策
+          </a>
+          <a href="/sideprofit/" class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors">
+            English Page
+          </a>
+          <a href="mailto:support@kennicraft.com?subject=%5BSideProfit%5D%20%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C" class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors">
+            寫信回報
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

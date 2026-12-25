@@ -5,11 +5,26 @@ interface Props {
   app: AppKey | "studio";
   campaign: string;
   variant?: "compact" | "card";
+  lang?: "zh-Hant" | "en";
 }
 
-const { app, campaign, variant = "card" } = Astro.props;
-const single = app === "studio" ? null : APPS[app];
-const studioApps = [APPS.pickup, APPS.toilet, APPS.mish];
+const { app, campaign, variant = "card", lang = "zh-Hant" } = Astro.props;
+const baseSingle = app === "studio" ? null : APPS[app];
+const single =
+  baseSingle && app === "sideprofit" && lang === "en"
+    ? {
+        ...baseSingle,
+        badge: "Local-First · No Login",
+        tagline: "Track real net profit, margin %, ROI & break-even across every hustle",
+        description:
+          "Built for Vinted, Whatnot & eBay resellers, small wholesale orders, freelancers, and side hustles on iOS. Includes 21 live currencies, Qty × Unit Price, custom categories, receipt photos & CSV export.",
+        primaryCta: "Download SideProfit on iOS",
+        secondaryCta: { label: "Explore SideProfit", href: "/sideprofit/" },
+        note: "Free to start · No account required · 7-day free trial on Yearly Pro",
+      }
+    : baseSingle;
+const studioApps = [APPS.sideprofit, APPS.pickup, APPS.toilet, APPS.mish];
+const compactDownloadLabel = lang === "en" ? "Free on iOS" : "免費下載";
 ---
 
 {variant === "compact" && single && (
@@ -40,7 +55,7 @@ const studioApps = [APPS.pickup, APPS.toilet, APPS.mish];
         href={appStoreUrl(single.key, `${campaign}_top`)}
         class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-primary text-on-primary text-[13.5px] font-[500] no-underline hover:opacity-90 transition-opacity"
       >
-        <span>免費下載</span>
+        <span>{compactDownloadLabel}</span>
         <span aria-hidden="true">&nearr;</span>
       </a>
       <a
@@ -108,14 +123,14 @@ const studioApps = [APPS.pickup, APPS.toilet, APPS.mish];
         KENNICRAFT APPS
       </span>
       <h2 class="mt-2 text-[21px] sm:text-[23px] font-bold text-fg leading-[1.25]">
-        文章中提到的三款 iOS 小工具
+        Kennicraft 旗下四款 iOS 小工具
       </h2>
       <p class="mt-1.5 text-[14.5px] text-fg-3 leading-[1.65]">
         皆為一人工作室獨立開發，免費下載試用。
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
       {studioApps.map((item) => (
         <div class="rounded-[18px] border border-line bg-bg p-4 flex flex-col justify-between gap-3">
           <div class="flex items-center gap-3">

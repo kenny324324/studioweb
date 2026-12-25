@@ -1,0 +1,49 @@
+# Kennicraft
+
+> Kennicraft is an independent solo iOS app studio based in Taipei, Taiwan, founded by Kenny Yu. We build focused, local-first utility apps and free Taiwan open-data web tools.
+
+## SideProfit: Profit Tracker (iOS)
+
+SideProfit is a lightweight, local-first iOS profit tracker built for resellers (Vinted, Whatnot, Depop, eBay), small wholesale and order-based sellers, contractors/freelancers, and side hustlers.
+
+- **App Store (iOS):** https://apps.apple.com/app/id6775373808
+- **Product Page (English):** https://kennicraft.com/sideprofit/
+- **Product Page (Traditional Chinese):** https://kennicraft.com/sideprofit/zh/
+- **Privacy Policy (EN & zh-Hant):** https://kennicraft.com/privacy/sideprofit/
+- **Key Features (v1.1.0):**
+  - Local-first SwiftData storage; no account or login wall required to start
+  - Real Net Profit, Profit Margin %, ROI %, and two-stage Break-Even → Target progress bar
+  - 4 business templates (Reselling, Client Orders/Wholesale, Freelance/Contracting, Side Hustle) across 16 project types + custom income/expense categories
+  - Built-in Qty × Unit Price calculator, 1-tap duplicate, project archiving, recurring bill management
+  - 21 live currencies (USD, GBP, EUR, TWD, INR, JPY, KRW, CAD, AUD, SGD, HKD, CNY, CHF, MYR, THB, TRY, SAR, AED, PHP, IDR, VND)
+  - Receipt photo attachments, UTF-8 CSV export for HMRC / tax prep, and optional Sign in with Apple + Firebase cloud sync
+- **Languages:** English (en-US, en-GB), Traditional Chinese (zh-Hant), Japanese (ja), Korean (ko)
+- **Pricing:** Free local-first core (1 project, no ads); SideProfit Pro Monthly (US$4.99/mo) or Yearly (US$29.99/yr with 7-day free trial)
+
+## SideProfit Guides (English — UK / US / Global)
+
+- [Best Profit Tracker App for Vinted & Whatnot Resellers on iOS (2026 Guide)](https://kennicraft.com/guide/best-profit-tracker-app-vinted-whatnot-resellers/): Comparing SideProfit, Excel, personal budget apps, and QuickBooks for UK/US resellers and HMRC cost prep.
+- [UK Vinted & Whatnot Sellers: HMRC Side Hustle Tax & Deductible Expenses Checklist (2026)](https://kennicraft.com/guide/uk-reseller-hmrc-side-hustle-tax-expenses-checklist/): HMRC digital platform reporting vs. £1,000 trading allowance, allowable reselling expenses, and CSV/receipt prep.
+- [Side Hustle P&L vs. Excel: How to Calculate Real Profit Margin %, ROI % & Break-Even](https://kennicraft.com/guide/side-hustle-profit-margin-break-even-guide/): Formulas, worked wholesale order example, and mobile tracking workflow.
+- [How to Track Profit Per Order for Small Wholesale, Custom Gifts & Contracting Jobs](https://kennicraft.com/guide/small-wholesale-order-job-costing-guide/): One-order-one-project job costing with Qty × Unit Price, receipt attachments, and post-delivery archiving.
+
+## SideProfit Guides (Traditional Chinese — Taiwan / Hong Kong)
+
+- [副業與小本生意記帳 App 推薦（繁中）](https://kennicraft.com/guide/side-hustle-profit-tracking-app-guide/): Why personal budget apps and Excel fail for side hustles and how to choose an iOS profit tracker.
+- [代購、批發接單、裝修工程案毛利率 % 與回本點計算實戰（繁中）](https://kennicraft.com/guide/reseller-order-profit-margin-break-even-guide/): Worked cost breakdowns for wholesale orders, renovation contracting, and cross-border reselling.
+- [蝦皮、旋轉拍賣與日韓代購怎麼算真實利潤？手續費、匯差與包材成本全拆解](https://kennicraft.com/guide/shopee-carousell-cross-border-reseller-profit-guide/): Shopee stacked fees, JPY/KRW FX shifts, international shipping, and packaging cost breakdown.
+- [接案、裝修工程、一人工作室怎麼做專案成本控管？避免追加雜支吃掉利潤](https://kennicraft.com/guide/freelance-renovation-project-cost-tracking-guide/): Per-project job costing for interior contracting, catering, and solo studios with mobile receipt logging and archiving.
+
+## Other Kennicraft iOS Apps & Web Tools
+
+- [Pickup 取貨吧 (iOS)](https://kennicraft.com/packagetracker/): Package tracking across 21 Taiwan & international carriers with AI screenshot tracking-number recognition.
+- [Mish 讀書筆記 (iOS)](https://kennicraft.com/mish/): Quiet reading tracker, bookshelf, Pomodoro timer, and page-anchored book notes.
+- [FindToilets 找廁所 (iOS & Web Map)](https://kennicraft.com/findtoilet/): Map of 12,800+ public restrooms in Taiwan with cleanliness ratings and accessibility filters.
+- [Taiwan Natural Trails Live Status Map](https://kennicraft.com/trails/): Live closure and condition tracker for 115 official Forestry Agency trails.
+- [Taiwan Legal Camping Checker](https://kennicraft.com/camping/): Legal status lookup for 1,807 campsites using Taiwan Tourism Administration open data.
+
+## Contact
+
+- Support Email: support@kennicraft.com
+- Contact Page: https://kennicraft.com/contact/
+- Studio About: https://kennicraft.com/about/

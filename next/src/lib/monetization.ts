@@ -9,7 +9,7 @@
  *    （同時可填入 assets/monetization-config.js 讓網頁版公廁地圖同步顯示）。
  */
 
-export type GuideCategory = "toilet" | "pickup" | "mish" | "trails" | "camping" | "dev";
+export type GuideCategory = "toilet" | "pickup" | "mish" | "sideprofit" | "trails" | "camping" | "dev";
 
 export interface AffiliateOffer {
   id: string;

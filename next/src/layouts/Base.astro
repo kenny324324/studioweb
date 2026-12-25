@@ -6,13 +6,14 @@ import Footer from "../components/Footer.astro";
 interface Props {
   title: string;
   description?: string;
-  theme?: "mish" | "pickup" | "toilet" | string;
+  theme?: "mish" | "pickup" | "toilet" | "sideprofit" | string;
   current?: "home" | "apps" | "guide" | "about" | "support";
   showBack?: boolean;
   backHref?: string;
   backLabel?: string;
   mainClass?: string;
   backClass?: string;
+  lang?: string;
 }
 
 const {
@@ -24,10 +25,11 @@ const {
   backHref = "/",
   backLabel = "返回首頁",
   mainClass,
+  lang = "zh-Hant",
 } = Astro.props;
 ---
 <!DOCTYPE html>
-<html lang="zh-Hant" data-product={theme}>
+<html lang={lang} data-product={theme}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />

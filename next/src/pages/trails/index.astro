@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AffiliateShelf from "../../components/AffiliateShelf.astro";
+import SupportCard from "../../components/SupportCard.astro";
 import TrailExplorer from "../../components/trails/TrailExplorer";
 import { getCollection } from "astro:content";
 import {
@@ -224,40 +225,57 @@ const pageDesc = `出發前 3 秒查台灣 ${totalTrails} 條林業保育署官�
 
   <!-- 精選步道攻略（內連導流與轉換主力） -->
   {trailGuides.length > 0 && (
-    <section class="py-10 border-t border-line">
+    <section class="py-12 md:py-16 border-t border-line">
       <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div>
-            <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">TRAIL GUIDES</p>
-            <h2 class="mt-1 text-[24px] md:text-[28px] font-bold text-fg">熱門步道實戰攻略與裝備清單</h2>
+            <span class="inline-block font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-3">
+              步道攻略
+            </span>
+            <h2 class="text-[28px] md:text-[34px] font-bold text-fg leading-[1.15]">
+              熱門步道實戰攻略與裝備清單
+            </h2>
+            <p class="mt-2 text-[15px] text-fg-3 leading-[1.65]">
+              依地區、季節與體能難度整理林業保育署自然步道實走資訊與必備裝備。
+            </p>
           </div>
-          <a href="/guide/" class="text-[14px] text-primary no-underline hover:underline">
-            瀏覽全部攻略 &rarr;
+          <a
+            href="/guide/"
+            class="shrink-0 inline-flex items-center gap-1.5 font-mono text-[13px] text-primary no-underline hover:underline underline-offset-4"
+          >
+            <span>瀏覽全部攻略</span>
+            <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {trailGuides.map((g) => (
-            <a
-              href={`/guide/${g.id}/`}
-              class="spring-card group surface-card p-6 flex flex-col justify-between gap-4 no-underline"
-            >
-              <div>
-                <span class="inline-block font-mono text-[11px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
-                  步道攻略
-                </span>
-                <h3 class="mt-3 text-[18px] font-bold text-fg leading-[1.38] group-hover:text-primary transition-colors">
-                  {g.data.title}
-                </h3>
-                <p class="mt-2 text-[14px] text-fg-3 leading-[1.65]">{g.data.excerpt}</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-line font-mono text-[12px] text-fg-4">
-                <span>{g.data.date} · {g.data.readMin} min</span>
-                <span aria-hidden="true" class="group-hover:translate-x-1 group-hover:text-primary transition-transform">&rarr;</span>
-              </div>
-            </a>
+        <ul class="divide-y divide-line border-y border-line list-none p-0 m-0">
+          {trailGuides.map((g, idx) => (
+            <li>
+              <a
+                href={`/guide/${g.id}/`}
+                class="group flex items-start justify-between gap-4 sm:gap-8 py-5 no-underline rounded-sm transition-colors"
+              >
+                <div class="flex items-start gap-3.5 sm:gap-5 min-w-0">
+                  <span class="font-mono text-[12px] text-fg-4 pt-1 shrink-0 tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-[17px] sm:text-[18.5px] font-bold text-fg leading-[1.4] group-hover:text-primary transition-colors">
+                      {g.data.title}
+                    </h3>
+                    <p class="mt-1.5 text-[14.5px] text-fg-3 leading-[1.65] max-w-[66ch] line-clamp-2">
+                      {g.data.excerpt}
+                    </p>
+                  </div>
+                </div>
+                <div class="shrink-0 flex items-center gap-3 pt-1 font-mono text-[12px] text-fg-4">
+                  <span class="hidden sm:inline whitespace-nowrap">{g.data.readMin} min</span>
+                  <span aria-hidden="true" class="text-[15px] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
+                </div>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <AffiliateShelf category="trails" slug="trails-index" />
       </div>
@@ -265,35 +283,47 @@ const pageDesc = `出發前 3 秒查台灣 ${totalTrails} 條林業保育署官�
   )}
 
   <!-- FAQ 區（對應 FAQPage JSON-LD） -->
-  <section class="py-10 border-t border-line">
-    <div class="max-w-[920px] mx-auto px-5 md:px-6">
-      <h2 class="text-[22px] md:text-[26px] font-bold text-fg mb-5">常見問題 FAQ</h2>
-      <div class="space-y-3">
-        <details class="surface-card p-5" open>
-          <summary class="cursor-pointer text-[16px] font-bold text-fg">
-            台灣自然步道現在有沒有封閉要怎麼查？
+  <section class="py-12 md:py-16 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="mb-7">
+        <h2 class="text-[28px] md:text-[34px] font-bold text-fg leading-[1.15]">常見問題 FAQ</h2>
+        <p class="mt-2 text-[15px] text-fg-3">關於步道封閉查詢、難度分級與官方資料同步頻率。</p>
+      </div>
+
+      <div class="studio-faq divide-y divide-line border-y border-line">
+        <details class="group py-5" open>
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[17px] font-bold text-fg leading-[1.4]">
+            <span>台灣自然步道現在有沒有封閉要怎麼查？</span>
+            <span aria-hidden="true" class="faq-plus shrink-0 font-mono text-[20px] font-[400] text-fg-4 transition-transform duration-200">+</span>
           </summary>
-          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+          <p class="mt-3 pr-8 text-[15px] text-fg-3 leading-[1.7] max-w-[70ch]">
             點選上方「暫停開放」或「部分封閉／注意」卡片即可一鍵篩選目前管制中的步道，點開詳情能看到林業保育署公告的封閉路段（例如僅開放至 0.9K）與預計重新開放日期。
           </p>
         </details>
-        <details class="surface-card p-5">
-          <summary class="cursor-pointer text-[16px] font-bold text-fg">
-            新手或帶小孩、長輩適合走幾級的步道？
+        <details class="group py-5">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[17px] font-bold text-fg leading-[1.4]">
+            <span>新手或帶小孩、長輩適合走幾級的步道？</span>
+            <span aria-hidden="true" class="faq-plus shrink-0 font-mono text-[20px] font-[400] text-fg-4 transition-transform duration-200">+</span>
           </summary>
-          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+          <p class="mt-3 pr-8 text-[15px] text-fg-3 leading-[1.7] max-w-[70ch]">
             建議優先點選「1 級新手親子」＋「半天」＋「小客車可達」。官方 1 級步道坡度平緩、路面以木棧道或整修良好的土石路為主，多數 1～2 小時就能輕鬆走完。
           </p>
         </details>
-        <details class="surface-card p-5">
-          <summary class="cursor-pointer text-[16px] font-bold text-fg">
-            這裡的步道資料多久更新一次？
+        <details class="group py-5">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[17px] font-bold text-fg leading-[1.4]">
+            <span>這裡的步道資料多久更新一次？</span>
+            <span aria-hidden="true" class="faq-plus shrink-0 font-mono text-[20px] font-[400] text-fg-4 transition-transform duration-200">+</span>
           </summary>
-          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+          <p class="mt-3 pr-8 text-[15px] text-fg-3 leading-[1.7] max-w-[70ch]">
             本工具串接農業部林業及自然保育署「台灣山林悠遊網」開放資料，透過自動化排程每日清晨檢查並同步最新路況。山區豪雨或地震後現場可能臨時管制，出發前仍建議確認氣象與分署電話。
           </p>
         </details>
       </div>
+
+      <SupportCard
+        spacing="lg"
+        description="這個免費步道即時路況工具由一人獨立維護，如果覺得好用，歡迎小額贊助支持 Kennicraft 持續更新。"
+      />
     </div>
   </section>
 </Base>

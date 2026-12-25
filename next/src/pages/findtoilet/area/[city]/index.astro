@@ -9,6 +9,7 @@ import {
   type Toilet,
 } from "../../../../lib/toilets";
 import { appStoreUrl } from "../../../../lib/appLinks";
+import SupportCard from "../../../../components/SupportCard.astro";
 
 const areaBannerDownload = appStoreUrl("toilet", "kennicraft_area_city_banner");
 const areaCtaDownload = appStoreUrl("toilet", "kennicraft_area_city_cta");
@@ -312,6 +313,8 @@ const breadcrumbLd = {
             <p>GPS 即時定位附近公廁，查看評等與無障礙設施</p>
             <a href={areaCtaDownload} class="cta-btn">免費下載 iOS App</a>
         </div>
+
+        <SupportCard />
 
         <footer>
             <p>&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a>. 資料來源：環境部公開資料。</p>

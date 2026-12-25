@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AffiliateShelf from "../../components/AffiliateShelf.astro";
+import SupportCard from "../../components/SupportCard.astro";
 import CampingExplorer from "../../components/camping/CampingExplorer";
 import { getCollection } from "astro:content";
 import { campingDataset } from "../../lib/camping";
@@ -204,40 +205,57 @@ const pageDesc = `訂位前 3 秒輸入露營區名稱驗明正身！整合交�
 
   <!-- 精選露營避雷與裝備攻略 -->
   {campingGuides.length > 0 && (
-    <section class="py-10 border-t border-line">
+    <section class="py-12 md:py-16 border-t border-line">
       <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div>
-            <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">CAMPING GUIDES</p>
-            <h2 class="mt-1 text-[24px] md:text-[28px] font-bold text-fg">合法露營名單與新手裝備避雷攻略</h2>
+            <span class="inline-block font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-3">
+              露營攻略
+            </span>
+            <h2 class="text-[28px] md:text-[34px] font-bold text-fg leading-[1.15]">
+              合法露營名單與新手裝備避雷攻略
+            </h2>
+            <p class="mt-2 text-[15px] text-fg-3 leading-[1.65]">
+              整理各縣市合法露營場實查重點、訂位前避雷自檢與新手裝備挑選指南。
+            </p>
           </div>
-          <a href="/guide/" class="text-[14px] text-primary no-underline hover:underline">
-            瀏覽全部攻略 &rarr;
+          <a
+            href="/guide/"
+            class="shrink-0 inline-flex items-center gap-1.5 font-mono text-[13px] text-primary no-underline hover:underline underline-offset-4"
+          >
+            <span>瀏覽全部攻略</span>
+            <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {campingGuides.map((g) => (
-            <a
-              href={`/guide/${g.id}/`}
-              class="spring-card group surface-card p-6 flex flex-col justify-between gap-4 no-underline"
-            >
-              <div>
-                <span class="inline-block font-mono text-[11px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
-                  露營攻略
-                </span>
-                <h3 class="mt-3 text-[18.5px] font-bold text-fg leading-[1.38] group-hover:text-primary transition-colors">
-                  {g.data.title}
-                </h3>
-                <p class="mt-2 text-[14px] text-fg-3 leading-[1.65]">{g.data.excerpt}</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-line font-mono text-[12px] text-fg-4">
-                <span>{g.data.date} · {g.data.readMin} min</span>
-                <span aria-hidden="true" class="group-hover:translate-x-1 group-hover:text-primary transition-transform">&rarr;</span>
-              </div>
-            </a>
+        <ul class="divide-y divide-line border-y border-line list-none p-0 m-0">
+          {campingGuides.map((g, idx) => (
+            <li>
+              <a
+                href={`/guide/${g.id}/`}
+                class="group flex items-start justify-between gap-4 sm:gap-8 py-5 no-underline rounded-sm transition-colors"
+              >
+                <div class="flex items-start gap-3.5 sm:gap-5 min-w-0">
+                  <span class="font-mono text-[12px] text-fg-4 pt-1 shrink-0 tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-[17px] sm:text-[18.5px] font-bold text-fg leading-[1.4] group-hover:text-primary transition-colors">
+                      {g.data.title}
+                    </h3>
+                    <p class="mt-1.5 text-[14.5px] text-fg-3 leading-[1.65] max-w-[66ch] line-clamp-2">
+                      {g.data.excerpt}
+                    </p>
+                  </div>
+                </div>
+                <div class="shrink-0 flex items-center gap-3 pt-1 font-mono text-[12px] text-fg-4">
+                  <span class="hidden sm:inline whitespace-nowrap">{g.data.readMin} min</span>
+                  <span aria-hidden="true" class="text-[15px] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
+                </div>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <AffiliateShelf category="camping" slug="camping-index" />
       </div>
@@ -245,35 +263,47 @@ const pageDesc = `訂位前 3 秒輸入露營區名稱驗明正身！整合交�
   )}
 
   <!-- FAQ 區 -->
-  <section class="py-10 border-t border-line">
-    <div class="max-w-[920px] mx-auto px-5 md:px-6">
-      <h2 class="text-[22px] md:text-[26px] font-bold text-fg mb-5">常見問題 FAQ</h2>
-      <div class="space-y-3">
-        <details class="surface-card p-5" open>
-          <summary class="cursor-pointer text-[16px] font-bold text-fg">
-            台灣現在有多少合法露營區？怎麼查一間露營區合不合法？
+  <section class="py-12 md:py-16 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="mb-7">
+        <h2 class="text-[28px] md:text-[34px] font-bold text-fg leading-[1.15]">常見問題 FAQ</h2>
+        <p class="mt-2 text-[15px] text-fg-3">關於合法露營場判定、農林用地法規與觀光署資料來源。</p>
+      </div>
+
+      <div class="studio-faq divide-y divide-line border-y border-line">
+        <details class="group py-5" open>
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[17px] font-bold text-fg leading-[1.4]">
+            <span>台灣現在有多少合法露營區？怎麼查一間露營區合不合法？</span>
+            <span aria-hidden="true" class="faq-plus shrink-0 font-mono text-[20px] font-[400] text-fg-4 transition-transform duration-200">+</span>
           </summary>
-          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+          <p class="mt-3 pr-8 text-[15px] text-fg-3 leading-[1.7] max-w-[70ch]">
             依交通部觀光署公開資料（基準日 {dataDate}），全台建檔 {stats.total.toLocaleString()} 家營業中露營場中，列為「符合相關法規露營場」共 {stats.legal} 家（約 {stats.legalRate}%）。在頁面上方搜尋框輸入露營區關鍵字，即可 3 秒對照官方狀態與法規事由。
           </p>
         </details>
-        <details class="surface-card p-5">
-          <summary class="cursor-pointer text-[16px] font-bold text-fg">
-            為什麼許多熱門山區露營場會被標註「違反區域計畫法」或「農業發展條例」？
+        <details class="group py-5">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[17px] font-bold text-fg leading-[1.4]">
+            <span>為什麼許多熱門山區露營場會被標註「違反區域計畫法」或「農業發展條例」？</span>
+            <span aria-hidden="true" class="faq-plus shrink-0 font-mono text-[20px] font-[400] text-fg-4 transition-transform duration-200">+</span>
           </summary>
-          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+          <p class="mt-3 pr-8 text-[15px] text-fg-3 leading-[1.7] max-w-[70ch]">
             台灣過去許多營地設於非都市土地的農牧用地或林業用地，未依《露營場管理要點》完成土地許可與登記程序。交通部觀光署自修法後開放 1 公頃以下農林用地申請輔導合法化，若營地已於最新一季後取得核准，請以各縣市政府核發之登記證為準。
           </p>
         </details>
-        <details class="surface-card p-5">
-          <summary class="cursor-pointer text-[16px] font-bold text-fg">
-            資料來源與更新頻率為何？會和露營區業者有利益衝突嗎？
+        <details class="group py-5">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[17px] font-bold text-fg leading-[1.4]">
+            <span>資料來源與更新頻率為何？會和露營區業者有利益衝突嗎？</span>
+            <span aria-hidden="true" class="faq-plus shrink-0 font-mono text-[20px] font-[400] text-fg-4 transition-transform duration-200">+</span>
           </summary>
-          <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.75]">
+          <p class="mt-3 pr-8 text-[15px] text-fg-3 leading-[1.7] max-w-[70ch]">
             本工具為中立第三方查詢頁，所有名單與狀態皆直接轉載自交通部觀光署政府資料開放平臺（資料集 #{datasetId}，官方每季更新），不接受付費修改合規狀態。
           </p>
         </details>
       </div>
+
+      <SupportCard
+        spacing="lg"
+        description="這個免費合法露營場查詢工具由一人獨立維護，如果覺得好用，歡迎小額贊助支持 Kennicraft 持續更新。"
+      />
     </div>
   </section>
 </Base>
