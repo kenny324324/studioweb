@@ -1,6 +1,6 @@
 ---
 title: "How to Track Profit Per Order for Small Wholesale, Custom Gifts & Contracting Jobs"
-description: "Why order-based P&L beats monthly bank statements for small wholesale traders, custom gift makers, caterers, and contractors—plus how to track Qty × Unit Price, outsourcing, and archive completed jobs."
+description: "Order-based P&L for small wholesale, custom gifts & contractors: track Qty × Unit Price, outsourcing costs, and completed jobs without complex ERPs."
 excerpt: "When every client order has its own supplier, outsourcing, and courier costs, monthly expense lists hide losing jobs. Learn the one-order-one-project workflow."
 date: "2026-12-25"
 author: "Kenny"
