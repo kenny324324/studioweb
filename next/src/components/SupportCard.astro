@@ -1,25 +1,7 @@
 ---
 import { SUPPORT_CONFIG } from "../lib/monetization";
 
-interface Props {
-  title?: string;
-  description?: string;
-  label?: string;
-  spacing?: "md" | "lg";
-}
-
-const url = SUPPORT_CONFIG.url.trim();
-const {
-  title = "支持一人開發者",
-  description = SUPPORT_CONFIG.description,
-  label = SUPPORT_CONFIG.label,
-  spacing = "md",
-} = Astro.props;
----
-
-{url && (
-  <aside
-    aria-label="支持一人開發者"
+interface Props {   title?: string;   description?: string;   label?: string;   spacing?: "md" | "lg";   lang?: string; }  const url = SUPPORT_CONFIG.url.trim(); const { lang = "zh-Hant", spacing = "md" } = Astro.props; const isEn = lang.startsWith("en"); const {   title = isEn ? "Found this guide helpful?" : "支持一人開發者",   description = isEn     ? "Kennicraft tools and guides are built and maintained by a solo indie developer. If this saved you time, feel free to buy me a coffee."     : SUPPORT_CONFIG.description,   label = isEn ? "Buy me a coffee" : SUPPORT_CONFIG.label, } = Astro.props; ---  {url && (   <aside     aria-label={isEn ? "Support an indie dev" : "支持一人開發者"}
     class="not-prose support-card"
     data-spacing={spacing}
   >
