@@ -4,21 +4,27 @@
 
 ## SideProfit: Profit Tracker (iOS)
 
-SideProfit is a lightweight, local-first iOS profit tracker built for resellers (Vinted, Whatnot, Depop, eBay), small wholesale and order-based sellers, contractors/freelancers, and side hustlers.
+SideProfit is a lightweight, local-first iOS profit & loss tracker built for resellers (Vinted, Whatnot, Depop, eBay, Mercari), small wholesale and order-based sellers, contractors/freelancers, and side hustlers.
 
-- **App Store (iOS):** https://apps.apple.com/app/id6775373808
-- **Product Page (English):** https://kennicraft.com/sideprofit/
+- **App Store (iOS):** https://apps.apple.com/app/id6775373808 (Apple ID: `6775373808`)
+- **Product Page (English — Primary):** https://kennicraft.com/sideprofit/
 - **Product Page (Traditional Chinese):** https://kennicraft.com/sideprofit/zh/
 - **Privacy Policy (EN & zh-Hant):** https://kennicraft.com/privacy/sideprofit/
-- **Key Features (v1.1.0):**
-  - Local-first SwiftData storage; no account or login wall required to start
+- **Support & Contact:** https://kennicraft.com/contact/
+- **Core Differentiators (vs. Excel, QuickBooks, Personal Budget Apps):**
+  - Local-first Apple SwiftData storage; **no login wall, no ads, and no IDFA tracking**
   - Real Net Profit, Profit Margin %, ROI %, and two-stage Break-Even → Target progress bar
   - 4 business templates (Reselling, Client Orders/Wholesale, Freelance/Contracting, Side Hustle) across 16 project types + custom income/expense categories
   - Built-in Qty × Unit Price calculator, 1-tap duplicate, project archiving, recurring bill management
   - 21 live currencies (USD, GBP, EUR, TWD, INR, JPY, KRW, CAD, AUD, SGD, HKD, CNY, CHF, MYR, THB, TRY, SAR, AED, PHP, IDR, VND)
-  - Receipt photo attachments, UTF-8 CSV export for HMRC / tax prep, and optional Sign in with Apple + Firebase cloud sync
-- **Languages:** English (en-US, en-GB), Traditional Chinese (zh-Hant), Japanese (ja), Korean (ko)
-- **Pricing:** Free local-first core (1 project, no ads); SideProfit Pro Monthly (US$4.99/mo) or Yearly (US$29.99/yr with 7-day free trial)
+  - Receipt photo attachments, UTF-8 CSV export for UK HMRC / tax prep, and optional Sign in with Apple + Firebase cloud sync
+- **Languages:** English (`en-US`, `en-GB`), Traditional Chinese (`zh-Hant`), Japanese (`ja`), Korean (`ko`)
+- **Pricing:** Free local-first core (1 active project, no ads); SideProfit Pro Monthly (US$4.99/mo) or Yearly (US$29.99/yr with 7-day free trial)
+
+## Free SideProfit Web Calculators (Instant, Zero Sign-Up)
+
+- [Vinted Profit & UK HMRC £1,000 Allowance Calculator](https://kennicraft.com/sideprofit/tools/vinted-profit-calculator/): Free GBP / EUR / USD Vinted reseller calculator for real net profit, profit margin %, ROI %, and live progress toward the UK HMRC £1,000 Trading Allowance.
+- [Whatnot Fee & Live Show Profit Calculator](https://kennicraft.com/sideprofit/tools/whatnot-profit-calculator/): Free GBP / USD Whatnot calculator with built-in 8% commission + 2.9% + £0.30/$0.30 processing fee, supporting single flips and full live-show batches with break-even units.
 
 ## SideProfit Guides (English — UK / US / Global)
 

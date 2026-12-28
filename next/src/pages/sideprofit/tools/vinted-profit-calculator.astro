@@ -1,0 +1,552 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { appStoreUrl } from "../../../lib/appLinks";
+
+const downloadCalc = appStoreUrl("sideprofit", "kc_sp_calc_vinted", "global");
+
+const faqs = [
+  {
+    q: "Does Vinted charge seller fees in the UK, EU, or US?",
+    a: "Vinted charges 0% standard selling commission to sellers—buyers pay the Buyer Protection fee and shipping label. However, sellers still absorb real costs including stock cost (COGS), parcel bags, tape, thermal labels, optional Bump or Wardrobe Spotlight fees, and any seller-paid postage or return costs.",
+  },
+  {
+    q: "How does the UK HMRC £1,000 Trading Allowance work for Vinted sellers?",
+    a: "Selling your own unwanted personal belongings at a loss is not taxed. If you buy items with the intention of reselling them for profit (trading), you can earn up to £1,000 in gross trading income per UK tax year (6 April – 5 April) tax-free under the Trading Allowance. Above £1,000, you register for Self Assessment and can deduct your actual business costs (COGS, packaging, postage, boosts) instead of the £1,000 flat allowance.",
+  },
+  {
+    q: "What is the difference between HMRC’s 30-sale reporting rule and owing tax?",
+    a: "Under UK digital platform reporting rules, Vinted must share a summary of your sales with HMRC if you make 30+ sales or earn over €2,000 (~£1,700) in a calendar year. Platform reporting is not a new tax—it only shares data. You only owe income tax if you are trading for profit and your taxable income exceeds your allowances.",
+  },
+  {
+    q: "How do I calculate real profit margin % vs. ROI % on Vinted?",
+    a: "Profit Margin % is (Net Profit ÷ Gross Sales) × 100—it shows how much of each pound sold you keep. ROI % is (Net Profit ÷ Total Costs) × 100—it shows how hard your upfront cash worked. A £35 sale with £11 total cost earns £24 net profit, which is a 68.6% profit margin and a 218.2% ROI.",
+  },
+  {
+    q: "How can I track every Vinted haul and receipt automatically on iPhone?",
+    a: "Use SideProfit: Profit Tracker on iOS. It is local-first with no login wall, no ads, and no IDFA tracking. You can log Qty × Unit Price stock hauls, packaging supplies, attach receipt photos, track break-even and margin % across 21 currencies, and export a clean UTF-8 CSV for HMRC Self Assessment.",
+  },
+];
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Vinted Profit & UK HMRC £1,000 Allowance Calculator",
+  url: "https://kennicraft.com/sideprofit/tools/vinted-profit-calculator/",
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+  author: { "@type": "Organization", name: "Kennicraft", url: "https://kennicraft.com/" },
+  description:
+    "Free instant Vinted profit calculator supporting GBP, EUR, and USD. Calculates real net profit, profit margin %, ROI %, and tracks progress toward the UK HMRC £1,000 Trading Allowance.",
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Kennicraft", item: "https://kennicraft.com/" },
+    { "@type": "ListItem", position: 2, name: "SideProfit", item: "https://kennicraft.com/sideprofit/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Vinted Profit Calculator",
+      item: "https://kennicraft.com/sideprofit/tools/vinted-profit-calculator/",
+    },
+  ],
+};
+---
+
+<Base
+  title="Vinted Profit Calculator (UK / EUR / USD) + HMRC £1,000 Allowance Bar｜SideProfit"
+  description="Free Vinted profit & margin calculator for UK, EU, and US resellers. Enter sale price, COGS, packaging, and boosts to get instant net profit, margin %, ROI %, and UK HMRC £1,000 Trading Allowance tracking."
+  theme="sideprofit"
+  current="apps"
+  lang="en"
+  backHref="/sideprofit/"
+  backLabel="SideProfit"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href="https://kennicraft.com/sideprofit/tools/vinted-profit-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vinted Profit Calculator (GBP / EUR / USD) + UK HMRC £1,000 Tracker" />
+    <meta property="og:description" content="Calculate real Vinted net profit, margin %, ROI %, and see how close your reselling turnover is to the UK HMRC £1,000 Trading Allowance." />
+    <meta property="og:url" content="https://kennicraft.com/sideprofit/tools/vinted-profit-calculator/" />
+    <meta property="og:site_name" content="Kennicraft" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content="https://kennicraft.com/assets/sideprofit/icon-160.png" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <!-- Header -->
+  <section class="pt-24 md:pt-28 pb-8 md:pb-10">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[780px]">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+            Free Reseller Tool · Zero Sign-Up
+          </span>
+          <span class="font-mono text-[12px] text-fg-4">GBP £ · EUR € · USD $</span>
+        </div>
+
+        <h1 class="text-[34px] sm:text-[44px] md:text-[50px] font-bold text-fg leading-[1.08] tracking-display-xl">
+          Vinted Profit &amp; Margin Calculator
+        </h1>
+        <p class="mt-4 text-[16px] md:text-[17px] leading-[1.7] text-fg-3">
+          Vinted charges <strong>0% seller commission</strong>, so your real profit depends on stock cost (COGS), parcel bags, thermal labels, boosts, and extra postage. Calculate instant <strong>net profit, profit margin %, ROI %</strong>, and track your distance to the <strong>UK HMRC £1,000 Trading Allowance</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Calculator -->
+  <section class="pb-12 md:pb-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" data-vinted-calc>
+        <!-- Left: Inputs -->
+        <div class="lg:col-span-6 surface-card p-6 md:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-line">
+            <div>
+              <h2 class="text-[19px] font-bold text-fg">Sale &amp; Cost Inputs</h2>
+              <p class="text-[13px] text-fg-4 mt-0.5">Updates live as you type</p>
+            </div>
+            <div class="inline-flex p-1 rounded-full bg-bg border border-line" role="group" aria-label="Select currency">
+              <button type="button" data-curr="GBP" data-symbol="£" aria-pressed="true" class="v-curr-btn px-3 py-1 rounded-full text-[12.5px] font-mono font-[600] bg-primary text-on-primary cursor-pointer transition-colors">GBP £</button>
+              <button type="button" data-curr="EUR" data-symbol="€" aria-pressed="false" class="v-curr-btn px-3 py-1 rounded-full text-[12.5px] font-mono font-[500] text-fg-3 cursor-pointer transition-colors hover:text-fg">EUR €</button>
+              <button type="button" data-curr="USD" data-symbol="$" aria-pressed="false" class="v-curr-btn px-3 py-1 rounded-full text-[12.5px] font-mono font-[500] text-fg-3 cursor-pointer transition-colors hover:text-fg">USD $</button>
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[11.5px] text-fg-4 mr-1">Presets:</span>
+            <button type="button" data-preset="jacket" class="v-preset px-3 py-1 rounded-full bg-bg border border-line text-[12.5px] text-fg-2 hover:border-primary hover:text-primary cursor-pointer transition-colors">Vintage Jacket</button>
+            <button type="button" data-preset="haul" class="v-preset px-3 py-1 rounded-full bg-bg border border-line text-[12.5px] text-fg-2 hover:border-primary hover:text-primary cursor-pointer transition-colors">5-Item Charity Haul</button>
+            <button type="button" data-preset="boosted" class="v-preset px-3 py-1 rounded-full bg-bg border border-line text-[12.5px] text-fg-2 hover:border-primary hover:text-primary cursor-pointer transition-colors">Bumped Sneaker Flip</button>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Selling Price (per item)</span>
+              <div class="relative">
+                <span class="v-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">£</span>
+                <input id="v-price" type="number" inputmode="decimal" min="0" step="0.5" value="35.00" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Item Cost / COGS (per item)</span>
+              <div class="relative">
+                <span class="v-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">£</span>
+                <input id="v-cogs" type="number" inputmode="decimal" min="0" step="0.5" value="10.00" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Packaging &amp; Labels (per item)</span>
+              <div class="relative">
+                <span class="v-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">£</span>
+                <input id="v-pack" type="number" inputmode="decimal" min="0" step="0.1" value="0.85" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+              <span class="block mt-1 text-[12px] text-fg-4">Parcel bags, tape, printer labels</span>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Boost / Bump / Spotlight</span>
+              <div class="relative">
+                <span class="v-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">£</span>
+                <input id="v-boost" type="number" inputmode="decimal" min="0" step="0.5" value="0.00" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+              <span class="block mt-1 text-[12px] text-fg-4">Optional Vinted visibility fees</span>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Seller-Paid Postage / Extra</span>
+              <div class="relative">
+                <span class="v-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">£</span>
+                <input id="v-ship" type="number" inputmode="decimal" min="0" step="0.5" value="0.00" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+              <span class="block mt-1 text-[12px] text-fg-4">Buyer usually pays Vinted label</span>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Quantity Sold</span>
+              <input id="v-qty" type="number" inputmode="numeric" min="1" step="1" value="1" class="w-full h-11 px-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              <span class="block mt-1 text-[12px] text-fg-4">Scale for multi-item hauls</span>
+            </label>
+          </div>
+
+          <!-- UK HMRC YTD Input -->
+          <div class="mt-6 pt-5 border-t border-line">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="v-ytd" class="text-[13.5px] font-[600] text-fg-2">
+                UK HMRC Tax-Year Trading Sales So Far (£)
+              </label>
+              <span class="font-mono text-[11px] text-primary bg-primary-tint px-2 py-0.5 rounded-full">UK 6 Apr – 5 Apr</span>
+            </div>
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">£</span>
+              <input id="v-ytd" type="number" inputmode="decimal" min="0" step="10" value="450" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+            </div>
+            <p class="mt-1.5 text-[12px] text-fg-4">
+              Used for the UK HMRC £1,000 Trading Allowance meter on the right (applies to items bought to resell for profit).
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Live Results + HMRC Bar -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Primary Metric Card -->
+          <div class="surface-card p-6 md:p-7">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-fg-4">Real Net Profit</p>
+                <p id="v-net" class="mt-1 font-mono text-[38px] sm:text-[44px] font-bold leading-none tracking-tight" style="color: var(--c-success);">+£24.15</p>
+                <p id="v-per-item" class="mt-1.5 font-mono text-[12.5px] text-fg-4 hidden"></p>
+              </div>
+              <span class="font-mono text-[11.5px] px-2.5 py-1 rounded-full bg-bg border border-line text-fg-3">
+                0% Vinted Fee
+              </span>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <div class="rounded-[16px] bg-bg border border-line p-4">
+                <p class="text-[12px] text-fg-4">Profit Margin %</p>
+                <p id="v-margin" class="mt-1 font-mono text-[24px] font-bold text-fg">69.0%</p>
+                <p class="mt-0.5 text-[11.5px] text-fg-4">Net profit ÷ sales</p>
+              </div>
+              <div class="rounded-[16px] bg-bg border border-line p-4">
+                <p class="text-[12px] text-fg-4">Return on Investment (ROI)</p>
+                <p id="v-roi" class="mt-1 font-mono text-[24px] font-bold text-primary">222.6%</p>
+                <p class="mt-0.5 text-[11.5px] text-fg-4">Net profit ÷ total costs</p>
+              </div>
+            </div>
+
+            <!-- Breakdown Table -->
+            <dl class="mt-5 pt-4 border-t border-line space-y-2.5 text-[14px]">
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-fg-3">Gross Vinted Sales</dt>
+                <dd id="v-gross" class="font-mono font-[600] text-fg">£35.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-fg-3">Vinted Seller Commission</dt>
+                <dd id="v-fee" class="font-mono text-fg-4">£0.00 (0%)</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-fg-3">Stock Cost (COGS)</dt>
+                <dd id="v-total-cogs" class="font-mono text-fg-2">-£10.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-fg-3">Packaging, Boosts &amp; Postage</dt>
+                <dd id="v-total-other" class="font-mono text-fg-2">-£0.85</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-line">
+                <dt class="font-[600] text-fg">Total Deductible Costs</dt>
+                <dd id="v-total-cost" class="font-mono font-[700] text-fg">£10.85</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- UK HMRC £1,000 Trading Allowance Meter -->
+          <div class="surface-card p-6 md:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-[18px] font-bold text-fg">UK HMRC £1,000 Trading Allowance</h2>
+              <span id="v-hmrc-badge" class="font-mono text-[11.5px] px-2.5 py-0.5 rounded-full bg-bg border border-line text-fg-2">48.5% used</span>
+            </div>
+
+            <div class="mt-4">
+              <div class="flex items-baseline justify-between gap-2 text-[13px] mb-2">
+                <span class="text-fg-3">Projected Tax-Year Gross Sales</span>
+                <span id="v-hmrc-total" class="font-mono font-[700] text-fg">£485.00 / £1,000</span>
+              </div>
+              <div class="h-3 w-full rounded-full bg-bg border border-line overflow-hidden">
+                <div id="v-hmrc-bar" class="h-full rounded-full transition-all duration-300" style="width: 48.5%; background: var(--c-success);"></div>
+              </div>
+              <div class="mt-2 flex items-center justify-between font-mono text-[11px] text-fg-4">
+                <span>£0</span>
+                <span>£1,000 Allowance</span>
+                <span>~£1,700 (30+ sales HMRC report)</span>
+              </div>
+            </div>
+
+            <p id="v-hmrc-msg" class="mt-4 text-[13.5px] text-fg-3 leading-[1.65]">
+              You have <strong>£515.00</strong> left within the £1,000 UK Trading Allowance for reselling stock this tax year.
+            </p>
+            <p id="v-hmrc-curr-note" class="mt-2 text-[12px] text-fg-4 hidden">
+              Note: UK HMRC thresholds are measured in GBP (£). Switch currency back to GBP £ to include the sale above in your £ YTD projection.
+            </p>
+            <p class="mt-3 pt-3 border-t border-line text-[12px] text-fg-4 leading-[1.6]">
+              Informational estimate only, not tax advice. Check official <a href="https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-additional-income" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">GOV.UK guidance</a> or read our <a href="/guide/uk-reseller-hmrc-side-hustle-tax-expenses-checklist/" class="text-primary underline underline-offset-2">UK HMRC Vinted Expenses Checklist</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conversion CTA Below Results -->
+      <aside class="mt-8 surface-card p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="flex items-start gap-4 max-w-[680px]">
+          <img src="/assets/sideprofit/icon-160.png" alt="SideProfit App icon" width="56" height="56" class="w-14 h-14 rounded-[15px] border border-line shrink-0" />
+          <div>
+            <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-2">
+              SIDEPROFIT FOR iOS · FREE TO START
+            </span>
+            <h2 class="text-[21px] md:text-[24px] font-bold text-fg leading-[1.25]">
+              Tired of recalculating every Vinted haul by hand?
+            </h2>
+            <p class="mt-1.5 text-[14.5px] text-fg-3 leading-[1.65]">
+              Track real Vinted net profit, margin %, ROI %, parcel bag supplies, receipt photos, and HMRC-ready CSV exports right on your iPhone—<strong>no login wall, no ads, no IDFA</strong>, and 21 live currencies.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href={downloadCalc}
+            class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline hover:opacity-90 transition-opacity"
+          >
+            <span>Download SideProfit Free</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a
+            href="/sideprofit/tools/whatnot-profit-calculator/"
+            class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors"
+          >
+            Whatnot Calculator &rarr;
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Formula & Reference -->
+  <section class="py-10 md:py-14 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="mb-7">
+        <p class="font-mono text-[12px] text-primary mb-2">HOW IT CALCULATES</p>
+        <h2 class="text-[26px] md:text-[32px] font-bold text-fg leading-[1.15]">Vinted Profit Margin &amp; ROI Formulas</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="surface-card p-6">
+          <p class="font-mono text-[12px] text-primary mb-2">01 · NET PROFIT</p>
+          <p class="font-mono text-[14px] text-fg font-[600]">Sale Price − (COGS + Packaging + Boosts + Extra Postage)</p>
+          <p class="mt-2.5 text-[14px] text-fg-3 leading-[1.65]">Counts every hidden cost Vinted’s wallet payout never deducts for you.</p>
+        </div>
+        <div class="surface-card p-6">
+          <p class="font-mono text-[12px] text-primary mb-2">02 · PROFIT MARGIN %</p>
+          <p class="font-mono text-[14px] text-fg font-[600]">(Net Profit ÷ Gross Sales) × 100</p>
+          <p class="mt-2.5 text-[14px] text-fg-3 leading-[1.65]">Aim for 35%–55%+ on vintage &amp; secondhand stock to cushion slow movers and returns.</p>
+        </div>
+        <div class="surface-card p-6">
+          <p class="font-mono text-[12px] text-primary mb-2">03 · ROI %</p>
+          <p class="font-mono text-[14px] text-fg font-[600]">(Net Profit ÷ Total Costs) × 100</p>
+          <p class="mt-2.5 text-[14px] text-fg-3 leading-[1.65]">Measures how fast your sourcing cash multiplies across charity hauls vs. wholesale bales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-12 md:py-16 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="mb-7">
+        <h2 class="text-[28px] md:text-[34px] font-bold text-fg leading-[1.15]">Vinted Profit &amp; HMRC FAQ</h2>
+        <p class="mt-2 text-[15px] text-fg-3">Common questions about Vinted fees, deductible costs, and UK HMRC reporting.</p>
+      </div>
+
+      <div class="studio-faq divide-y divide-line border-y border-line">
+        {faqs.map((item) => (
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[17px] font-bold text-fg leading-[1.4]">
+              <span>{item.q}</span>
+              <span aria-hidden="true" class="faq-plus shrink-0 font-mono text-[20px] font-[400] text-fg-4 transition-transform duration-200">+</span>
+            </summary>
+            <p class="mt-3 pr-8 text-[15px] text-fg-3 leading-[1.7] max-w-[70ch]">{item.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4 text-[14px] text-fg-3">
+        <a href="/sideprofit/" class="text-primary no-underline hover:underline underline-offset-4">&larr; SideProfit Overview</a>
+        <span class="text-fg-5">·</span>
+        <a href="/sideprofit/tools/whatnot-profit-calculator/" class="text-primary no-underline hover:underline underline-offset-4">Whatnot Fee Calculator</a>
+        <span class="text-fg-5">·</span>
+        <a href="/guide/best-profit-tracker-app-vinted-whatnot-resellers/" class="text-primary no-underline hover:underline underline-offset-4">Reseller App Guide</a>
+        <span class="text-fg-5">·</span>
+        <a href="/privacy/sideprofit/" class="text-primary no-underline hover:underline underline-offset-4">Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector("[data-vinted-calc]");
+    if (!root) return;
+
+    let currency = "GBP";
+    let symbol = "£";
+
+    const priceEl = document.getElementById("v-price");
+    const cogsEl = document.getElementById("v-cogs");
+    const packEl = document.getElementById("v-pack");
+    const boostEl = document.getElementById("v-boost");
+    const shipEl = document.getElementById("v-ship");
+    const qtyEl = document.getElementById("v-qty");
+    const ytdEl = document.getElementById("v-ytd");
+
+    const netEl = document.getElementById("v-net");
+    const perItemEl = document.getElementById("v-per-item");
+    const marginEl = document.getElementById("v-margin");
+    const roiEl = document.getElementById("v-roi");
+    const grossEl = document.getElementById("v-gross");
+    const feeEl = document.getElementById("v-fee");
+    const totalCogsEl = document.getElementById("v-total-cogs");
+    const totalOtherEl = document.getElementById("v-total-other");
+    const totalCostEl = document.getElementById("v-total-cost");
+
+    const hmrcBadgeEl = document.getElementById("v-hmrc-badge");
+    const hmrcTotalEl = document.getElementById("v-hmrc-total");
+    const hmrcBarEl = document.getElementById("v-hmrc-bar");
+    const hmrcMsgEl = document.getElementById("v-hmrc-msg");
+    const hmrcCurrNoteEl = document.getElementById("v-hmrc-curr-note");
+
+    const num = (el, fallback = 0) => {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    };
+
+    const fmt = (amount, sym = symbol) => {
+      const abs = Math.abs(amount).toLocaleString("en-GB", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+      return `${amount < 0 ? "-" : ""}${sym}${abs}`;
+    };
+
+    const fmtSigned = (amount, sym = symbol) => {
+      const abs = Math.abs(amount).toLocaleString("en-GB", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+      if (amount > 0) return `+${sym}${abs}`;
+      if (amount < 0) return `-${sym}${abs}`;
+      return `${sym}0.00`;
+    };
+
+    function recalc() {
+      const price = num(priceEl);
+      const cogs = num(cogsEl);
+      const pack = num(packEl);
+      const boost = num(boostEl);
+      const ship = num(shipEl);
+      const qty = Math.max(1, Math.round(num(qtyEl, 1)));
+      const ytd = num(ytdEl);
+
+      const gross = price * qty;
+      const totalCogs = cogs * qty;
+      const totalOther = (pack + boost + ship) * qty;
+      const totalCost = totalCogs + totalOther;
+      const net = gross - totalCost;
+      const perItem = net / qty;
+
+      const margin = gross > 0 ? (net / gross) * 100 : 0;
+      const roi = totalCost > 0 ? (net / totalCost) * 100 : null;
+
+      netEl.textContent = fmtSigned(net);
+      netEl.style.color = net >= 0 ? "var(--c-success)" : "var(--c-error)";
+
+      if (qty > 1) {
+        perItemEl.textContent = `${fmtSigned(perItem)} per item × ${qty} items`;
+        perItemEl.classList.remove("hidden");
+      } else {
+        perItemEl.classList.add("hidden");
+      }
+
+      marginEl.textContent = `${margin.toFixed(1)}%`;
+      roiEl.textContent = roi === null ? "—" : `${roi.toFixed(1)}%`;
+      grossEl.textContent = fmt(gross);
+      feeEl.textContent = `${fmt(0)} (0%)`;
+      totalCogsEl.textContent = totalCogs > 0 ? `-${fmt(totalCogs)}` : fmt(0);
+      totalOtherEl.textContent = totalOther > 0 ? `-${fmt(totalOther)}` : fmt(0);
+      totalCostEl.textContent = fmt(totalCost);
+
+      // UK HMRC £1,000 Trading Allowance meter
+      const addToGbp = currency === "GBP" ? gross : 0;
+      const projectedGbp = ytd + addToGbp;
+      const pct = Math.min(100, (projectedGbp / 1000) * 100);
+      const rawPct = (projectedGbp / 1000) * 100;
+
+      hmrcCurrNoteEl.classList.toggle("hidden", currency === "GBP");
+      hmrcTotalEl.textContent = `${fmt(projectedGbp, "£")} / £1,000`;
+      hmrcBarEl.style.width = `${pct.toFixed(1)}%`;
+
+      if (projectedGbp <= 1000) {
+        const remaining = 1000 - projectedGbp;
+        hmrcBadgeEl.textContent = `${rawPct.toFixed(1)}% used`;
+        hmrcBarEl.style.background = rawPct >= 80 ? "var(--c-warning)" : "var(--c-success)";
+        hmrcMsgEl.innerHTML = `You have <strong>${fmt(remaining, "£")}</strong> remaining within the £1,000 UK Trading Allowance for reselling stock this tax year.`;
+      } else {
+        const over = projectedGbp - 1000;
+        hmrcBadgeEl.textContent = "Above £1,000";
+        hmrcBarEl.style.background = "var(--c-primary)";
+        hmrcMsgEl.innerHTML = `Projected trading sales exceed the £1,000 Trading Allowance by <strong>${fmt(over, "£")}</strong>. Logging actual COGS, packaging, and postage reduces your taxable profit compared to the flat £1,000 allowance.`;
+      }
+    }
+
+    root.querySelectorAll(".v-curr-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currency = btn.getAttribute("data-curr") || "GBP";
+        symbol = btn.getAttribute("data-symbol") || "£";
+        root.querySelectorAll(".v-curr-btn").forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle("bg-primary", active);
+          b.classList.toggle("text-on-primary", active);
+          b.classList.toggle("font-[600]", active);
+          b.classList.toggle("text-fg-3", !active);
+          b.classList.toggle("font-[500]", !active);
+        });
+        root.querySelectorAll(".v-sym").forEach((s) => (s.textContent = symbol));
+        recalc();
+      });
+    });
+
+    const PRESETS = {
+      jacket: { price: "35.00", cogs: "10.00", pack: "0.85", boost: "0.00", ship: "0.00", qty: "1" },
+      haul: { price: "18.00", cogs: "5.50", pack: "0.65", boost: "0.00", ship: "0.00", qty: "5" },
+      boosted: { price: "65.00", cogs: "28.00", pack: "1.40", boost: "1.95", ship: "0.00", qty: "1" },
+    };
+
+    root.querySelectorAll(".v-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-preset");
+        const p = PRESETS[key];
+        if (!p) return;
+        priceEl.value = p.price;
+        cogsEl.value = p.cogs;
+        packEl.value = p.pack;
+        boostEl.value = p.boost;
+        shipEl.value = p.ship;
+        qtyEl.value = p.qty;
+        recalc();
+      });
+    });
+
+    [priceEl, cogsEl, packEl, boostEl, shipEl, qtyEl, ytdEl].forEach((el) => {
+      el.addEventListener("input", recalc);
+    });
+
+    recalc();
+  })();
+</script>

@@ -5,8 +5,8 @@ import RelatedGuidesSection from "../../components/RelatedGuidesSection.astro";
 import { getCollection } from "astro:content";
 import { appStoreUrl } from "../../lib/appLinks";
 
-const downloadHero = appStoreUrl("sideprofit", "kennicraft_product_sideprofit_en_hero", "global");
-const downloadFooter = appStoreUrl("sideprofit", "kennicraft_product_sideprofit_en_footer", "global");
+const downloadHero = appStoreUrl("sideprofit", "kc_sp_landing", "global");
+const downloadFooter = appStoreUrl("sideprofit", "kc_sp_landing", "global");
 
 const GUIDE_ORDER = [
   "best-profit-tracker-app-vinted-whatnot-resellers",
@@ -76,8 +76,8 @@ const workflows = [
 
 const comparisonRows = [
   {
-    criterion: "Setup time",
-    sideprofit: "5 seconds, no login",
+    criterion: "Setup time & login wall",
+    sideprofit: "5 seconds · No login required",
     spreadsheet: "Manual formulas & formatting",
     personal: "Fast, but mixes personal life",
     accounting: "Chart of accounts & bank links",
@@ -97,15 +97,22 @@ const comparisonRows = [
     accounting: "Heavy multi-step forms",
   },
   {
+    criterion: "Privacy, ads & tracking",
+    sideprofit: "Local-first · No ads · No IDFA",
+    spreadsheet: "Cloud-hosted by default",
+    personal: "Often ad-supported",
+    accounting: "Cloud-only account required",
+  },
+  {
     criterion: "21 live currencies + CSV export",
-    sideprofit: "Included",
+    sideprofit: "Included (21 live FX rates)",
     spreadsheet: "Manual FX lookup",
     personal: "Limited FX support",
     accounting: "Often locked to higher tiers",
   },
   {
     criterion: "Pricing",
-    sideprofit: "Free core · Pro $29.99/yr (7-day trial)",
+    sideprofit: "Free (1 project) · Pro $4.99/mo or $29.99/yr (7-day trial)",
     spreadsheet: "Free, high time cost",
     personal: "Free / Ads",
     accounting: "$180 – $420+/year",
@@ -183,14 +190,14 @@ const faqSchema = {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "SideProfit: Profit Tracker",
-      "operatingSystem": "iOS",
+      "operatingSystem": "iOS 18+",
       "applicationCategory": "FinanceApplication",
       "applicationSubCategory": "Business & Side Hustle Profit Tracking",
       "inLanguage": ["en", "zh-Hant", "ja", "ko"],
       "offers": [
         {
           "@type": "Offer",
-          "name": "Free Plan",
+          "name": "Free Plan (1 Project, Local-First, No Ads)",
           "price": "0",
           "priceCurrency": "USD"
         },
@@ -210,7 +217,7 @@ const faqSchema = {
       "downloadUrl": "https://apps.apple.com/app/id6775373808",
       "softwareVersion": "1.1.0",
       "author": { "@type": "Organization", "name": "Kennicraft", "url": "https://kennicraft.com/" },
-      "description": "Local-first iOS profit tracker for Vinted, Whatnot, and eBay resellers, wholesale orders, contractors, and side hustles. Calculates real net profit, profit margin %, ROI %, and break-even across 21 currencies."
+      "description": "Local-first iOS profit tracker with no login wall, no ads, and no IDFA tracking. Built for Vinted, Whatnot, Depop, eBay, and Mercari resellers, wholesale orders, contractors, and side hustles across 21 live currencies."
     }
     </script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
@@ -272,21 +279,113 @@ const faqSchema = {
               <span aria-hidden="true">&nearr;</span>
             </a>
             <a
-              href="#compare"
+              href="#tools"
               class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14.5px] font-[500] no-underline transition-colors hover:border-fg"
             >
-              vs. Excel &amp; QuickBooks
+              Free Profit Calculators
             </a>
           </div>
 
           <p class="mt-4 font-mono text-[12px] text-fg-4">
-            Free to start · No login required · 21 live currencies · 7-day Pro trial
+            Free (1 project) · No login · No ads / IDFA · 21 currencies · 7-day Pro trial
           </p>
         </div>
 
         <div class="lg:col-span-6">
           <ProfitPreviewCard lang="en" />
         </div>
+      </div>
+
+      <!-- Answer-First GEO Summary Block (~50 words) -->
+      <aside
+        aria-label="SideProfit quick summary"
+        class="mt-10 surface-card px-6 py-5 md:px-8 md:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
+      >
+        <div class="max-w-[78ch]">
+          <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary mb-1.5">
+            TL;DR · ABOUT SIDEPROFIT
+          </p>
+          <p class="text-[15px] md:text-[15.5px] text-fg-2 leading-[1.68]">
+            <strong>SideProfit: Profit Tracker</strong> is a local-first iOS profit &amp; loss app built for Vinted, Whatnot, Depop, eBay, and Mercari resellers, small-batch sellers, and freelancers—with <strong>no login wall, no ads, and no IDFA tracking</strong>. Supports <strong>21 live currencies</strong>. Free for 1 project; SideProfit Pro is <strong>$4.99/mo</strong> or <strong>$29.99/yr</strong> with a <strong>7-day free trial</strong>.
+          </p>
+        </div>
+        <div class="shrink-0 flex flex-wrap gap-2">
+          <a
+            href="/sideprofit/tools/vinted-profit-calculator/"
+            class="inline-flex items-center h-9 px-3.5 rounded-full bg-bg border border-line text-[13px] font-[500] text-fg no-underline hover:border-primary hover:text-primary transition-colors"
+          >
+            Vinted Calculator &rarr;
+          </a>
+          <a
+            href="/sideprofit/tools/whatnot-profit-calculator/"
+            class="inline-flex items-center h-9 px-3.5 rounded-full bg-bg border border-line text-[13px] font-[500] text-fg no-underline hover:border-primary hover:text-primary transition-colors"
+          >
+            Whatnot Calculator &rarr;
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Free Interactive Reseller Calculators -->
+  <section id="tools" class="py-12 md:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[660px] mb-8">
+        <p class="font-mono text-[12px] text-primary mb-2">FREE WEB TOOLS · INSTANT CALCULATION</p>
+        <h2 class="text-[28px] md:text-[36px] font-bold text-fg leading-[1.15]">Free Profit &amp; Fee Calculators for Resellers</h2>
+        <p class="mt-2 text-[15.5px] text-fg-3 leading-[1.65]">
+          No sign-up, zero clutter. Run real numbers for Vinted, Whatnot, and UK HMRC thresholds straight in your browser.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <a
+          href="/sideprofit/tools/vinted-profit-calculator/"
+          class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-5 no-underline"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                GBP · EUR · USD + UK HMRC £1,000 Bar
+              </span>
+              <span class="font-mono text-[11.5px] text-fg-4">Free Tool</span>
+            </div>
+            <h3 class="mt-4 text-[22px] font-bold text-fg leading-[1.25] group-hover:text-primary transition-colors">
+              Vinted Profit &amp; HMRC Allowance Calculator
+            </h3>
+            <p class="mt-2 text-[15px] text-fg-3 leading-[1.68]">
+              Enter selling price, stock cost (COGS), packaging, and boosts to get instant net profit, profit margin %, ROI %, and your live distance to the UK HMRC £1,000 Trading Allowance.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-[14.5px] font-[500] text-primary">
+            <span>Open Vinted Calculator</span>
+            <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </a>
+
+        <a
+          href="/sideprofit/tools/whatnot-profit-calculator/"
+          class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-5 no-underline"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                8% + 2.9% + £0.30/$0.30 · Single &amp; Live Show
+              </span>
+              <span class="font-mono text-[11.5px] text-fg-4">Free Tool</span>
+            </div>
+            <h3 class="mt-4 text-[22px] font-bold text-fg leading-[1.25] group-hover:text-primary transition-colors">
+              Whatnot Fee &amp; Live Show Profit Calculator
+            </h3>
+            <p class="mt-2 text-[15px] text-fg-3 leading-[1.68]">
+              Built-in Whatnot 8% commission plus 2.9% + £0.30/$0.30 processing fee on GBP or USD orders. Switch between single flips and full live-show batches to calculate net profit, margin %, ROI %, and break-even units.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-[14.5px] font-[500] text-primary">
+            <span>Open Whatnot Calculator</span>
+            <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </a>
       </div>
     </div>
   </section>
@@ -464,11 +563,11 @@ const faqSchema = {
           <a href="/privacy/sideprofit/" class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors">
             Privacy Policy
           </a>
+          <a href="/contact/" class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors">
+            Support &amp; Contact
+          </a>
           <a href="/sideprofit/zh/" class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors">
             繁體中文版
-          </a>
-          <a href="mailto:support@kennicraft.com?subject=%5BSideProfit%5D%20Support" class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors">
-            Contact Support
           </a>
         </div>
       </div>

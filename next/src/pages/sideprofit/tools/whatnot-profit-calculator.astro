@@ -1,0 +1,694 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { appStoreUrl } from "../../../lib/appLinks";
+
+const downloadCalc = appStoreUrl("sideprofit", "kc_sp_calc_whatnot", "global");
+
+const faqs = [
+  {
+    q: "What are Whatnot seller fees in the UK and US?",
+    a: "For most categories (vintage clothing, streetwear, collectibles, sneakers, toys), Whatnot charges an 8% seller commission on the item sale price plus a 2.9% + £0.30 (UK) / $0.30 (US) payment processing fee calculated on the total order amount (including buyer shipping and any applicable sales tax). Select categories like Coins & Money have a lower 4% commission, which you can toggle above.",
+  },
+  {
+    q: "Why does buyer shipping affect Whatnot’s payment processing fee?",
+    a: "Even though the buyer pays for the shipping label, payment processors charge 2.9% + £0.30/$0.30 on the full checkout total (item price + buyer shipping + tax). On lower-priced £10–£15 live auction flips, that extra 2.9% on shipping plus the £0.30 fixed fee can push your effective fee rate from 10.9% up to 14%–16%.",
+  },
+  {
+    q: "How do break-even units work for a Whatnot live show?",
+    a: "In Live Show Batch mode, this calculator divides your total upfront capital (stock bale cost + show fixed costs like giveaways or boosts) by the net cash kept per sold item (sale price minus Whatnot fees and packaging). That tells you the exact number of items you must sell during your stream before every additional sale becomes pure profit.",
+  },
+  {
+    q: "Should I include giveaway shipping in my Whatnot show costs?",
+    a: "Yes. Sellers pay shipping for buyer giveaways on Whatnot, plus the cost of the giveaway item itself. Enter total giveaway item costs, giveaway shipping, and stream boosts in the Show Fixed Costs field so your net profit and break-even count stay realistic.",
+  },
+  {
+    q: "What is the fastest way to track Whatnot profit across multiple live shows on iPhone?",
+    a: "SideProfit: Profit Tracker (iOS) lets Whatnot sellers log wholesale bales with Qty × Unit Price, record stream payouts, parcel bags, and thermal labels with 1-tap duplicate, attach receipt photos, and view real-time profit margin %, ROI %, and break-even progress—free to start with no login wall, no ads, and 21 live currencies.",
+  },
+];
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Whatnot Fee & Live Show Profit Calculator (GBP / USD)",
+  url: "https://kennicraft.com/sideprofit/tools/whatnot-profit-calculator/",
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+  author: { "@type": "Organization", name: "Kennicraft", url: "https://kennicraft.com/" },
+  description:
+    "Free Whatnot fee and profit calculator for UK (GBP) and US (USD) sellers. Includes Whatnot 8% commission + 2.9% + £0.30/$0.30 processing fee, single sale and full live-show batch mode, margin %, ROI %, and break-even units.",
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Kennicraft", item: "https://kennicraft.com/" },
+    { "@type": "ListItem", position: 2, name: "SideProfit", item: "https://kennicraft.com/sideprofit/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Whatnot Profit Calculator",
+      item: "https://kennicraft.com/sideprofit/tools/whatnot-profit-calculator/",
+    },
+  ],
+};
+---
+
+<Base
+  title="Whatnot Fee & Profit Calculator (UK GBP / US USD) — Single & Live Show Batch｜SideProfit"
+  description="Free Whatnot seller fee & profit calculator with built-in 8% commission + 2.9% + £0.30/$0.30 processing fee. Calculate single-item flips or full live-show net profit, margin %, ROI %, and break-even units."
+  theme="sideprofit"
+  current="apps"
+  lang="en"
+  backHref="/sideprofit/"
+  backLabel="SideProfit"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href="https://kennicraft.com/sideprofit/tools/whatnot-profit-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Whatnot Fee & Live Show Profit Calculator (GBP / USD)" />
+    <meta property="og:description" content="Calculate real Whatnot seller net profit after 8% commission, 2.9% + £0.30/$0.30 processing fee, COGS, packaging, and giveaways—for single sales or entire live shows." />
+    <meta property="og:url" content="https://kennicraft.com/sideprofit/tools/whatnot-profit-calculator/" />
+    <meta property="og:site_name" content="Kennicraft" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content="https://kennicraft.com/assets/sideprofit/icon-160.png" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <!-- Header -->
+  <section class="pt-24 md:pt-28 pb-8 md:pb-10">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[800px]">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+            Free Reseller Tool · 8% + 2.9% + £0.30/$0.30
+          </span>
+          <span class="font-mono text-[12px] text-fg-4">GBP £ · USD $ · Single &amp; Live Show</span>
+        </div>
+
+        <h1 class="text-[34px] sm:text-[44px] md:text-[50px] font-bold text-fg leading-[1.08] tracking-display-xl">
+          Whatnot Fee &amp; Live Show Profit Calculator
+        </h1>
+        <p class="mt-4 text-[16px] md:text-[17px] leading-[1.7] text-fg-3">
+          Built with Whatnot’s standard <strong>8% commission</strong> plus <strong>2.9% + £0.30/$0.30</strong> processing fee (calculated on total order including buyer shipping). Model a single auction flip or an entire live-show bale to see <strong>real net profit, margin %, ROI %, and break-even units</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Calculator -->
+  <section class="pb-12 md:pb-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" data-whatnot-calc>
+        <!-- Left: Inputs -->
+        <div class="lg:col-span-6 surface-card p-6 md:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-line">
+            <!-- Mode Switch -->
+            <div class="inline-flex p-1 rounded-full bg-bg border border-line" role="tablist" aria-label="Calculation mode">
+              <button type="button" role="tab" data-mode="single" aria-selected="true" class="w-mode-btn px-3.5 py-1 rounded-full text-[12.5px] font-[600] bg-primary text-on-primary cursor-pointer transition-colors">Single Sale</button>
+              <button type="button" role="tab" data-mode="batch" aria-selected="false" class="w-mode-btn px-3.5 py-1 rounded-full text-[12.5px] font-[500] text-fg-3 cursor-pointer transition-colors hover:text-fg">Live Show Batch</button>
+            </div>
+
+            <!-- Currency Switch -->
+            <div class="inline-flex p-1 rounded-full bg-bg border border-line" role="group" aria-label="Select currency">
+              <button type="button" data-curr="GBP" data-symbol="£" aria-pressed="true" class="w-curr-btn px-3 py-1 rounded-full text-[12.5px] font-mono font-[600] bg-primary text-on-primary cursor-pointer transition-colors">GBP £</button>
+              <button type="button" data-curr="USD" data-symbol="$" aria-pressed="false" class="w-curr-btn px-3 py-1 rounded-full text-[12.5px] font-mono font-[500] text-fg-3 cursor-pointer transition-colors hover:text-fg">USD $</button>
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[11.5px] text-fg-4 mr-1">Presets:</span>
+            <button type="button" data-preset="single-vintage" class="w-preset px-3 py-1 rounded-full bg-bg border border-line text-[12.5px] text-fg-2 hover:border-primary hover:text-primary cursor-pointer transition-colors">£25 Vintage Flip</button>
+            <button type="button" data-preset="live-bale" class="w-preset px-3 py-1 rounded-full bg-bg border border-line text-[12.5px] text-fg-2 hover:border-primary hover:text-primary cursor-pointer transition-colors">30-Item Live Show</button>
+            <button type="button" data-preset="coins" class="w-preset px-3 py-1 rounded-full bg-bg border border-line text-[12.5px] text-fg-2 hover:border-primary hover:text-primary cursor-pointer transition-colors">4% Coins Category</button>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span id="w-price-label" class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Sale Price</span>
+              <div class="relative">
+                <span class="w-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">£</span>
+                <input id="w-price" type="number" inputmode="decimal" min="0" step="0.5" value="25.00" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+            </label>
+
+            <label class="block">
+              <span id="w-cogs-label" class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Item Cost / COGS</span>
+              <div class="relative">
+                <span class="w-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">£</span>
+                <input id="w-cogs" type="number" inputmode="decimal" min="0" step="0.5" value="8.00" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+            </label>
+
+            <!-- Batch-only items count -->
+            <label id="w-qty-wrap" class="block hidden">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Items Sold in Show</span>
+              <input id="w-qty" type="number" inputmode="numeric" min="1" step="1" value="30" class="w-full h-11 px-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              <span id="w-qty-hint" class="block mt-1 text-[12px] text-fg-4">Total stock cost: £240.00</span>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Buyer Shipping Paid (per order)</span>
+              <div class="relative">
+                <span class="w-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">£</span>
+                <input id="w-bship" type="number" inputmode="decimal" min="0" step="0.5" value="3.50" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+              <span class="block mt-1 text-[12px] text-fg-4">Included in 2.9% processing base</span>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Packaging &amp; Supplies (per item)</span>
+              <div class="relative">
+                <span class="w-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">£</span>
+                <input id="w-pack" type="number" inputmode="decimal" min="0" step="0.1" value="0.60" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+              <span class="block mt-1 text-[12px] text-fg-4">Poly mailers, sleeves, thermal labels</span>
+            </label>
+
+            <label id="w-fixed-wrap" class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Giveaways / Show Fixed Costs</span>
+              <div class="relative">
+                <span class="w-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">£</span>
+                <input id="w-fixed" type="number" inputmode="decimal" min="0" step="1" value="0.00" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+              <span class="block mt-1 text-[12px] text-fg-4">Giveaway items + giveaway postage + boosts</span>
+            </label>
+          </div>
+
+          <!-- Fee Rate Settings -->
+          <div class="mt-6 pt-5 border-t border-line">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-[13.5px] font-[600] text-fg-2">Whatnot Fee Rates</span>
+              <div class="flex gap-1.5">
+                <button type="button" data-comm="8" class="w-comm-chip px-2.5 py-0.5 rounded-full text-[11.5px] font-mono bg-primary-tint text-primary cursor-pointer border border-transparent">8% Standard</button>
+                <button type="button" data-comm="4" class="w-comm-chip px-2.5 py-0.5 rounded-full text-[11.5px] font-mono bg-bg text-fg-3 border border-line cursor-pointer hover:text-fg">4% Coins</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <label class="block">
+                <span class="block text-[11.5px] text-fg-4 mb-1">Commission %</span>
+                <input id="w-comm" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="8" class="w-full h-10 px-3 rounded-[10px] bg-bg border border-line text-fg font-mono text-[14px] focus:outline-none focus:border-primary" />
+              </label>
+              <label class="block">
+                <span class="block text-[11.5px] text-fg-4 mb-1">Processing %</span>
+                <input id="w-proc" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="2.9" class="w-full h-10 px-3 rounded-[10px] bg-bg border border-line text-fg font-mono text-[14px] focus:outline-none focus:border-primary" />
+              </label>
+              <label class="block">
+                <span class="block text-[11.5px] text-fg-4 mb-1">Fixed (<span class="w-sym">£</span>)</span>
+                <input id="w-fixed-fee" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="0.30" class="w-full h-10 px-3 rounded-[10px] bg-bg border border-line text-fg font-mono text-[14px] focus:outline-none focus:border-primary" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Results + Break-Even Card -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Primary Results -->
+          <div class="surface-card p-6 md:p-7">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p id="w-net-label" class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-fg-4">Real Net Profit</p>
+                <p id="w-net" class="mt-1 font-mono text-[38px] sm:text-[44px] font-bold leading-none tracking-tight" style="color: var(--c-success);">+£13.27</p>
+                <p id="w-per-item" class="mt-1.5 font-mono text-[12.5px] text-fg-4 hidden"></p>
+              </div>
+              <div class="text-right">
+                <span id="w-eff-fee" class="inline-block font-mono text-[11.5px] px-2.5 py-1 rounded-full bg-primary-tint text-primary">
+                  12.5% eff. fee
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-3 gap-3">
+              <div class="rounded-[16px] bg-bg border border-line p-3.5 sm:p-4">
+                <p class="text-[11.5px] text-fg-4">Profit Margin</p>
+                <p id="w-margin" class="mt-1 font-mono text-[20px] sm:text-[22px] font-bold text-fg">53.1%</p>
+              </div>
+              <div class="rounded-[16px] bg-bg border border-line p-3.5 sm:p-4">
+                <p class="text-[11.5px] text-fg-4">Cash ROI</p>
+                <p id="w-roi" class="mt-1 font-mono text-[20px] sm:text-[22px] font-bold text-primary">154.3%</p>
+              </div>
+              <div class="rounded-[16px] bg-bg border border-line p-3.5 sm:p-4">
+                <p id="w-be-metric-label" class="text-[11.5px] text-fg-4">Min. Sale Price</p>
+                <p id="w-be-metric-val" class="mt-1 font-mono text-[20px] sm:text-[22px] font-bold text-fg">£10.10</p>
+              </div>
+            </div>
+
+            <!-- Detailed Breakdown -->
+            <dl class="mt-5 pt-4 border-t border-line space-y-2.5 text-[14px]">
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-fg-3">Gross Item Sales</dt>
+                <dd id="w-gross" class="font-mono font-[600] text-fg">£25.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-fg-3">Whatnot Commission (<span id="w-comm-disp">8</span>%)</dt>
+                <dd id="w-comm-fee" class="font-mono text-fg-2">-£2.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-fg-3">Payment Processing (2.9% + fixed)</dt>
+                <dd id="w-proc-fee" class="font-mono text-fg-2">-£1.13</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-fg-3">Total Whatnot Fees</dt>
+                <dd id="w-total-fees" class="font-mono font-[600] text-primary">-£3.13</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-2 border-t border-line/60">
+                <dt class="text-fg-3">Stock Cost (COGS)</dt>
+                <dd id="w-total-cogs" class="font-mono text-fg-2">-£8.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-fg-3">Packaging &amp; Show Fixed Costs</dt>
+                <dd id="w-total-other" class="font-mono text-fg-2">-£0.60</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-line">
+                <dt class="font-[600] text-fg">Estimated Payout (Before COGS)</dt>
+                <dd id="w-payout" class="font-mono font-[700] text-fg">£21.87</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Break-Even Visualizer -->
+          <div class="surface-card p-6 md:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-[18px] font-bold text-fg">Break-Even Checkpoint</h2>
+              <span id="w-be-badge" class="font-mono text-[11.5px] px-2.5 py-0.5 rounded-full bg-bg border border-line text-fg-2">Profitable</span>
+            </div>
+
+            <div class="mt-4">
+              <div class="flex items-baseline justify-between gap-2 text-[13px] mb-2">
+                <span id="w-be-sub" class="text-fg-3">Margin buffer above break-even price</span>
+                <span id="w-be-ratio" class="font-mono font-[700] text-fg">£13.27 buffer</span>
+              </div>
+              <div class="h-3 w-full rounded-full bg-bg border border-line overflow-hidden">
+                <div id="w-be-bar" class="h-full rounded-full transition-all duration-300" style="width: 60%; background: linear-gradient(90deg, var(--c-success), var(--c-primary));"></div>
+              </div>
+            </div>
+
+            <p id="w-be-msg" class="mt-3.5 text-[13.5px] text-fg-3 leading-[1.65]">
+              At your current costs, selling below <strong>£10.10</strong> results in a net loss after Whatnot fees and packaging.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conversion CTA Below Results -->
+      <aside class="mt-8 surface-card p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="flex items-start gap-4 max-w-[680px]">
+          <img src="/assets/sideprofit/icon-160.png" alt="SideProfit App icon" width="56" height="56" class="w-14 h-14 rounded-[15px] border border-line shrink-0" />
+          <div>
+            <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-2">
+              SIDEPROFIT FOR iOS · BUILT FOR LIVE SELLERS
+            </span>
+            <h2 class="text-[21px] md:text-[24px] font-bold text-fg leading-[1.25]">
+              Track every Whatnot show’s real profit &amp; break-even on iPhone
+            </h2>
+            <p class="mt-1.5 text-[14.5px] text-fg-3 leading-[1.65]">
+              Log wholesale bales with <strong>Qty × Unit Price</strong>, duplicate repeat parcel supplies in 1 tap, watch your live break-even progress bar, and export CSV ledgers for tax season—<strong>free to start, no login, no ads, no IDFA</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href={downloadCalc}
+            class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline hover:opacity-90 transition-opacity"
+          >
+            <span>Download SideProfit Free</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a
+            href="/sideprofit/tools/vinted-profit-calculator/"
+            class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors"
+          >
+            Vinted Calculator &rarr;
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Formula Reference -->
+  <section class="py-10 md:py-14 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="mb-7">
+        <p class="font-mono text-[12px] text-primary mb-2">EXACT FORMULA</p>
+        <h2 class="text-[26px] md:text-[32px] font-bold text-fg leading-[1.15]">How Whatnot Seller Fees Are Calculated</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="surface-card p-6">
+          <p class="font-mono text-[12px] text-primary mb-2">01 · COMMISSION</p>
+          <p class="font-mono text-[14px] text-fg font-[600]">Item Sale Price × 8%</p>
+          <p class="mt-2.5 text-[14px] text-fg-3 leading-[1.65]">Standard rate for clothing, collectibles, cards, and streetwear (4% on Coins &amp; Money).</p>
+        </div>
+        <div class="surface-card p-6">
+          <p class="font-mono text-[12px] text-primary mb-2">02 · PAYMENT PROCESSING</p>
+          <p class="font-mono text-[14px] text-fg font-[600]">(Sale Price + Buyer Shipping) × 2.9% + £0.30/$0.30</p>
+          <p class="mt-2.5 text-[14px] text-fg-3 leading-[1.65]">Charged per order on the full buyer checkout total—why £1–£5 starts shrink margins fast.</p>
+        </div>
+        <div class="surface-card p-6">
+          <p class="font-mono text-[12px] text-primary mb-2">03 · BREAK-EVEN UNITS</p>
+          <p class="font-mono text-[14px] text-fg font-[600]">(Total Stock + Show Fixed Costs) ÷ Net Cash Per Item</p>
+          <p class="mt-2.5 text-[14px] text-fg-3 leading-[1.65]">Know the exact number of items to sell on stream before your bale turns pure profit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-12 md:py-16 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="mb-7">
+        <h2 class="text-[28px] md:text-[34px] font-bold text-fg leading-[1.15]">Whatnot Seller Fee &amp; Profit FAQ</h2>
+        <p class="mt-2 text-[15px] text-fg-3">Everything live sellers ask about commissions, shipping fee impact, giveaways, and tracking profit.</p>
+      </div>
+
+      <div class="studio-faq divide-y divide-line border-y border-line">
+        {faqs.map((item) => (
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[17px] font-bold text-fg leading-[1.4]">
+              <span>{item.q}</span>
+              <span aria-hidden="true" class="faq-plus shrink-0 font-mono text-[20px] font-[400] text-fg-4 transition-transform duration-200">+</span>
+            </summary>
+            <p class="mt-3 pr-8 text-[15px] text-fg-3 leading-[1.7] max-w-[70ch]">{item.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4 text-[14px] text-fg-3">
+        <a href="/sideprofit/" class="text-primary no-underline hover:underline underline-offset-4">&larr; SideProfit Overview</a>
+        <span class="text-fg-5">·</span>
+        <a href="/sideprofit/tools/vinted-profit-calculator/" class="text-primary no-underline hover:underline underline-offset-4">Vinted Profit Calculator</a>
+        <span class="text-fg-5">·</span>
+        <a href="/guide/best-profit-tracker-app-vinted-whatnot-resellers/" class="text-primary no-underline hover:underline underline-offset-4">Vinted &amp; Whatnot Reseller Guide</a>
+        <span class="text-fg-5">·</span>
+        <a href="/privacy/sideprofit/" class="text-primary no-underline hover:underline underline-offset-4">Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector("[data-whatnot-calc]");
+    if (!root) return;
+
+    let mode = "single";
+    let symbol = "£";
+
+    const priceLabel = document.getElementById("w-price-label");
+    const cogsLabel = document.getElementById("w-cogs-label");
+    const qtyWrap = document.getElementById("w-qty-wrap");
+    const qtyHint = document.getElementById("w-qty-hint");
+
+    const priceEl = document.getElementById("w-price");
+    const cogsEl = document.getElementById("w-cogs");
+    const qtyEl = document.getElementById("w-qty");
+    const bshipEl = document.getElementById("w-bship");
+    const packEl = document.getElementById("w-pack");
+    const fixedEl = document.getElementById("w-fixed");
+    const commEl = document.getElementById("w-comm");
+    const procEl = document.getElementById("w-proc");
+    const fixedFeeEl = document.getElementById("w-fixed-fee");
+
+    const netLabel = document.getElementById("w-net-label");
+    const netEl = document.getElementById("w-net");
+    const perItemEl = document.getElementById("w-per-item");
+    const effFeeEl = document.getElementById("w-eff-fee");
+    const marginEl = document.getElementById("w-margin");
+    const roiEl = document.getElementById("w-roi");
+    const beMetricLabel = document.getElementById("w-be-metric-label");
+    const beMetricVal = document.getElementById("w-be-metric-val");
+
+    const grossEl = document.getElementById("w-gross");
+    const commDispEl = document.getElementById("w-comm-disp");
+    const commFeeEl = document.getElementById("w-comm-fee");
+    const procFeeEl = document.getElementById("w-proc-fee");
+    const totalFeesEl = document.getElementById("w-total-fees");
+    const totalCogsEl = document.getElementById("w-total-cogs");
+    const totalOtherEl = document.getElementById("w-total-other");
+    const payoutEl = document.getElementById("w-payout");
+
+    const beBadgeEl = document.getElementById("w-be-badge");
+    const beSubEl = document.getElementById("w-be-sub");
+    const beRatioEl = document.getElementById("w-be-ratio");
+    const beBarEl = document.getElementById("w-be-bar");
+    const beMsgEl = document.getElementById("w-be-msg");
+
+    const num = (el, fallback = 0) => {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    };
+
+    const fmt = (amount) => {
+      const abs = Math.abs(amount).toLocaleString("en-GB", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+      return `${amount < 0 ? "-" : ""}${symbol}${abs}`;
+    };
+
+    const fmtSigned = (amount) => {
+      const abs = Math.abs(amount).toLocaleString("en-GB", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+      if (amount > 0) return `+${symbol}${abs}`;
+      if (amount < 0) return `-${symbol}${abs}`;
+      return `${symbol}0.00`;
+    };
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const isBatch = mode === "batch";
+      qtyWrap.classList.toggle("hidden", !isBatch);
+      priceLabel.textContent = isBatch ? "Avg. Sale Price (per item)" : "Sale Price";
+      cogsLabel.textContent = isBatch ? "Avg. Item Cost / COGS" : "Item Cost / COGS";
+      netLabel.textContent = isBatch ? "Live Show Net Profit" : "Real Net Profit";
+
+      root.querySelectorAll(".w-mode-btn").forEach((b) => {
+        const active = b.getAttribute("data-mode") === mode;
+        b.setAttribute("aria-selected", String(active));
+        b.classList.toggle("bg-primary", active);
+        b.classList.toggle("text-on-primary", active);
+        b.classList.toggle("font-[600]", active);
+        b.classList.toggle("text-fg-3", !active);
+        b.classList.toggle("font-[500]", !active);
+      });
+
+      recalc();
+    }
+
+    function recalc() {
+      const price = num(priceEl);
+      const cogs = num(cogsEl);
+      const qty = mode === "batch" ? Math.max(1, Math.round(num(qtyEl, 1))) : 1;
+      const bship = num(bshipEl);
+      const pack = num(packEl);
+      const fixed = num(fixedEl);
+      const commRate = num(commEl) / 100;
+      const procRate = num(procEl) / 100;
+      const fixedFee = num(fixedFeeEl);
+
+      const unitCommFee = price * commRate;
+      const unitProcFee = (price + bship) * procRate + fixedFee;
+      const unitTotalFee = unitCommFee + unitProcFee;
+
+      const gross = price * qty;
+      const totalCommFee = unitCommFee * qty;
+      const totalProcFee = unitProcFee * qty;
+      const totalFees = unitTotalFee * qty;
+      const totalCogs = cogs * qty;
+      const totalPack = pack * qty;
+      const totalOther = totalPack + fixed;
+      const outOfPocket = totalCogs + totalOther;
+      const payout = gross - totalFees;
+      const net = payout - outOfPocket;
+
+      const margin = gross > 0 ? (net / gross) * 100 : 0;
+      const roi = outOfPocket > 0 ? (net / outOfPocket) * 100 : null;
+      const effFeeRate = gross > 0 ? (totalFees / gross) * 100 : 0;
+
+      qtyHint.textContent = `Total stock cost: ${fmt(totalCogs)}`;
+
+      netEl.textContent = fmtSigned(net);
+      netEl.style.color = net >= 0 ? "var(--c-success)" : "var(--c-error)";
+      effFeeEl.textContent = `${effFeeRate.toFixed(1)}% eff. fee`;
+      marginEl.textContent = `${margin.toFixed(1)}%`;
+      roiEl.textContent = roi === null ? "—" : `${roi.toFixed(1)}%`;
+
+      grossEl.textContent = fmt(gross);
+      commDispEl.textContent = (commRate * 100).toFixed(commRate * 100 % 1 === 0 ? 0 : 1);
+      commFeeEl.textContent = `-${fmt(totalCommFee)}`;
+      procFeeEl.textContent = `-${fmt(totalProcFee)}`;
+      totalFeesEl.textContent = `-${fmt(totalFees)}`;
+      totalCogsEl.textContent = totalCogs > 0 ? `-${fmt(totalCogs)}` : fmt(0);
+      totalOtherEl.textContent = totalOther > 0 ? `-${fmt(totalOther)}` : fmt(0);
+      payoutEl.textContent = fmt(payout);
+
+      // Minimum break-even sale price per item (covers COGS + pack + fixed/qty + fees)
+      const denom = 1 - commRate - procRate;
+      const minSalePrice =
+        denom > 0
+          ? (cogs + pack + fixed / qty + bship * procRate + fixedFee) / denom
+          : 0;
+
+      if (mode === "batch") {
+        const netPerItem = net / qty;
+        perItemEl.textContent = `${fmtSigned(netPerItem)} net / item · ${qty} items sold`;
+        perItemEl.classList.remove("hidden");
+
+        // Break-even units = ceil((Total COGS + Fixed Costs) / (Sale Price - Unit Fee - Pack))
+        const unitContribution = price - unitTotalFee - pack;
+        const upfrontToRecover = totalCogs + fixed;
+        beMetricLabel.textContent = "Break-Even Units";
+
+        if (unitContribution <= 0) {
+          beMetricVal.textContent = "N/A";
+          beBadgeEl.textContent = "Loss per item";
+          beSubEl.textContent = "Unit price doesn’t cover fees + packaging";
+          beRatioEl.textContent = `${fmtSigned(unitContribution)} / item`;
+          beBarEl.style.width = "0%";
+          beBarEl.style.background = "var(--c-error)";
+          beMsgEl.innerHTML = `Raise average sale price above <strong>${fmt(minSalePrice)}</strong> to cover Whatnot fees, packaging, and stock cost.`;
+        } else {
+          const beUnits = Math.ceil(upfrontToRecover / unitContribution);
+          beMetricVal.textContent = `${beUnits} items`;
+          if (qty >= beUnits) {
+            const pureProfitUnits = qty - beUnits;
+            const clearedPct = Math.min(100, (beUnits / qty) * 100);
+            beBadgeEl.textContent = "Break-even cleared ✓";
+            beSubEl.textContent = `Break-even hit at item #${beUnits} of ${qty}`;
+            beRatioEl.textContent = `${pureProfitUnits} pure-profit items`;
+            beBarEl.style.width = `${Math.max(15, 100 - clearedPct).toFixed(1)}%`;
+            beBarEl.style.background = "linear-gradient(90deg, var(--c-success), var(--c-primary))";
+            beMsgEl.innerHTML = `Your first <strong>${beUnits} items</strong> pay back all ${fmt(upfrontToRecover)} in stock &amp; show costs. The remaining <strong>${pureProfitUnits} items</strong> generate <strong>${fmtSigned(net)}</strong> in net profit.`;
+          } else {
+            const shortfall = beUnits - qty;
+            const progressPct = Math.min(100, (qty / beUnits) * 100);
+            beBadgeEl.textContent = `${shortfall} short`;
+            beSubEl.textContent = `${qty} of ${beUnits} items needed to break even`;
+            beRatioEl.textContent = `${progressPct.toFixed(0)}% recovered`;
+            beBarEl.style.width = `${progressPct.toFixed(1)}%`;
+            beBarEl.style.background = "var(--c-warning)";
+            beMsgEl.innerHTML = `Sell <strong>${shortfall} more items</strong> at ${fmt(price)} (or raise avg. price to <strong>${fmt(minSalePrice)}</strong>) to break even on this live show.`;
+          }
+        }
+      } else {
+        perItemEl.classList.add("hidden");
+        beMetricLabel.textContent = "Min. Sale Price";
+        beMetricVal.textContent = fmt(minSalePrice);
+
+        if (net >= 0) {
+          const pctAbove = price > 0 ? Math.min(100, ((price - minSalePrice) / price) * 100) : 0;
+          beBadgeEl.textContent = "Profitable ✓";
+          beSubEl.textContent = "Buffer above break-even price";
+          beRatioEl.textContent = `${fmtSigned(price - minSalePrice)} above floor`;
+          beBarEl.style.width = `${Math.max(10, pctAbove).toFixed(1)}%`;
+          beBarEl.style.background = "linear-gradient(90deg, var(--c-success), var(--c-primary))";
+          beMsgEl.innerHTML = `At your current costs, your break-even floor is <strong>${fmt(minSalePrice)}</strong>. Any auction hammer price above that earns net profit after Whatnot fees.`;
+        } else {
+          beBadgeEl.textContent = "Below floor";
+          beSubEl.textContent = "Shortfall to break-even price";
+          beRatioEl.textContent = `Need +${fmt(minSalePrice - price)}`;
+          beBarEl.style.width = "100%";
+          beBarEl.style.background = "var(--c-error)";
+          beMsgEl.innerHTML = `This price loses <strong>${fmt(Math.abs(net))}</strong> after Whatnot’s 8% + 2.9% + fixed fee. Start bidding at or above <strong>${fmt(minSalePrice)}</strong> to break even.`;
+        }
+      }
+    }
+
+    root.querySelectorAll(".w-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("data-mode") || "single";
+        if (next === "batch" && num(fixedEl) === 0) fixedEl.value = "15.00";
+        if (next === "single" && num(fixedEl) === 15) fixedEl.value = "0.00";
+        setMode(next);
+      });
+    });
+
+    root.querySelectorAll(".w-curr-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        symbol = btn.getAttribute("data-symbol") || "£";
+        root.querySelectorAll(".w-curr-btn").forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle("bg-primary", active);
+          b.classList.toggle("text-on-primary", active);
+          b.classList.toggle("font-[600]", active);
+          b.classList.toggle("text-fg-3", !active);
+          b.classList.toggle("font-[500]", !active);
+        });
+        root.querySelectorAll(".w-sym").forEach((s) => (s.textContent = symbol));
+        recalc();
+      });
+    });
+
+    root.querySelectorAll(".w-comm-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        commEl.value = chip.getAttribute("data-comm") || "8";
+        root.querySelectorAll(".w-comm-chip").forEach((c) => {
+          const active = c === chip;
+          c.classList.toggle("bg-primary-tint", active);
+          c.classList.toggle("text-primary", active);
+          c.classList.toggle("border-transparent", active);
+          c.classList.toggle("bg-bg", !active);
+          c.classList.toggle("text-fg-3", !active);
+          c.classList.toggle("border-line", !active);
+        });
+        recalc();
+      });
+    });
+
+    root.querySelectorAll(".w-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-preset");
+        if (key === "single-vintage") {
+          priceEl.value = "25.00";
+          cogsEl.value = "8.00";
+          bshipEl.value = "3.50";
+          packEl.value = "0.60";
+          fixedEl.value = "0.00";
+          commEl.value = "8";
+          setMode("single");
+        } else if (key === "live-bale") {
+          priceEl.value = "22.00";
+          cogsEl.value = "7.50";
+          qtyEl.value = "30";
+          bshipEl.value = "3.50";
+          packEl.value = "0.60";
+          fixedEl.value = "20.00";
+          commEl.value = "8";
+          setMode("batch");
+        } else if (key === "coins") {
+          priceEl.value = "45.00";
+          cogsEl.value = "32.00";
+          bshipEl.value = "4.00";
+          packEl.value = "0.50";
+          fixedEl.value = "0.00";
+          commEl.value = "4";
+          setMode("single");
+        }
+      });
+    });
+
+    [priceEl, cogsEl, qtyEl, bshipEl, packEl, fixedEl, commEl, procEl, fixedFeeEl].forEach((el) => {
+      el.addEventListener("input", recalc);
+    });
+
+    recalc();
+  })();
+</script>
