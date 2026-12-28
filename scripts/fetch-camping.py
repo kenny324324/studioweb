@@ -116,6 +116,21 @@ def parse_coord(lat_raw: str, lng_raw: str) -> tuple[float, float] | None:
     return None
 
 
+def fix_mojibake(text: str) -> str:
+    """修正政府 CSV 常見 UTF-8 被誤當 Latin-1 存檔產生的引號亂碼（如 Oâ€™GLAMPING → O'GLAMPING）。"""
+    return (
+        text.replace("â\x80\x99", "'")
+        .replace("â\x80\x98", "'")
+        .replace("â\x80\x9c", '"')
+        .replace("â\x80\x9d", '"')
+        .replace("â€™", "'")
+        .replace("â€˜", "'")
+        .replace("â€œ", '"')
+        .replace("â€“", "-")
+        .replace("â€”", "—")
+    )
+
+
 def normalize_campsites(rows: list[dict[str, str]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     camps: list[dict[str, Any]] = []
     county_total: Counter[str] = Counter()
@@ -125,7 +140,7 @@ def normalize_campsites(rows: list[dict[str, str]]) -> tuple[list[dict[str, Any]
     geocoded_count = 0
 
     for idx, row in enumerate(rows, start=1):
-        name = (row.get("露營場名稱") or "").strip()
+        name = fix_mojibake((row.get("露營場名稱") or "").strip())
         if not name:
             continue
 

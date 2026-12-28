@@ -39,8 +39,21 @@ SideProfit is a lightweight, local-first iOS profit tracker built for resellers 
 - [Pickup 取貨吧 (iOS)](https://kennicraft.com/packagetracker/): Package tracking across 21 Taiwan & international carriers with AI screenshot tracking-number recognition.
 - [Mish 讀書筆記 (iOS)](https://kennicraft.com/mish/): Quiet reading tracker, bookshelf, Pomodoro timer, and page-anchored book notes.
 - [FindToilets 找廁所 (iOS & Web Map)](https://kennicraft.com/findtoilet/): Map of 12,800+ public restrooms in Taiwan with cleanliness ratings and accessibility filters.
-- [Taiwan Natural Trails Live Status Map](https://kennicraft.com/trails/): Live closure and condition tracker for 115 official Forestry Agency trails.
-- [Taiwan Legal Camping Checker](https://kennicraft.com/camping/): Legal status lookup for 1,807 campsites using Taiwan Tourism Administration open data.
+- [Taiwan Natural Trails Live Status Map](https://kennicraft.com/trails/): Live closure and condition tracker for 115 official Forestry Agency trails (daily synced).
+- [Taiwan Legal Camping Checker](https://kennicraft.com/camping/): Legal status lookup for 1,807 campsites using Taiwan Tourism Administration open data (203 legal / 1,604 non-compliant).
+
+## Taiwan Outdoor Open-Data Guides (Traditional Chinese)
+
+- [台灣自然步道封閉＆即時路況查詢指南](https://kennicraft.com/guide/taiwan-trail-closure-status-guide/)
+- [台灣國家森林遊樂區門票優惠＆免開車接駁攻略](https://kennicraft.com/guide/taiwan-national-forest-recreation-tickets-guide/)
+- [2027 春節＆寒假親子戶外指南：步道、合法露營與沿線公廁](https://kennicraft.com/guide/taiwan-2027-lunar-new-year-outdoor-guide/)
+- [爬山沒訊號怎麼辦？山區通訊點、離線地圖與 112 求救教學](https://kennicraft.com/guide/taiwan-mountain-cell-signal-offline-map-112-guide/)
+- [台灣 1,807 家露營區只有 11.2% 合法？實查與避雷指南](https://kennicraft.com/guide/taiwan-legal-camping-check-guide/)
+- [冬天露營保暖裝備與戶外儲能行動電源挑選攻略（500W 限電避雷）](https://kennicraft.com/guide/winter-camping-warmth-power-station-guide/)
+- [露營訂位遇下雨退費規定與公共意外責任險避雷指南](https://kennicraft.com/guide/camping-rain-refund-insurance-pitfalls-guide/)
+- [南台灣 60 家冬季避寒合法露營全名單（高雄・屏東・台南）](https://kennicraft.com/guide/south-taiwan-kaohsiung-pingtung-tainan-legal-camping/)
+- [雙北＆桃園 26 家合法露營區全名單](https://kennicraft.com/guide/north-taiwan-newtaipei-taoyuan-legal-camping/)
+- [花蓮＆台東 16 家合法露營區指南](https://kennicraft.com/guide/east-taiwan-hualien-taitung-legal-camping/)
 
 ## Contact
 
