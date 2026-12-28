@@ -3,6 +3,13 @@ import Base from "../layouts/Base.astro";
 
 const products = [
   {
+    name: "Catchup 晚點看",
+    icon: "/assets/catchup/icon-160.png",
+    desc: "分享存入、跨平台連結整理、Apple 登入與合併、每日一則小工具與 Pro 還原購買問題。",
+    mail: "mailto:support@kennicraft.com?subject=%5BCatchup%20%E6%99%9A%E9%BB%9E%E7%9C%8B%5D%20%E5%95%8F%E9%A1%8C%E5%9B%9E%E5%A0%B1",
+    privacy: "/privacy/catchup/",
+  },
+  {
     name: "SideProfit",
     icon: "/assets/sideprofit/icon-160.png",
     desc: "專案記帳、多幣別匯率、週期性帳單、收據同步、CSV 匯出與 Pro 訂閱問題。",
@@ -17,17 +24,17 @@ const products = [
     privacy: "/privacy/mish/",
   },
   {
-    name: "取貨吧",
+    name: "Pickup 取貨吧",
     icon: "/assets/packagetracker/icon-160.png?v=3",
     desc: "物流商支援、貨態異常、AI 辨識與同步問題。",
-    mail: "mailto:support@kennicraft.com?subject=%5B%E5%8F%96%E8%B2%A8%E5%90%A7%5D%20%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C",
+    mail: "mailto:support@kennicraft.com?subject=%5BPickup%20%E5%8F%96%E8%B2%A8%E5%90%A7%5D%20%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C",
     privacy: "/privacy/pickup/",
   },
   {
-    name: "找廁所",
+    name: "FindToilets 找廁所",
     icon: "/assets/findtoilet/icon-160.png?v=3",
     desc: "定位、資料錯誤或缺漏、設施標示與評價問題。",
-    mail: "mailto:support@kennicraft.com?subject=%5B%E6%89%BE%E5%BB%81%E6%89%80%5D%20%E8%B3%87%E6%96%99%E5%9B%9E%E5%A0%B1%E8%88%87%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C",
+    mail: "mailto:support@kennicraft.com?subject=%5BFindToilets%20%E6%89%BE%E5%BB%81%E6%89%80%5D%20%E8%B3%87%E6%96%99%E5%9B%9E%E5%A0%B1%E8%88%87%E4%BD%BF%E7%94%A8%E5%95%8F%E9%A1%8C",
     privacy: "/privacy/find-toilet/",
   },
 ];
@@ -35,7 +42,7 @@ const products = [
 
 <Base
   title="聯絡與支援 — Kennicraft"
-  description="聯絡 Kennicraft：SideProfit、Mish、取貨吧、找廁所的使用問題與錯誤回報、資料更正、合作提案。Email 是最直接的方式，一般事項 72 小時內回覆。"
+  description="聯絡 Kennicraft：Catchup 晚點看、SideProfit、Mish、Pickup 取貨吧、FindToilets 找廁所的使用問題與錯誤回報、資料更正、合作提案。Email 是最直接的方式，一般事項 72 小時內回覆。"
   current="support"
 >
   <Fragment slot="head">
@@ -88,7 +95,7 @@ const products = [
       <div class="prose">
         <h2>寫信時可以順便附上</h2>
         <ul>
-          <li>使用的 App（SideProfit／Mish／取貨吧／找廁所）</li>
+          <li>使用的 App（Catchup 晚點看／SideProfit／Mish／Pickup 取貨吧／FindToilets 找廁所）</li>
           <li>App 版本（在 App 設定頁看得到）</li>
           <li>iOS 系統版本（設定 &gt; 一般 &gt; 關於本機）</li>
           <li>發生問題的步驟與截圖（如果方便）</li>

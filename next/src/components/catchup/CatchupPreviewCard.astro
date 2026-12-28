@@ -1,0 +1,672 @@
+---
+interface SampleLink {
+  id: string;
+  platform: "youtube" | "threads" | "instagram" | "facebook" | "web";
+  platformLabel: string;
+  badgeColor: string;
+  title: string;
+  source: string;
+  age: string;
+  kind: "image" | "text";
+  thumbGradient?: string;
+  thumbLabel?: string;
+  column: 0 | 1;
+}
+
+const links: SampleLink[] = [
+  {
+    id: "l1",
+    platform: "threads",
+    platformLabel: "Threads",
+    badgeColor: "var(--c-fg)",
+    title: "週末想試的三間早午餐，第二間要先訂位，肉桂捲每天限量出爐",
+    source: "@brunch.tw",
+    age: "2 小時前",
+    kind: "text",
+    column: 0,
+  },
+  {
+    id: "l2",
+    platform: "youtube",
+    platformLabel: "YouTube",
+    badgeColor: "#dc2626",
+    title: "手沖咖啡的水溫與研磨度差在哪？一次測給你看",
+    source: "YouTube",
+    age: "1 天前",
+    kind: "image",
+    thumbGradient: "linear-gradient(135deg, #273634 0%, #0a7f73 58%, #3fa89b 100%)",
+    thumbLabel: "YouTube · 11:24",
+    column: 1,
+  },
+  {
+    id: "l4",
+    platform: "web",
+    platformLabel: "網頁",
+    badgeColor: "#0a7f73",
+    title: "在家也能做的 15 分鐘肩頸伸展動作整理",
+    source: "healthnote.tw",
+    age: "4 天前",
+    kind: "image",
+    thumbGradient: "linear-gradient(135deg, #2f3b3a 0%, #4b6965 55%, #84a8a2 100%)",
+    thumbLabel: "文章預覽",
+    column: 0,
+  },
+  {
+    id: "l5",
+    platform: "threads",
+    platformLabel: "Threads",
+    badgeColor: "var(--c-fg)",
+    title: "這間巷子裡的二手書店選書很有意思，假日可以去逛逛",
+    source: "@bookwalk.taipei",
+    age: "5 天前",
+    kind: "text",
+    column: 1,
+  },
+  {
+    id: "l3",
+    platform: "instagram",
+    platformLabel: "Instagram",
+    badgeColor: "#db2777",
+    title: "京都紅葉季的散步路線：從南禪寺走到哲學之道",
+    source: "Instagram Reel",
+    age: "3 天前",
+    kind: "text",
+    column: 0,
+  },
+  {
+    id: "l6",
+    platform: "facebook",
+    platformLabel: "Facebook",
+    badgeColor: "#1877f2",
+    title: "台南兩天一夜的小吃路線地圖，照這個順序吃最順",
+    source: "Facebook 貼文",
+    age: "6 天前",
+    kind: "text",
+    column: 1,
+  },
+];
+
+const filters = [
+  { key: "all", label: "全部", count: 6 },
+  { key: "youtube", label: "YouTube", count: 1 },
+  { key: "threads", label: "Threads", count: 2 },
+  { key: "instagram", label: "Instagram", count: 1 },
+  { key: "facebook", label: "Facebook", count: 1 },
+  { key: "web", label: "網頁", count: 1 },
+];
+
+const viewTabs = [
+  { id: "list", label: "清單卡片牆" },
+  { id: "share", label: "分享一秒存" },
+  { id: "widget", label: "每日一則小工具" },
+];
+---
+
+<div
+  class="rounded-[28px] border border-line bg-surface p-5 sm:p-6 shadow-[0_12px_40px_rgba(31,31,30,0.06)]"
+  data-cu-preview
+>
+  <!-- Top Mode Tabs -->
+  <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-line">
+    <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Catchup 晚點看互動預覽">
+      {viewTabs.map((tab, idx) => (
+        <button
+          type="button"
+          role="tab"
+          data-cu-view={tab.id}
+          aria-selected={idx === 0 ? "true" : "false"}
+          class:list={[
+            "px-3 py-1 rounded-full text-[12.5px] font-[500] border transition-colors cursor-pointer",
+            idx === 0
+              ? "bg-primary text-on-primary border-primary"
+              : "bg-bg text-fg-3 border-line hover:border-fg-3",
+          ]}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+    <span class="font-mono text-[11px] text-fg-4">iOS 26+ · SwiftUI</span>
+  </div>
+
+  <!-- Panel 1: List Masonry Wall & Archived Toggle -->
+  <div data-cu-panel="list" role="tabpanel" class="mt-4">
+    <!-- App Nav Bar Mock -->
+    <div class="grid grid-cols-3 items-center px-1 mb-3">
+      <div class="justify-self-start">
+        <span data-cu-nav-left-settings class="text-[12px] text-fg-4 font-mono">設定</span>
+        <button
+          type="button"
+          data-cu-nav-back
+          hidden
+          class="text-[12.5px] font-[500] text-primary bg-transparent border-0 p-0 cursor-pointer hover:underline"
+        >
+          &larr; 清單
+        </button>
+      </div>
+      <span data-cu-nav-title class="justify-self-center text-[14.5px] font-bold text-fg">清單</span>
+      <div class="justify-self-end">
+        <button
+          type="button"
+          data-cu-open-archived
+          class="inline-flex items-center gap-1.5 text-[12px] font-[500] text-primary bg-transparent border-0 p-0 cursor-pointer hover:underline"
+        >
+          <span>封存項目</span>
+          <span
+            data-cu-archived-dot
+            hidden
+            class="w-1.5 h-1.5 rounded-full bg-primary inline-block"
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+    </div>
+
+    <!-- Active List View -->
+    <div data-cu-list-screen>
+      <!-- Platform Filter Pills (hides 0-count platforms automatically, matching real app) -->
+      <div class="flex flex-wrap gap-1.5 mb-3.5" role="group" aria-label="平台篩選" data-cu-filter-bar>
+        {filters.map((f, idx) => (
+          <button
+            type="button"
+            data-cu-filter={f.key}
+            aria-pressed={idx === 0 ? "true" : "false"}
+            class:list={[
+              "px-2.5 py-1 rounded-full text-[11.5px] font-[500] border transition-colors cursor-pointer",
+              idx === 0
+                ? "bg-primary text-on-primary border-primary"
+                : "bg-bg text-fg-3 border-line hover:border-fg-3",
+            ]}
+          >
+            {f.label} <span class="font-mono opacity-80" data-cu-count={f.key}>{f.count}</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- 2-Column Masonry Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start" data-cu-grid>
+        {[0, 1].map((col) => (
+          <div class="flex flex-col gap-3" data-cu-col={col}>
+            {links
+              .filter((item) => item.column === col)
+              .map((item) => (
+                <div
+                  data-cu-card={item.id}
+                  data-cu-platform={item.platform}
+                  data-cu-platform-label={item.platformLabel}
+                  data-cu-title={item.title}
+                  data-cu-source={item.source}
+                  class="rounded-[18px] bg-bg border border-line overflow-hidden transition-all duration-200"
+                >
+                  {item.kind === "image" && (
+                    <div
+                      class="relative h-[84px] px-3 py-2.5 flex items-end justify-between"
+                      style={`background: ${item.thumbGradient};`}
+                    >
+                      <span class="font-mono text-[10.5px] text-white/90 bg-black/30 px-2 py-0.5 rounded-md backdrop-blur-xs">
+                        {item.thumbLabel}
+                      </span>
+                      <button
+                        type="button"
+                        data-cu-archive={item.id}
+                        aria-label={`封存「${item.title}」`}
+                        title="封存"
+                        class="w-7 h-7 rounded-full bg-bg/90 border border-line text-fg-3 hover:text-primary hover:border-primary flex items-center justify-center text-[13px] cursor-pointer transition-colors"
+                      >
+                        ✓
+                      </button>
+                    </div>
+                  )}
+
+                  <div class="p-3.5">
+                    {item.kind === "text" && (
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-fg-3">
+                          <span
+                            class="w-2 h-2 rounded-full inline-block shrink-0"
+                            style={`background: ${item.badgeColor};`}
+                            aria-hidden="true"
+                          />
+                          {item.platformLabel}
+                        </span>
+                        <button
+                          type="button"
+                          data-cu-archive={item.id}
+                          aria-label={`封存「${item.title}」`}
+                          title="封存"
+                          class="w-7 h-7 rounded-full bg-surface border border-line text-fg-3 hover:text-primary hover:border-primary flex items-center justify-center text-[13px] cursor-pointer transition-colors"
+                        >
+                          ✓
+                        </button>
+                      </div>
+                    )}
+
+                    <p
+                      class:list={[
+                        "font-bold text-fg leading-[1.4]",
+                        item.kind === "text" ? "text-[14px]" : "text-[13.5px]",
+                      ]}
+                    >
+                      {item.title}
+                    </p>
+                    <p class="mt-2 text-[11.5px] text-fg-4 font-mono">
+                      {item.source} · {item.age}
+                    </p>
+                  </div>
+                </div>
+              ))}
+          </div>
+        ))}
+      </div>
+
+      <!-- Empty List State (matches real AllClearedView) -->
+      <div
+        data-cu-empty
+        hidden
+        class="rounded-[20px] bg-bg border border-line py-10 px-6 text-center"
+      >
+        <div
+          class="w-12 h-12 mx-auto rounded-full flex items-center justify-center text-[22px] font-bold"
+          style="background: var(--c-primary-tint); color: var(--c-primary);"
+          aria-hidden="true"
+        >
+          ✓
+        </div>
+        <p class="mt-3 text-[18px] font-bold text-fg">清單是空的</p>
+        <p class="mt-1 text-[13.5px] text-fg-3" data-cu-empty-count>已封存 6 則連結</p>
+        <button
+          type="button"
+          data-cu-reset
+          class="mt-4 inline-flex items-center h-9 px-4 rounded-full border border-line-strong bg-surface text-fg text-[12.5px] font-[500] cursor-pointer hover:border-primary hover:text-primary transition-colors"
+        >
+          重新載入示範連結
+        </button>
+      </div>
+
+      <!-- Interactive Undo / Pick Floating Pill -->
+      <div
+        data-cu-toast
+        hidden
+        class="mt-3 rounded-full bg-bg border border-line-strong px-4 py-2 flex items-center justify-between gap-3 text-[12.5px]"
+      >
+        <span data-cu-toast-text class="text-fg-2 truncate">已封存</span>
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            data-cu-undo
+            hidden
+            class="font-[600] text-primary bg-transparent border-0 p-0 cursor-pointer hover:underline"
+          >
+            復原
+          </button>
+          <button
+            type="button"
+            data-cu-toast-close
+            aria-label="關閉提示"
+            class="text-fg-4 hover:text-fg bg-transparent border-0 p-0 cursor-pointer text-[14px] leading-none"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Action Bar Mock -->
+      <div class="mt-3.5 pt-3 border-t border-line flex items-center justify-between gap-3">
+        <span class="inline-flex items-center gap-1.5 text-[12px] text-fg-4 bg-bg border border-line rounded-full px-3 h-9">
+          <span aria-hidden="true">⌕</span>
+          <span>搜尋</span>
+        </span>
+        <button
+          type="button"
+          data-cu-pick
+          class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-primary text-on-primary text-[12.5px] font-[600] border-0 cursor-pointer transition-opacity hover:opacity-90 active:scale-[0.97]"
+        >
+          <span aria-hidden="true">⇄</span>
+          <span>幫我挑一則</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Archived Items View (matches DoneListView) -->
+    <div data-cu-archived-screen hidden class="min-h-[260px]">
+      <div data-cu-archived-empty class="rounded-[20px] bg-bg border border-line py-10 px-6 text-center">
+        <p class="text-[16px] font-bold text-fg">還沒有封存項目</p>
+        <p class="mt-1.5 text-[13.5px] text-fg-3">
+          點一下連結右上角的勾號，就能將連結封存到這裡。
+        </p>
+      </div>
+      <ul data-cu-archived-list hidden class="space-y-2 list-none p-0 m-0"></ul>
+    </div>
+  </div>
+
+  <!-- Panel 2: Share Extension 1-Second Save -->
+  <div data-cu-panel="share" role="tabpanel" hidden class="mt-4">
+    <div class="rounded-[20px] bg-bg border border-line p-6 sm:p-7 text-center">
+      <div
+        class="w-14 h-14 mx-auto rounded-full flex items-center justify-center text-[26px] font-bold"
+        style="background: var(--c-primary-tint); color: var(--c-primary);"
+        aria-hidden="true"
+      >
+        ✓
+      </div>
+      <h3 class="mt-4 text-[20px] font-bold text-fg">已儲存連結</h3>
+      <p class="mt-2 text-[14.5px] text-fg-2 leading-[1.6] max-w-[30ch] mx-auto">
+        「週末想試的三間早午餐，第二間要先訂位」
+      </p>
+      <p class="mt-1 font-mono text-[12px] text-fg-4">@brunch.tw 的串文</p>
+
+      <div class="mt-5 pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+        <div class="rounded-[14px] bg-surface border border-line p-3.5">
+          <p class="font-mono text-[11px] text-primary">不中斷瀏覽</p>
+          <p class="mt-1 text-[13px] text-fg-3 leading-[1.55]">
+            分享面板只寫入裝置收件匣，不連網、不跳轉，約 1 秒自動關閉回到原本的 App。
+          </p>
+        </div>
+        <div class="rounded-[14px] bg-surface border border-line p-3.5">
+          <p class="font-mono text-[11px] text-primary">自動清洗追蹤參數</p>
+          <p class="mt-1 text-[13px] text-fg-3 leading-[1.55]">
+            開啟主 App 後自動移除 <code>utm_*</code>、<code>igsh</code>、<code>fbclid</code> 等參數並去除重複連結。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 3: Daily Pick Widget (Pro) -->
+  <div data-cu-panel="widget" role="tabpanel" hidden class="mt-4">
+    <div class="space-y-3">
+      <!-- Medium Widget -->
+      <div class="rounded-[22px] bg-bg border border-line p-4 flex items-stretch gap-4">
+        <div
+          class="w-[92px] sm:w-[104px] shrink-0 rounded-[14px] flex flex-col justify-between p-2.5"
+          style="background: linear-gradient(135deg, #273634 0%, #0a7f73 65%, #3fa89b 100%);"
+        >
+          <span class="font-mono text-[10px] text-white/90 bg-black/25 self-start px-1.5 py-0.5 rounded">
+            Threads
+          </span>
+          <span class="font-mono text-[10px] text-white/80">每日一則</span>
+        </div>
+        <div class="min-w-0 flex-1 flex flex-col justify-between py-0.5">
+          <div>
+            <p class="font-mono text-[11px] text-primary">中尺寸主畫面小工具</p>
+            <p class="mt-1 text-[15px] font-bold text-fg leading-[1.35]">
+              週末想試的三間早午餐，第二間要先訂位
+            </p>
+          </div>
+          <p class="mt-2 font-mono text-[11.5px] text-fg-4">@brunch.tw · 5 天前加入</p>
+        </div>
+      </div>
+
+      <!-- Two Small Widgets -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-[20px] bg-bg border border-line p-3.5 flex flex-col justify-between min-h-[116px]">
+          <span class="font-mono text-[11px] text-fg-4">Instagram</span>
+          <p class="mt-1.5 text-[13.5px] font-bold text-fg leading-[1.35]">
+            台南兩天一夜的小吃地圖，照這個順序吃
+          </p>
+          <p class="mt-2 font-mono text-[11px] text-fg-4">8 天前加入</p>
+        </div>
+        <div class="rounded-[20px] bg-bg border border-line p-3.5 flex flex-col justify-between min-h-[116px]">
+          <span class="font-mono text-[11px] text-fg-4">YouTube</span>
+          <p class="mt-1.5 text-[13.5px] font-bold text-fg leading-[1.35]">
+            在家也能做的 15 分鐘伸展
+          </p>
+          <p class="mt-2 font-mono text-[11px] text-fg-4">12 天前加入</p>
+        </div>
+      </div>
+
+      <p class="font-mono text-[11.5px] text-fg-4 px-1">
+        晚點看 Pro 功能 · 每天從加入清單滿 3 天的連結中挑選一則，點一下直接開啟
+      </p>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll("[data-cu-preview]").forEach((root) => {
+      const viewButtons = root.querySelectorAll("[data-cu-view]");
+      const viewPanels = root.querySelectorAll("[data-cu-panel]");
+      const filterBar = root.querySelector("[data-cu-filter-bar]");
+      const filterButtons = Array.from(root.querySelectorAll("[data-cu-filter]"));
+      const grid = root.querySelector("[data-cu-grid]");
+      const cards = Array.from(root.querySelectorAll("[data-cu-card]"));
+      const emptyBox = root.querySelector("[data-cu-empty]");
+      const emptyCount = root.querySelector("[data-cu-empty-count]");
+      const resetBtn = root.querySelector("[data-cu-reset]");
+      const toast = root.querySelector("[data-cu-toast]");
+      const toastText = root.querySelector("[data-cu-toast-text]");
+      const undoBtn = root.querySelector("[data-cu-undo]");
+      const toastCloseBtn = root.querySelector("[data-cu-toast-close]");
+      const pickBtn = root.querySelector("[data-cu-pick]");
+
+      const listScreen = root.querySelector("[data-cu-list-screen]");
+      const archivedScreen = root.querySelector("[data-cu-archived-screen]");
+      const archivedEmpty = root.querySelector("[data-cu-archived-empty]");
+      const archivedList = root.querySelector("[data-cu-archived-list]");
+      const navSettings = root.querySelector("[data-cu-nav-left-settings]");
+      const navBack = root.querySelector("[data-cu-nav-back]");
+      const navTitle = root.querySelector("[data-cu-nav-title]");
+      const openArchivedBtn = root.querySelector("[data-cu-open-archived]");
+      const archivedDot = root.querySelector("[data-cu-archived-dot]");
+
+      let activeFilter = "all";
+      let showingArchived = false;
+      const archivedOrder = [];
+      let lastArchivedId = null;
+      let lastPickedId = null;
+
+      function syncFilterButtons() {
+        filterButtons.forEach((b) => {
+          const active = b.getAttribute("data-cu-filter") === activeFilter;
+          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle("bg-primary", active);
+          b.classList.toggle("text-on-primary", active);
+          b.classList.toggle("border-primary", active);
+          b.classList.toggle("bg-bg", !active);
+          b.classList.toggle("text-fg-3", !active);
+          b.classList.toggle("border-line", !active);
+        });
+      }
+
+      function renderArchivedList() {
+        if (!archivedList || !archivedEmpty) return;
+        archivedList.innerHTML = "";
+        if (archivedOrder.length === 0) {
+          archivedEmpty.hidden = false;
+          archivedList.hidden = true;
+          return;
+        }
+        archivedEmpty.hidden = true;
+        archivedList.hidden = false;
+        archivedOrder.forEach((id) => {
+          const card = cards.find((c) => c.getAttribute("data-cu-card") === id);
+          if (!card) return;
+          const li = document.createElement("li");
+          li.className = "rounded-[16px] bg-bg border border-line px-3.5 py-3 flex items-center justify-between gap-3";
+          const info = document.createElement("div");
+          info.className = "min-w-0";
+          const title = document.createElement("p");
+          title.className = "text-[13.5px] font-[600] text-fg truncate";
+          title.textContent = card.getAttribute("data-cu-title") || "";
+          const meta = document.createElement("p");
+          meta.className = "text-[11.5px] font-mono text-fg-4 mt-0.5";
+          meta.textContent = (card.getAttribute("data-cu-platform-label") || "") + " · 剛剛封存";
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const restore = document.createElement("button");
+          restore.type = "button";
+          restore.className = "shrink-0 h-8 px-3 rounded-full border border-line-strong bg-surface text-[12px] font-[500] text-primary cursor-pointer hover:border-primary transition-colors";
+          restore.textContent = "移回清單";
+          restore.addEventListener("click", () => {
+            const idx = archivedOrder.indexOf(id);
+            if (idx !== -1) archivedOrder.splice(idx, 1);
+            if (lastArchivedId === id) lastArchivedId = null;
+            applyState();
+          });
+
+          li.appendChild(info);
+          li.appendChild(restore);
+          archivedList.appendChild(li);
+        });
+      }
+
+      function setArchivedScreen(open) {
+        showingArchived = open;
+        if (listScreen) listScreen.hidden = open;
+        if (archivedScreen) archivedScreen.hidden = !open;
+        if (navSettings) navSettings.hidden = open;
+        if (navBack) navBack.hidden = !open;
+        if (openArchivedBtn) openArchivedBtn.hidden = open;
+        if (navTitle) navTitle.textContent = open ? "封存項目" : "清單";
+        if (open) renderArchivedList();
+      }
+
+      function applyState() {
+        const archivedSet = new Set(archivedOrder);
+        const counts = { all: 0, youtube: 0, threads: 0, instagram: 0, facebook: 0, web: 0 };
+        cards.forEach((card) => {
+          const id = card.getAttribute("data-cu-card");
+          const platform = card.getAttribute("data-cu-platform");
+          if (!archivedSet.has(id)) {
+            counts.all += 1;
+            if (platform && counts[platform] !== undefined) counts[platform] += 1;
+          }
+        });
+
+        // If selected platform now has 0 items, reset back to "all" (matching Feed.resolvedFilter)
+        if (activeFilter !== "all" && (counts[activeFilter] || 0) === 0) {
+          activeFilter = "all";
+        }
+
+        // Hide 0-count platform pills so empty buttons never linger
+        filterButtons.forEach((btn) => {
+          const key = btn.getAttribute("data-cu-filter");
+          if (!key) return;
+          const count = counts[key] || 0;
+          btn.hidden = key !== "all" && count === 0;
+          const countEl = btn.querySelector("[data-cu-count]");
+          if (countEl) countEl.textContent = String(count);
+        });
+        syncFilterButtons();
+
+        cards.forEach((card) => {
+          const id = card.getAttribute("data-cu-card");
+          const platform = card.getAttribute("data-cu-platform");
+          const visible = !archivedSet.has(id) && (activeFilter === "all" || platform === activeFilter);
+          card.hidden = !visible;
+        });
+
+        const isEmpty = counts.all === 0;
+        if (filterBar) filterBar.hidden = isEmpty;
+        if (grid) grid.hidden = isEmpty;
+        if (emptyBox) emptyBox.hidden = !isEmpty;
+        if (emptyCount) emptyCount.textContent = "已封存 " + archivedOrder.length + " 則連結";
+        if (pickBtn) pickBtn.disabled = isEmpty;
+        if (pickBtn) pickBtn.classList.toggle("opacity-40", isEmpty);
+        if (archivedDot) archivedDot.hidden = archivedOrder.length === 0;
+        if (showingArchived) renderArchivedList();
+      }
+
+      function showToast(message, showUndo) {
+        if (!toast || !toastText || !undoBtn) return;
+        toastText.textContent = message;
+        undoBtn.hidden = !showUndo;
+        toast.hidden = false;
+      }
+
+      viewButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-cu-view");
+          viewButtons.forEach((b) => {
+            const active = b.getAttribute("data-cu-view") === target;
+            b.setAttribute("aria-selected", String(active));
+            b.classList.toggle("bg-primary", active);
+            b.classList.toggle("text-on-primary", active);
+            b.classList.toggle("border-primary", active);
+            b.classList.toggle("bg-bg", !active);
+            b.classList.toggle("text-fg-3", !active);
+            b.classList.toggle("border-line", !active);
+          });
+          viewPanels.forEach((panel) => {
+            panel.hidden = panel.getAttribute("data-cu-panel") !== target;
+          });
+        });
+      });
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-cu-filter") || "all";
+          applyState();
+        });
+      });
+
+      root.querySelectorAll("[data-cu-archive]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-cu-archive");
+          if (!id || archivedOrder.includes(id)) return;
+          archivedOrder.unshift(id);
+          lastArchivedId = id;
+          cards.forEach((c) => c.classList.remove("ring-2", "ring-primary"));
+          applyState();
+          showToast("已封存", true);
+        });
+      });
+
+      if (undoBtn) {
+        undoBtn.addEventListener("click", () => {
+          if (!lastArchivedId) return;
+          const idx = archivedOrder.indexOf(lastArchivedId);
+          if (idx !== -1) archivedOrder.splice(idx, 1);
+          lastArchivedId = null;
+          applyState();
+          if (toast) toast.hidden = true;
+        });
+      }
+
+      if (toastCloseBtn) {
+        toastCloseBtn.addEventListener("click", () => {
+          if (toast) toast.hidden = true;
+        });
+      }
+
+      if (openArchivedBtn) {
+        openArchivedBtn.addEventListener("click", () => setArchivedScreen(true));
+      }
+      if (navBack) {
+        navBack.addEventListener("click", () => setArchivedScreen(false));
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          archivedOrder.length = 0;
+          lastArchivedId = null;
+          activeFilter = "all";
+          cards.forEach((c) => c.classList.remove("ring-2", "ring-primary"));
+          if (toast) toast.hidden = true;
+          applyState();
+        });
+      }
+
+      if (pickBtn) {
+        pickBtn.addEventListener("click", () => {
+          const visibleCards = cards.filter((c) => !c.hidden);
+          if (visibleCards.length === 0) {
+            showToast("目前沒有可開啟的連結", false);
+            return;
+          }
+          const pool =
+            visibleCards.length > 1 && lastPickedId
+              ? visibleCards.filter((c) => c.getAttribute("data-cu-card") !== lastPickedId)
+              : visibleCards;
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          lastPickedId = chosen.getAttribute("data-cu-card");
+          cards.forEach((c) => c.classList.remove("ring-2", "ring-primary"));
+          chosen.classList.add("ring-2", "ring-primary");
+          const title = chosen.getAttribute("data-cu-title") || "";
+          showToast("已挑選：「" + title + "」", false);
+        });
+      }
+    });
+  })();
+</script>

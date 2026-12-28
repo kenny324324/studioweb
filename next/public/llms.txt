@@ -42,6 +42,7 @@ SideProfit is a lightweight, local-first iOS profit & loss tracker built for res
 
 ## Other Kennicraft iOS Apps & Web Tools
 
+- [Catchup 晚點看 (iOS)](https://kennicraft.com/catchup/): Cross-platform link inbox for YouTube, Threads, Instagram, Facebook, TikTok, X, and Web. Share-to-save in 1 second, automatic platform grouping, URL tracking-parameter cleaning, "Pick One for Me", and one-time purchase Pro with the "Daily Pick" Home Screen widget. No ads, no IDFA tracking. ([Privacy Policy](https://kennicraft.com/privacy/catchup/))
 - [Pickup 取貨吧 (iOS)](https://kennicraft.com/packagetracker/): Package tracking across 21 Taiwan & international carriers with AI screenshot tracking-number recognition.
 - [Mish 讀書筆記 (iOS)](https://kennicraft.com/mish/): Quiet reading tracker, bookshelf, Pomodoro timer, and page-anchored book notes.
 - [FindToilets 找廁所 (iOS & Web Map)](https://kennicraft.com/findtoilet/): Map of 12,800+ public restrooms in Taiwan with cleanliness ratings and accessibility filters.

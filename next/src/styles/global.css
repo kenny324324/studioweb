@@ -49,6 +49,13 @@ html[data-product="sideprofit"] {
   --c-on-primary: #ffffff;
 }
 
+html[data-product="catchup"] {
+  --c-primary: #0a7f73;
+  --c-primary-strong: #08685e;
+  --c-primary-tint: #e3f2f0;
+  --c-on-primary: #ffffff;
+}
+
 html[data-product="mish"] {
   --c-primary: #6f4524;
   --c-primary-strong: #6f4524;
@@ -116,6 +123,13 @@ html[data-product="camping"] {
     --c-primary: #f08a6b;
     --c-primary-strong: #f4a087;
     --c-primary-tint: rgba(240, 138, 107, 0.16);
+    --c-on-primary: #171717;
+  }
+
+  html[data-product="catchup"] {
+    --c-primary: #2cc5b2;
+    --c-primary-strong: #53d6c5;
+    --c-primary-tint: rgba(44, 197, 178, 0.16);
     --c-on-primary: #171717;
   }
 

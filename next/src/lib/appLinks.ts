@@ -10,7 +10,7 @@
  */
 export const APPLE_PROVIDER_TOKEN = "";
 
-export type AppKey = "toilet" | "pickup" | "mish" | "sideprofit";
+export type AppKey = "toilet" | "pickup" | "mish" | "sideprofit" | "catchup";
 
 export interface AppMeta {
   key: AppKey;
@@ -82,6 +82,20 @@ export const APPS: Record<AppKey, AppMeta> = {
     secondaryCta: { label: "了解產品功能", href: "/sideprofit/zh/" },
     productHref: "/sideprofit/",
     note: "免費下載 · 免註冊免登入 · 年訂提供 7 天免費試用",
+  },
+  catchup: {
+    key: "catchup",
+    appId: "6848051606",
+    name: "Catchup 晚點看",
+    badge: "跨平台連結清單",
+    tagline: "把 IG、Threads、YouTube 和網頁連結收進同一份清單",
+    description:
+      "從其他 App 點一下「分享」就能自動存入，依來源平台分類整理並移除追蹤參數，點開直接回到原 App 觀看。免費不限儲存筆數，免先註冊也能直接開始用。",
+    icon: "/assets/catchup/icon-160.png",
+    primaryCta: "免費下載晚點看 App",
+    secondaryCta: { label: "了解 App 功能", href: "/catchup/" },
+    productHref: "/catchup/",
+    note: "免費下載 · iPhone 與 iPad · 無廣告 · 一次性買斷 Pro",
   },
 };
 

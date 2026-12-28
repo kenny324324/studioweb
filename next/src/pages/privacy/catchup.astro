@@ -1,0 +1,143 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base
+  title="Catchup 晚點看 隱私權政策 / Privacy Policy — Kennicraft"
+  description="Catchup 晚點看跨平台連結清單 App 完整中英文隱私權政策：涵蓋分享收件匣、Firebase 帳號與雲端同步、Sign in with Apple、連結預覽與小工具、RevenueCat 一次性購買及帳號資料刪除方式。"
+  theme="catchup"
+  mainClass="section"
+  backClass="container-reading"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href="https://kennicraft.com/privacy/catchup/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Catchup 晚點看 隱私權政策 / Privacy Policy — Kennicraft" />
+    <meta property="og:description" content="Catchup 晚點看完整中英文隱私權政策，說明連結儲存同步、匿名與 Apple 登入、預覽抓取、小工具、一次買斷與帳號刪除方式。" />
+    <meta property="og:url" content="https://kennicraft.com/privacy/catchup/" />
+    <meta property="og:site_name" content="Kennicraft" />
+    <meta property="og:locale" content="zh_TW" />
+  </Fragment>
+  <div class="container-reading">
+    <article class="prose">
+      <h1>Catchup 晚點看 隱私權政策</h1>
+      <p class="page-meta"><a href="/privacy/">← 隱私政策總覽</a> · 適用產品：Catchup 晚點看（iOS / iPadOS） · 更新日期：2026-12-28 · <a href="#english">English Version ↓</a></p>
+
+      <p>感謝你使用 <strong>Catchup 晚點看</strong>（由 Kennicraft 開發與維護）。我們重視你的隱私，並致力於以透明、清楚的方式說明 App 在儲存連結、跨裝置同步、抓取預覽、顯示小工具與處理購買時如何處理資料。</p>
+      <p><strong>本 App 不刊登第三方廣告、不收集廣告識別碼（IDFA）、不出售你的個人資料，也不使用你儲存的連結進行跨 App 或跨網站追蹤。</strong></p>
+
+      <h2>1. 儲存與同步連結</h2>
+      <p>當你從其他 App 或瀏覽器分享連結到「晚點看」時，網址、附帶的文字與分享時間會先存放在這部裝置的本機收件匣（App Group）；分享面板本身不連網，也不會載入雲端服務。開啟主 App 後，系統會清理已知的追蹤參數、辨識來源平台並去除重複項目，將連結匯入你的帳號，並在匯入成功後移除對應的本機收件匣檔案。</p>
+      <p>我們使用 Google 的 <strong>Firebase Authentication</strong> 驗證帳號，並透過 <strong>Cloud Firestore</strong> 儲存和同步你的連結清單。儲存在雲端的資料包括：</p>
+      <ul>
+        <li>帳號識別碼（Firebase UID）</li>
+        <li>原始網址、整理後的標準網址與去重鍵</li>
+        <li>來源平台（YouTube、Threads、Instagram、Facebook、TikTok、X 或網頁）</li>
+        <li>標題、縮圖網址與封存狀態（清單中或封存項目）</li>
+        <li>儲存、封存與上次開啟的時間戳記</li>
+      </ul>
+
+      <h2>2. 帳號與登入</h2>
+      <p>第一次開啟 App 時，系統會自動建立一個<strong>匿名帳號</strong>，無須先註冊即可開始使用。即使尚未使用 Apple 登入，已匯入的連結仍會儲存在你的雲端帳號中。</p>
+      <p>當你想在其他裝置上查看同一份清單時，可以隨時在「<strong>設定 → 帳號</strong>」選擇使用 <strong>Sign in with Apple</strong> 登入（若該 Apple 帳號已連結另一份清單，系統會詢問是否切換並合併連結）。Apple 可能提供姓名與電子郵件地址（包含 Apple 的「隱藏我的電子郵件」中繼信箱），僅供帳號驗證與識別使用。</p>
+      <p>已使用 Apple 登入的帳號可於「設定 → 帳號」選擇「登出」。登出後，原本帳號與連結會保留在雲端，這部裝置則會改用新的匿名帳號；再次使用同一個 Apple 帳號登入即可查看原本的連結。</p>
+
+      <h2>3. 連結預覽、開啟外部連結與小工具</h2>
+      <p>為了取得標題與縮圖，裝置可能在背景直接連線到連結的來源網站（僅讀取網頁開頭的 Open Graph 標籤）、圖片主機或 YouTube 公開的 oEmbed 預覽服務。這些第三方服務可能收到該網址、你的 IP 位址與一般網路請求標頭資訊。</p>
+      <p>點擊連結開啟內容時，App 會優先喚醒對應的原生 App，或改用內建 Safari 檢視；開啟後的外部 App 或網站將依其各自的隱私權政策處理資料。</p>
+      <p>App 會在裝置上暫存部分連結與圖片，並透過 App Group 與主畫面「<strong>每日一則</strong>」小工具共用最近連結清單快照（最多 300 則）與 Pro 啟用狀態；小工具本身不直接連線至 Firebase。請留意，將小工具加入主畫面後，其他能看到你主畫面的人也可能看到顯示中的連結標題與來源。</p>
+
+      <h2>4. 購買與還原</h2>
+      <p><strong>晚點看 Pro</strong> 採一次性買斷，由 Apple App Store 負責處理付款。我們使用 <strong>RevenueCat</strong>，透過帳號識別碼（Firebase UID）、交易紀錄與裝置相關資訊，確認購買結果、啟用 Pro 權限及在同一個 Apple 帳號下還原購買。App 不會取得或儲存你的完整信用卡或付款卡資料。</p>
+
+      <h2>5. 第三方服務提供者</h2>
+      <p>為了提供上述核心功能，本 App 使用下列第三方服務（各依其隱私權政策處理資料）：</p>
+      <ul>
+        <li><strong>Apple</strong>：Sign in with Apple、App Store 應用程式內購買與系統服務</li>
+        <li><strong>Google Firebase</strong>：Firebase Authentication 與 Cloud Firestore（用於帳號驗證與連結雲端同步）</li>
+        <li><strong>RevenueCat</strong>：應用程式內購買驗證、Pro 權益管理與還原購買</li>
+        <li><strong>連結來源網站與公開預覽服務（如 YouTube oEmbed）</strong>：僅由你的裝置直接連線以取得標題與縮圖</li>
+      </ul>
+      <p>本 App 正式版未整合第三方廣告聯播網或跨 App 追蹤工具，也不會出售或出租你的資料。</p>
+
+      <h2>6. 資料用途、保留與刪除</h2>
+      <p>我們僅將上述資料用於提供連結儲存、同步、預覽、帳號管理、購買驗證與客服協助。若你透過 Email 回報問題，信件中的聯絡信箱、內容與隨附的 App／iOS 版本與機型代號僅用於協助排查與回覆。</p>
+      <p>連結會保留在你的帳號中，直到你自行刪除個別連結或刪除帳號。將連結標記為「封存」只會移至「封存項目」，不會刪除資料。裝置上的暫存資料可能保留至下次同步、更新或移除 App。</p>
+      <p>你可以隨時管理或刪除資料：</p>
+      <ul>
+        <li><strong>刪除單則連結</strong>：在「清單」中長按連結卡片，或在「封存項目」中向左滑動，選擇「刪除」。</li>
+        <li><strong>刪除帳號與全部雲端連結</strong>：前往「<strong>設定 → 帳號 → 帳號管理 → 刪除帳號</strong>」，並依畫面指示確認（若已使用 Apple 登入，系統會先重新驗證身分並撤銷 Apple 授權，再永久清除 Firestore 雲端連結與 Firebase 帳號）。</li>
+        <li><strong>透過 Email 提出請求</strong>：你也可以來信聯絡我們申請查詢、更正或刪除資料。</li>
+      </ul>
+      <p><strong>請注意</strong>：只從裝置移除 App 會保留雲端帳號與資料。若希望一併清除雲端資料，請先在 App 中完成「刪除帳號」再移除 App。刪除帳號不會取消已完成的買斷購買，日後仍可使用購買時的 Apple 帳號「還原購買」；Apple 與 RevenueCat 可能依其保留政策繼續保存必要的交易紀錄。</p>
+
+      <h2>7. 資料安全、跨境傳輸與兒童隱私</h2>
+      <p>我們採用傳輸加密（HTTPS/TLS）與 Firebase 帳號級安全規則，確保僅限已驗證的本人帳號能存取自身資料。由於 Firebase 與 RevenueCat 的雲端基礎設施可能位於不同國家或地區，資料可能會在你所在地區以外處理與儲存。</p>
+      <p>Catchup 晚點看並非專為未滿 13 歲兒童設計，我們不會刻意收集未滿法定年齡兒童的個人資料。本政策如因功能或法令變更而調整，將更新本頁日期並於重大變更時提供適當通知。</p>
+
+      <h2>8. 聯絡我們</h2>
+      <p>如對本隱私權政策、資料處理方式或帳號刪除有任何疑問，請來信：<a href="mailto:support@kennicraft.com?subject=%5BCatchup%20%E6%99%9A%E9%BB%9E%E7%9C%8B%5D%20Privacy%20Inquiry">support@kennicraft.com</a>，我們會在 30 天內回覆。</p>
+
+      <hr id="english" />
+
+      <h1>Catchup Privacy Policy</h1>
+      <p class="page-meta">Applies to: Catchup / 晚點看 (iOS / iPadOS) by Kennicraft · Last updated: December 28, 2026</p>
+
+      <p>Thank you for using <strong>Catchup (晚點看)</strong>, developed and maintained by Kennicraft. We respect your privacy and want to explain clearly how information is handled when you save links, sync across devices, fetch link previews, use the Home Screen widget, or purchase Catchup Pro.</p>
+      <p><strong>We do not show third-party ads, do not collect the Advertising Identifier (IDFA), do not sell your personal data, and do not use your saved links for cross-app or cross-site tracking.</strong></p>
+
+      <h2>1. Saving and Syncing Links</h2>
+      <p>When you share a link to Catchup from another app or browser, the URL, attached text, and share timestamp are first stored in a local inbox folder on your device (via App Group). The Share Extension does not connect to the network or load cloud SDKs. When you open Catchup, the app cleans known tracking parameters, detects the source platform, deduplicates items, imports the link into your account, and deletes the processed local inbox file.</p>
+      <p>We use <strong>Google Firebase Authentication</strong> to authenticate accounts and <strong>Cloud Firestore</strong> to store and sync your link list. Synced data includes:</p>
+      <ul>
+        <li>Account identifier (Firebase UID)</li>
+        <li>Original URL, cleaned canonical URL, and deduplication key</li>
+        <li>Source platform (YouTube, Threads, Instagram, Facebook, TikTok, X, or Web)</li>
+        <li>Title, thumbnail URL, and archive status (in List or Archived)</li>
+        <li>Timestamps for when a link was saved, archived, or last opened</li>
+      </ul>
+
+      <h2>2. Account and Sign-In</h2>
+      <p>When you open Catchup for the first time, the app automatically creates an <strong>anonymous account</strong> so you can start saving links immediately without registering. Even before signing in with Apple, imported links are stored in your cloud account.</p>
+      <p>To access the same list on other devices, you can link your account via <strong>Sign in with Apple</strong> under <strong>Settings → Account</strong> (if that Apple Account is already linked to another Catchup account, the app lets you switch and merge your links). Apple may share your name and email address—including Apple’s Hide My Email relay address—solely for authentication and account identification.</p>
+      <p>Accounts linked with Apple can sign out under <strong>Settings → Account → Sign Out</strong>. Signing out keeps your existing account and links in the cloud while switching the device to a new anonymous account; signing in again with the same Apple Account restores access to your links.</p>
+
+      <h2>3. Link Previews, External Links, and Widget</h2>
+      <p>To retrieve titles and thumbnails, your device may connect directly in the background to the link’s source website (reading Open Graph metadata in the page <code>&lt;head&gt;</code>), image hosts, or YouTube’s public oEmbed service. Those third-party services may receive the requested URL, your IP address, and standard network request headers.</p>
+      <p>Tapping a link opens the native app (via Universal Links) or an in-app Safari view. Any external app or website you open is governed by its own privacy policy.</p>
+      <p>Catchup caches links and thumbnail images locally on your device and shares a snapshot of recent links (up to 300 items) and Pro status via App Group with the <strong>Daily Pick (每日一則)</strong> Home Screen widget. The widget does not connect to Firebase. If you add the widget to your Home Screen, anyone who can see your Home Screen may see the displayed link title and source.</p>
+
+      <h2>4. Purchases and Restoring Pro</h2>
+      <p><strong>Catchup Pro</strong> is a one-time non-consumable purchase processed exclusively by the Apple App Store. We use <strong>RevenueCat</strong>—with your Firebase UID, transaction records, and device metadata—to verify purchases, unlock Pro features, and restore purchases across devices using the same Apple Account. Catchup never receives or stores your full payment card details.</p>
+
+      <h2>5. Third-Party Service Providers</h2>
+      <p>To provide core functionality, Catchup relies on the following providers (each operating under its own privacy policy):</p>
+      <ul>
+        <li><strong>Apple</strong>: Sign in with Apple and App Store in-app purchases</li>
+        <li><strong>Google Firebase</strong>: Firebase Authentication and Cloud Firestore for account management and link sync</li>
+        <li><strong>RevenueCat</strong>: In-app purchase verification and Pro entitlement management</li>
+        <li><strong>Link source websites and public preview endpoints (such as YouTube oEmbed)</strong>: Contacted directly from your device to fetch titles and thumbnails</li>
+      </ul>
+      <p>We do not integrate advertising networks or data brokers, and we never sell your data.</p>
+
+      <h2>6. Data Use, Retention, and Deletion</h2>
+      <p>We use the data above strictly to provide link saving, cloud sync, link previews, account management, purchase verification, and user support. If you email us for support, your message, email address, and optional app/iOS version and device model are used solely to help resolve your issue.</p>
+      <p>Saved links remain in your account until you delete them or delete your account. Archiving a link moves it to Archived rather than deleting it. Local cached files remain until the next sync, update, or app removal.</p>
+      <p>You can manage or delete your data at any time:</p>
+      <ul>
+        <li><strong>Delete individual links</strong>: Long-press a link card in your List, or swipe left in Archived, and choose Delete.</li>
+        <li><strong>Delete your account and all cloud links</strong>: Go to <strong>Settings → Account → Account Management → Delete Account</strong> and follow the confirmation prompts. For Apple-linked accounts, you will be asked to reauthenticate with Apple so we can revoke your Sign in with Apple authorization before permanently deleting your Firestore data and Firebase account.</li>
+        <li><strong>Email requests</strong>: Contact us below to request access, correction, or deletion of your data.</li>
+      </ul>
+      <p><strong>Important</strong>: Simply uninstalling the app does not delete your cloud account. To erase cloud data as well, complete in-app account deletion before uninstalling. Deleting your account does not cancel completed purchases—you can still restore Pro later with the purchasing Apple Account. Apple and RevenueCat may retain transaction records under their own retention policies.</p>
+
+      <h2>7. Security, International Transfers, and Children’s Privacy</h2>
+      <p>We protect data using encryption in transit (HTTPS/TLS) and per-user Firebase Firestore security rules so only your authenticated account can read or write your data. Because Firebase and RevenueCat operate global cloud infrastructure, your data may be processed and stored outside your country or region.</p>
+      <p>Catchup is not directed to children under 13, and we do not knowingly collect personal data from children. If we update this policy due to feature or legal changes, we will revise the date above and provide appropriate notice for material changes.</p>
+
+      <h2>8. Contact Us</h2>
+      <p>If you have questions about this Privacy Policy, data practices, or deletion requests, please email: <a href="mailto:support@kennicraft.com?subject=%5BCatchup%20%E6%99%9A%E9%BB%9E%E7%9C%8B%5D%20Privacy%20Inquiry">support@kennicraft.com</a></p>
+
+      <p class="page-meta">回到 <a href="/catchup/">Catchup 晚點看 產品頁</a> · <a href="/privacy/">隱私政策總覽</a></p>
+    </article>
+  </div>
+</Base>

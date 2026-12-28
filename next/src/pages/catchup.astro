@@ -1,0 +1,450 @@
+---
+import Base from "../layouts/Base.astro";
+import CatchupPreviewCard from "../components/catchup/CatchupPreviewCard.astro";
+import { appStoreUrl } from "../lib/appLinks";
+
+const downloadHero = appStoreUrl("catchup", "kennicraft_product_catchup_hero");
+const downloadFooter = appStoreUrl("catchup", "kennicraft_product_catchup_footer");
+
+const steps = [
+  {
+    num: "01",
+    title: "從其他 App 分享連結",
+    body: "在 YouTube、Threads、Instagram、Facebook、TikTok、X 或瀏覽器點一下「分享」，選擇「晚點看」。寫入收件匣後自動關閉，不中斷原本的瀏覽。",
+  },
+  {
+    num: "02",
+    title: "自動依平台分類與去重",
+    body: "開啟 App 後自動清理追蹤參數並依來源平台分類。重複分享的連結會移回清單上方，不會產生兩筆；沒有縮圖的社群貼文也以清楚的文字卡片呈現。",
+  },
+  {
+    num: "03",
+    title: "回到原 App 觀看，看完即封存",
+    body: "點擊卡片直接喚醒原本的 App（沒安裝則以內建 Safari 開啟），保留影音播放與留言互動。回到「晚點看」時可一鍵封存或留在清單。",
+  },
+];
+
+const features = [
+  {
+    tag: "分享即存",
+    title: "一秒寫入收件匣，不跳轉不打斷",
+    body: "分享面板不連網、不切畫面，記下網址與附帶文字後自動收起；第一次開啟前也能直接從其他 App 分享存入。",
+  },
+  {
+    tag: "自動分流",
+    title: "不用自己建資料夾與標籤",
+    body: "自動辨識 YouTube、Threads、Instagram、Facebook、TikTok、X 與一般網頁，頂部膠囊篩選列只顯示目前有連結的平台。",
+  },
+  {
+    tag: "卡片牆",
+    title: "圖片卡與文字卡自然錯落",
+    body: "兩欄瀑布流卡片牆（iPad 自動擴充至 3–4 欄），YouTube 與網頁顯示縮圖，沒有縮圖的貼文改用大字標題卡片，一樣好讀。",
+  },
+  {
+    tag: "幫我挑一則",
+    title: "不知道看哪則，讓它隨機開一則",
+    body: "清單變長時按一下「幫我挑一則」，依目前篩選範圍隨機挑一則未鎖定的連結直接開啟；從連結回來時也會貼心詢問是否封存。",
+  },
+  {
+    tag: "免先註冊",
+    title: "打開就能用，需要時再登入 Apple",
+    body: "首次啟動自動建立匿名帳號並同步雲端，沒有註冊門檻。想在 iPhone 與 iPad 共用清單時，隨時可在設定頁使用 Apple 登入。",
+  },
+  {
+    tag: "每日一則",
+    title: "主畫面小工具喚醒放久的連結",
+    body: "晚點看 Pro 專屬小工具，每天從加入清單滿 3 天的連結中挑選一則放上主畫面，點一下直接打開，支援小尺寸與中尺寸。",
+  },
+];
+
+const platforms = [
+  { name: "YouTube", detail: "影片・Shorts・直播" },
+  { name: "Threads", detail: "串文・個人頁" },
+  { name: "Instagram", detail: "貼文・Reel" },
+  { name: "Facebook", detail: "貼文・Reel・影片" },
+  { name: "TikTok", detail: "短影音・貼文" },
+  { name: "X", detail: "貼文・個人頁" },
+  { name: "網頁", detail: "任何 http / https 連結" },
+];
+
+const planRows = [
+  { feature: "儲存連結", free: "不限", pro: "不限" },
+  { feature: "開啟清單中的連結", free: "最早 30 則", pro: "全部" },
+  { feature: "小工具「每日一則」", free: "—", pro: "包含" },
+  { feature: "封存項目與全文搜尋", free: "包含", pro: "包含" },
+  { feature: "Apple 登入跨裝置同步", free: "包含", pro: "包含" },
+  { feature: "廣告與跨 App 追蹤", free: "無", pro: "無" },
+];
+
+const faqs = [
+  {
+    q: "晚點看是免費的嗎？Pro 是訂閱制嗎？",
+    a: "晚點看可以免費下載，沒有廣告，也不限儲存連結的總筆數。晚點看 Pro 是一次性買斷（NT$190，實際價格以 App Store 顯示為準），一次購買、永久使用，不是月費或年費訂閱。",
+  },
+  {
+    q: "免費版清單超過 30 則就不能再存連結了嗎？",
+    a: "還是可以繼續儲存。免費版不會在分享當下擋下任何連結；超過 30 則時，清單中較新加入的連結會先暫時鎖定，每封存或刪除一則較早的連結，就會自動解鎖一則。升級 Pro 則可隨時開啟清單中的所有連結，並解鎖主畫面「每日一則」小工具。",
+  },
+  {
+    q: "為什麼點開連結會跳回原 App，而不是做成閱讀器？",
+    a: "日常收藏的內容常包含 YouTube 影片、Instagram Reels、Threads 串文與留言互動，純文字網頁閱讀器往往抓不到或失去互動體驗。晚點看專注做跨平台清單，點開優先喚醒原本的 App；如果裝置沒有安裝該 App，會自動改用內建 Safari 開啟。",
+  },
+  {
+    q: "需要註冊帳號才能用嗎？換手機怎麼辦？",
+    a: "不用先註冊，打開 App 即可直接儲存與使用，系統會建立匿名帳號將連結儲存在雲端。若想在多部裝置（例如 iPhone 與 iPad）查看同一份清單，或避免移除 App 後找不回匿名帳號，隨時可在「設定 → 帳號」使用 Apple 登入。",
+  },
+  {
+    q: "我的連結與隱私安全嗎？",
+    a: "本 App 不刊登廣告、不收集廣告識別碼（IDFA），也不會將你的連結用於跨 App 追蹤。每個帳號的雲端資料皆受存取規則保護，並可隨時於「設定 → 帳號 → 帳號管理 → 刪除帳號」永久清除帳號與全部連結。完整說明請見隱私權政策。",
+  },
+  {
+    q: "支援哪些裝置與系統版本？",
+    a: "支援 iPhone 與 iPad（需要 iOS 26 / iPadOS 26 以上版本），依系統語言自動顯示「晚點看」、「晚点看」或「Catchup」。",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<Base
+  title="Catchup 晚點看 — 跨平台連結清單｜YouTube、Threads、IG 分享一秒存（iOS）｜Kennicraft"
+  description="Catchup 晚點看是專為 iPhone 與 iPad 設計的跨平台連結清單 App：從 YouTube、Threads、Instagram、Facebook、TikTok、X 與網頁分享一秒存入，自動依平台分類、點開回原 App 觀看。免費無廣告，一次購買永久使用 Pro。"
+  theme="catchup"
+  current="apps"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href="https://kennicraft.com/catchup/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Catchup 晚點看 — 把分散各處的連結收進同一份清單" />
+    <meta property="og:description" content="從 IG、Threads、YouTube 和網頁一秒分享存入，自動依來源分類、點開回到原 App。無廣告、免先註冊、一次性買斷 Pro。" />
+    <meta property="og:url" content="https://kennicraft.com/catchup/" />
+    <meta property="og:site_name" content="Kennicraft" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:image" content="https://kennicraft.com/assets/catchup/icon-160.png" />
+
+    <script is:inline type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Catchup 晚點看",
+      "alternateName": "晚點看",
+      "operatingSystem": "iOS 26+, iPadOS 26+",
+      "applicationCategory": "UtilitiesApplication",
+      "inLanguage": ["zh-Hant", "zh-Hans", "en"],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "免費版（無廣告、儲存連結不限）",
+          "price": "0",
+          "priceCurrency": "TWD"
+        },
+        {
+          "@type": "Offer",
+          "name": "晚點看 Pro（一次性買斷）",
+          "price": "190",
+          "priceCurrency": "TWD"
+        }
+      ],
+      "downloadUrl": "https://apps.apple.com/tw/app/id6848051606",
+      "softwareVersion": "1.0",
+      "author": { "@type": "Organization", "name": "Kennicraft", "url": "https://kennicraft.com/" },
+      "description": "跨平台連結清單 iOS App，整合 YouTube、Threads、Instagram、Facebook、TikTok、X 與網頁分享存入，自動分類與去重，支援幫我挑一則與每日一則主畫面小工具。"
+    }
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script is:inline type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Kennicraft", "item": "https://kennicraft.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Catchup 晚點看", "item": "https://kennicraft.com/catchup/" }
+      ]
+    }
+    </script>
+  </Fragment>
+
+  <!-- Open Hero -->
+  <section class="pt-24 md:pt-28 pb-12 md:pb-20">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6">
+          <div class="flex items-center gap-3.5 mb-6">
+            <img
+              src="/assets/catchup/icon-160.png"
+              alt="Catchup 晚點看 App icon"
+              width="56"
+              height="56"
+              fetchpriority="high"
+              class="w-14 h-14 rounded-[15px] border border-line"
+            />
+            <div>
+              <span class="inline-block font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                Catchup 晚點看 · iOS
+              </span>
+              <p class="mt-0.5 text-[13.5px] text-fg-3">跨平台連結清單</p>
+            </div>
+          </div>
+
+          <h1 class="text-[38px] sm:text-[48px] md:text-[54px] font-bold text-fg leading-[1.1] tracking-display-xl">
+            把分散各處的連結<br />收進同一份清單
+          </h1>
+          <p class="mt-5 text-[16.5px] md:text-[17.5px] leading-[1.7] text-fg-3 max-w-[31em]">
+            在 YouTube、Threads、Instagram、Facebook、TikTok、X 或網頁看到想留的內容，點一下「分享」就存好。不用建資料夾、不用先註冊，點開直接回到原 App 觀看。
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={downloadHero}
+              class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline transition-all duration-200 hover:opacity-90 active:scale-[0.97]"
+            >
+              <span>App Store 免費下載</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a
+              href="#pricing"
+              class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14.5px] font-[500] no-underline transition-colors hover:border-fg"
+            >
+              免費版與 Pro
+            </a>
+          </div>
+
+          <p class="mt-4 font-mono text-[12px] text-fg-4">
+            免費下載 · iPhone 與 iPad · 無廣告 · 一次買斷 Pro
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <CatchupPreviewCard />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三步驟運作方式 -->
+  <section id="how-it-works" class="py-12 md:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[600px] mb-9">
+        <p class="font-mono text-[12px] text-primary mb-2">HOW IT WORKS</p>
+        <h2 class="text-[28px] md:text-[36px] font-bold text-fg leading-[1.15]">把連結留到晚點看，只要三個動作</h2>
+        <p class="mt-2 text-[15.5px] text-fg-3 leading-[1.65]">
+          不把收藏藏進聊天室或開不完的瀏覽器分頁，也不用替自己整理一堆資料夾。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {steps.map((step) => (
+          <div class="surface-card p-6 md:p-7 flex flex-col">
+            <span class="font-mono text-[12.5px] text-primary bg-primary-tint self-start px-2.5 py-0.5 rounded-full mb-4">
+              {step.num}
+            </span>
+            <h3 class="text-[20px] font-bold text-fg leading-[1.3]">{step.title}</h3>
+            <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.7]">{step.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心功能 -->
+  <section class="py-12 md:py-20">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[600px] mb-10">
+        <p class="font-mono text-[12px] text-primary mb-2">FEATURES</p>
+        <h2 class="text-[28px] md:text-[38px] font-bold text-fg leading-[1.15]">只留用得到的整理工具</h2>
+        <p class="mt-2.5 text-[16px] text-fg-3 leading-[1.65]">
+          專注把分享存入、找回連結與封存整理做到順手，不加多餘的社群干擾或進度壓力。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {features.map((feat) => (
+          <div class="spring-card surface-card p-6 flex flex-col">
+            <span class="self-start font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-4">
+              {feat.tag}
+            </span>
+            <h3 class="text-[19px] font-bold text-fg leading-[1.3]">{feat.title}</h3>
+            <p class="mt-2.5 text-[14.5px] text-fg-3 leading-[1.65]">{feat.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 支援來源與網址清洗 -->
+  <section id="platforms" class="py-12 md:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="surface-card p-7 md:p-8 flex flex-col justify-between gap-6">
+        <div>
+          <span class="font-mono text-[12px] text-primary">SUPPORTED PLATFORMS</span>
+          <h2 class="mt-2 text-[24px] md:text-[28px] font-bold text-fg">自動辨識 6 大社群平台與一般網頁</h2>
+          <p class="mt-2.5 text-[15px] text-fg-3 leading-[1.7]">
+            依網域自動分流並標示來源，點擊連結會優先喚醒原生 App，完整保留短影音播放器與留言區體驗；沒安裝時自動改以內建 Safari 開啟。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {platforms.map((p) => (
+            <span class="text-[13px] px-3.5 py-1.5 rounded-full bg-bg border border-line text-fg-2">
+              <strong class="font-[600] text-fg">{p.name}</strong>
+              <span class="text-fg-4"> · {p.detail}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div class="surface-card p-7 md:p-8 flex flex-col justify-between gap-6">
+        <div>
+          <span class="font-mono text-[12px] text-primary">CLEAN &amp; RELIABLE</span>
+          <h2 class="mt-2 text-[24px] md:text-[28px] font-bold text-fg">網址清理、去重與全文搜尋</h2>
+          <p class="mt-2.5 text-[15px] text-fg-3 leading-[1.7]">
+            匯入連結時只移除已知追蹤參數（例如 <code>utm_*</code>、<code>fbclid</code>、<code>igsh</code>、<code>si</code>），保留內容定位參數與原始網址；同一則連結重複分享會自動移回清單上方。
+          </p>
+        </div>
+        <ul class="space-y-2 text-[14.5px] text-fg-2 list-disc pl-5 m-0">
+          <li>清單與「封存項目」皆可透過標題、網址或作者帳號快速搜尋</li>
+          <li>封存與刪除當下皆提供「復原」提示，不怕誤觸</li>
+          <li>不刊登廣告、不做跨 App 追蹤，可隨時在 App 內永久刪除帳號</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 免費版與 Pro 比較 -->
+  <section id="pricing" class="py-12 md:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[640px] mb-8">
+        <p class="font-mono text-[12px] text-primary mb-2">FREE &amp; PRO</p>
+        <h2 class="text-[28px] md:text-[36px] font-bold text-fg leading-[1.15]">免費版與 Pro：一次購買，永久使用</h2>
+        <p class="mt-2 text-[15.5px] text-fg-3 leading-[1.65]">
+          核心體驗與跨裝置同步免費使用，不設儲存總數上限；需要開啟超過 30 則清單連結與「每日一則」小工具時，再一次買斷升級 Pro，沒有訂閱月費。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 surface-card overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-line text-[13px] font-mono text-fg-4">
+                <th class="py-4 px-5 font-[500]">項目</th>
+                <th class="py-4 px-5 font-[500] text-center">免費版</th>
+                <th class="py-4 px-5 font-[700] text-primary text-center">晚點看 Pro</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line text-[14.5px]">
+              {planRows.map((row) => (
+                <tr>
+                  <td class="py-4 px-5 font-[600] text-fg">{row.feature}</td>
+                  <td class="py-4 px-5 text-center text-fg-3">{row.free}</td>
+                  <td class="py-4 px-5 text-center font-[600] text-fg bg-primary-tint/35">{row.pro}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lg:col-span-5 surface-card p-6 md:p-8 flex flex-col justify-between gap-6">
+          <div>
+            <span class="inline-block font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+              一次性買斷 · 非訂閱
+            </span>
+            <h3 class="mt-4 text-[26px] md:text-[30px] font-bold text-fg">
+              晚點看 Pro · NT$190
+            </h3>
+            <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.7]">
+              一次購買，永久使用。實際金額依所在地區 App Store 顯示為準。
+            </p>
+            <ul class="mt-4 space-y-2 text-[14.5px] text-fg-2 list-disc pl-5">
+              <li>開啟清單中的所有連結（不受 30 則限制）</li>
+              <li>解鎖主畫面小工具「每日一則」（每天從加入清單滿 3 天的連結挑一則）</li>
+              <li>同一個 Apple 帳號在其他裝置可透過「還原購買」啟用</li>
+            </ul>
+          </div>
+          <p class="font-mono text-[12px] text-fg-4">
+            免費版清單超過 30 則時，每封存一則就能解鎖一則，不花錢也能順暢整理。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-12 md:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="mb-7">
+        <h2 class="text-[28px] md:text-[34px] font-bold text-fg leading-[1.15]">常見問題</h2>
+        <p class="mt-2 text-[15px] text-fg-3">關於免費上限、一次性買斷、帳號同步與隱私保護。</p>
+      </div>
+
+      <div class="studio-faq divide-y divide-line border-y border-line">
+        {faqs.map((item) => (
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[17px] font-bold text-fg leading-[1.4]">
+              <span>{item.q}</span>
+              <span aria-hidden="true" class="faq-plus shrink-0 font-mono text-[20px] font-[400] text-fg-4 transition-transform duration-200">+</span>
+            </summary>
+            <p class="mt-3 pr-8 text-[15px] text-fg-3 leading-[1.7] max-w-[70ch]">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 下載與支援 -->
+  <section id="support" class="pt-8 pb-6">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="surface-card p-7 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="flex items-center gap-4">
+          <img
+            src="/assets/catchup/icon-160.png"
+            alt=""
+            width="56"
+            height="56"
+            class="w-14 h-14 rounded-[15px] border border-line shrink-0"
+          />
+          <div>
+            <h2 class="text-[24px] md:text-[28px] font-bold text-fg">Catchup 晚點看｜跨平台連結清單</h2>
+            <p class="mt-1 text-[15px] text-fg-3">iPhone 與 iPad 免費下載，無廣告，一次購買永久使用 Pro。</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href={downloadFooter}
+            class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline hover:opacity-90 transition-opacity"
+          >
+            <span>前往 App Store</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a
+            href="/privacy/catchup/"
+            class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors"
+          >
+            隱私政策
+          </a>
+          <a
+            href="/contact/"
+            class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors"
+          >
+            聯絡與支援
+          </a>
+          <a
+            href="mailto:support@kennicraft.com?subject=%5BCatchup%20%E6%99%9A%E9%BB%9E%E7%9C%8B%5D%20%E5%95%8F%E9%A1%8C%E5%9B%9E%E5%A0%B1"
+            class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors"
+          >
+            寫信回報
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
