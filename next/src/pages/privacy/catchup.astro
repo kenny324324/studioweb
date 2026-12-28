@@ -38,8 +38,8 @@ import Base from "../../layouts/Base.astro";
 
       <h2>2. 帳號與登入</h2>
       <p>第一次開啟 App 時，系統會自動建立一個<strong>匿名帳號</strong>，無須先註冊即可開始使用。即使尚未使用 Apple 登入，已匯入的連結仍會儲存在你的雲端帳號中。</p>
-      <p>當你想在其他裝置上查看同一份清單時，可以隨時在「<strong>設定 → 帳號</strong>」選擇使用 <strong>Sign in with Apple</strong> 登入（若該 Apple 帳號已連結另一份清單，系統會詢問是否切換並合併連結）。Apple 可能提供姓名與電子郵件地址（包含 Apple 的「隱藏我的電子郵件」中繼信箱），僅供帳號驗證與識別使用。</p>
-      <p>已使用 Apple 登入的帳號可於「設定 → 帳號」選擇「登出」。登出後，原本帳號與連結會保留在雲端，這部裝置則會改用新的匿名帳號；再次使用同一個 Apple 帳號登入即可查看原本的連結。</p>
+      <p>當你想在其他裝置上查看同一份清單時，可以隨時透過<strong>設定最上面的帳號卡</strong>選擇使用 <strong>Sign in with Apple</strong> 登入（若該 Apple 帳號已連結另一份清單，系統會詢問是否切換並合併連結）。Apple 可能提供姓名與電子郵件地址（包含 Apple 的「隱藏我的電子郵件」中繼信箱），僅供帳號驗證與識別使用。</p>
+      <p>已使用 Apple 登入的帳號可透過設定最上面的帳號卡選擇「登出」。登出後，原本帳號與連結會保留在雲端，這部裝置則會改用新的匿名帳號；再次使用同一個 Apple 帳號登入即可查看原本的連結。</p>
 
       <h2>3. 連結預覽、開啟外部連結與小工具</h2>
       <p>為了取得標題與縮圖，裝置可能在背景直接連線到連結的來源網站（僅讀取網頁開頭的 Open Graph 標籤）、圖片主機或 YouTube 公開的 oEmbed 預覽服務。這些第三方服務可能收到該網址、你的 IP 位址與一般網路請求標頭資訊。</p>
@@ -65,7 +65,7 @@ import Base from "../../layouts/Base.astro";
       <p>你可以隨時管理或刪除資料：</p>
       <ul>
         <li><strong>刪除單則連結</strong>：在「清單」中長按連結卡片，或在「封存項目」中向左滑動，選擇「刪除」。</li>
-        <li><strong>刪除帳號與全部雲端連結</strong>：前往「<strong>設定 → 帳號 → 帳號管理 → 刪除帳號</strong>」，並依畫面指示確認（若已使用 Apple 登入，系統會先重新驗證身分並撤銷 Apple 授權，再永久清除 Firestore 雲端連結與 Firebase 帳號）。</li>
+        <li><strong>刪除帳號與全部雲端連結</strong>：前往「<strong>設定 → 一般 → 帳號管理 → 刪除帳號</strong>」，並依畫面指示確認（若已使用 Apple 登入，系統會先重新驗證身分並撤銷 Apple 授權，再永久清除 Firestore 雲端連結與 Firebase 帳號）。</li>
         <li><strong>透過 Email 提出請求</strong>：你也可以來信聯絡我們申請查詢、更正或刪除資料。</li>
       </ul>
       <p><strong>請注意</strong>：只從裝置移除 App 會保留雲端帳號與資料。若希望一併清除雲端資料，請先在 App 中完成「刪除帳號」再移除 App。刪除帳號不會取消已完成的買斷購買，日後仍可使用購買時的 Apple 帳號「還原購買」；Apple 與 RevenueCat 可能依其保留政策繼續保存必要的交易紀錄。</p>
@@ -98,8 +98,8 @@ import Base from "../../layouts/Base.astro";
 
       <h2>2. Account and Sign-In</h2>
       <p>When you open Catchup for the first time, the app automatically creates an <strong>anonymous account</strong> so you can start saving links immediately without registering. Even before signing in with Apple, imported links are stored in your cloud account.</p>
-      <p>To access the same list on other devices, you can link your account via <strong>Sign in with Apple</strong> under <strong>Settings → Account</strong> (if that Apple Account is already linked to another Catchup account, the app lets you switch and merge your links). Apple may share your name and email address—including Apple’s Hide My Email relay address—solely for authentication and account identification.</p>
-      <p>Accounts linked with Apple can sign out under <strong>Settings → Account → Sign Out</strong>. Signing out keeps your existing account and links in the cloud while switching the device to a new anonymous account; signing in again with the same Apple Account restores access to your links.</p>
+      <p>To access the same list on other devices, you can link your account via <strong>Sign in with Apple</strong> from the <strong>account card at the top of Settings</strong> (if that Apple Account is already linked to another Catchup account, the app lets you switch and merge your links). Apple may share your name and email address—including Apple’s Hide My Email relay address—solely for authentication and account identification.</p>
+      <p>Accounts linked with Apple can sign out from the <strong>account card at the top of Settings</strong>. Signing out keeps your existing account and links in the cloud while switching the device to a new anonymous account; signing in again with the same Apple Account restores access to your links.</p>
 
       <h2>3. Link Previews, External Links, and Widget</h2>
       <p>To retrieve titles and thumbnails, your device may connect directly in the background to the link’s source website (reading Open Graph metadata in the page <code>&lt;head&gt;</code>), image hosts, or YouTube’s public oEmbed service. Those third-party services may receive the requested URL, your IP address, and standard network request headers.</p>
@@ -125,7 +125,7 @@ import Base from "../../layouts/Base.astro";
       <p>You can manage or delete your data at any time:</p>
       <ul>
         <li><strong>Delete individual links</strong>: Long-press a link card in your List, or swipe left in Archived, and choose Delete.</li>
-        <li><strong>Delete your account and all cloud links</strong>: Go to <strong>Settings → Account → Account Management → Delete Account</strong> and follow the confirmation prompts. For Apple-linked accounts, you will be asked to reauthenticate with Apple so we can revoke your Sign in with Apple authorization before permanently deleting your Firestore data and Firebase account.</li>
+        <li><strong>Delete your account and all cloud links</strong>: Go to <strong>Settings → General → Account Management → Delete Account</strong> and follow the confirmation prompts. For Apple-linked accounts, you will be asked to reauthenticate with Apple so we can revoke your Sign in with Apple authorization before permanently deleting your Firestore data and Firebase account.</li>
         <li><strong>Email requests</strong>: Contact us below to request access, correction, or deletion of your data.</li>
       </ul>
       <p><strong>Important</strong>: Simply uninstalling the app does not delete your cloud account. To erase cloud data as well, complete in-app account deletion before uninstalling. Deleting your account does not cancel completed purchases—you can still restore Pro later with the purchasing Apple Account. Apple and RevenueCat may retain transaction records under their own retention policies.</p>
