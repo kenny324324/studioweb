@@ -9,7 +9,7 @@
  *    （同時可填入 assets/monetization-config.js 讓網頁版公廁地圖同步顯示）。
  */
 
-export type GuideCategory = "toilet" | "pickup" | "mish" | "sideprofit" | "trails" | "camping" | "dev";
+export type GuideCategory = "toilet" | "pickup" | "mish" | "sideprofit" | "catchup" | "trails" | "camping" | "dev";
 
 export interface AffiliateOffer {
   id: string;
@@ -44,6 +44,7 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
       "shopee-spx-pickup-guide",
       "convenience-store-package-tracking",
       "taiwan-courier-tracking-guide",
+      "kpop-photocard-myship-pickup-tracking-guide",
     ],
   },
   {
@@ -57,6 +58,36 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
     slugs: [
       "japan-taobao-consolidation-parcel-guide",
       "international-parcel-customs-ezway",
+      "korea-weverse-album-shipping-ezway-guide",
+    ],
+  },
+  {
+    id: "shopee-concert-essentials",
+    partner: "蝦皮商城",
+    title: "演唱會看台＆夜排必備：望遠鏡、輕量行充、手燈電池與雨衣",
+    description: "出發去大巨蛋、高雄世運或林口體育館前一次補齊 8–10 倍輕量望遠鏡、全新 4 號鹼性電池與加厚雨衣。",
+    cta: "逛演唱會裝備",
+    url: "",
+    categories: ["toilet"],
+    slugs: [
+      "taiwan-concert-venue-toilet-exit-guide",
+      "kaohsiung-national-stadium-concert-guide",
+      "linkou-arena-concert-survival-guide",
+      "taipei-arena-ticc-zepp-concert-toilet-guide",
+      "taipei-nangang-songshan-dome-toilet",
+    ],
+  },
+  {
+    id: "shopee-kpop-packing-supplies",
+    partner: "蝦皮商城",
+    title: "收卡／出卡與代購包材補貨：硬卡套、卡膜、飛機盒與氣泡袋",
+    description: "打包小卡與專輯不踩損耗地雷，一次補齊高透平口卡膜、硬卡套、雙面紙板與破壞袋，降低每單包材成本。",
+    cta: "補貨包材耗材",
+    url: "",
+    categories: ["pickup", "sideprofit"],
+    slugs: [
+      "kpop-photocard-myship-pickup-tracking-guide",
+      "kpop-korea-proxy-group-order-profit-guide",
     ],
   },
 
@@ -90,6 +121,10 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
     url: "",
     categories: ["toilet"],
     slugs: [
+      "taiwan-concert-venue-toilet-exit-guide",
+      "kaohsiung-national-stadium-concert-guide",
+      "linkou-arena-concert-survival-guide",
+      "taipei-arena-ticc-zepp-concert-toilet-guide",
       "taiwan-new-year-eve-toilet-guide",
       "taipei-101-new-year-eve-toilet",
       "kaohsiung-station-formosa-dreammall-toilet",
@@ -114,6 +149,10 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
     url: "",
     categories: ["toilet"],
     slugs: [
+      "taiwan-concert-venue-toilet-exit-guide",
+      "kaohsiung-national-stadium-concert-guide",
+      "linkou-arena-concert-survival-guide",
+      "taipei-arena-ticc-zepp-concert-toilet-guide",
       "taiwan-new-year-eve-toilet-guide",
       "taipei-101-new-year-eve-toilet",
       "kaohsiung-station-formosa-dreammall-toilet",

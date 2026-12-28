@@ -1,0 +1,312 @@
+---
+export type VisualDiagramId =
+  | "concert-timeline"
+  | "korea-shipping-flow"
+  | "pickup-deadline-radar"
+  | "catchup-funnel"
+  | "kpop-profit-waterfall";
+
+interface Props {
+  diagram: VisualDiagramId;
+}
+
+const { diagram } = Astro.props;
+---
+
+{diagram === "concert-timeline" && (
+  <section
+    aria-label="演唱會開演前中後避排隊時間軸"
+    class="not-prose my-7 rounded-[22px] border border-line bg-surface p-5 sm:p-6"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+          VISUAL TIMELINE · 避排隊黃金時間軸
+        </span>
+        <h2 class="mt-1.5 text-[18px] font-bold text-fg">看韓星演唱會「不卡女廁、不擠散場」4 階段節奏</h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="rounded-[16px] border border-line bg-bg p-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11.5px] font-bold text-[#15803d] bg-[#dcfce7] px-2 py-0.5 rounded-full">開演前 90 分</span>
+            <span class="font-mono text-[11px] text-fg-4">01</span>
+          </div>
+          <p class="mt-2.5 text-[14.5px] font-bold text-fg">前一站商場滿血補齊</p>
+          <p class="mt-1 text-[12.5px] text-fg-3 leading-[1.55]">先在左營新光、漢神巨蛋、機捷 A8 環球或南港 CITYLINK 上完廁所再進站。</p>
+        </div>
+      </div>
+
+      <div class="rounded-[16px] border border-line bg-bg p-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11.5px] font-bold text-[#0062cc] bg-[#dbeafe] px-2 py-0.5 rounded-full">開演前 45 分</span>
+            <span class="font-mono text-[11px] text-fg-4">02</span>
+          </div>
+          <p class="mt-2.5 text-[14.5px] font-bold text-fg">最後安全解決窗口</p>
+          <p class="mt-1 text-[12.5px] text-fg-3 leading-[1.55]">領完場外應援後趁人潮未進館，善用隔壁田徑場、世貿一館或松菸分流。</p>
+        </div>
+      </div>
+
+      <div class="rounded-[16px] border border-[#f59e0b]/40 bg-[#fef3c7]/35 p-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11.5px] font-bold text-[#b45309] bg-[#fef3c7] px-2 py-0.5 rounded-full">開演前 30–5 分</span>
+            <span class="font-mono text-[11px] text-[#b45309]">高風險</span>
+          </div>
+          <p class="mt-2.5 text-[14.5px] font-bold text-fg">女廁死亡尖峰（35分+）</p>
+          <p class="mt-1 text-[12.5px] text-fg-3 leading-[1.55]">場館 1F 與捷運出口必排爆，改衝場內高樓層看台或直接進座別賭。</p>
+        </div>
+      </div>
+
+      <div class="rounded-[16px] border border-line bg-bg p-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11.5px] font-bold text-primary bg-primary-tint px-2 py-0.5 rounded-full">散場當下</span>
+            <span class="font-mono text-[11px] text-fg-4">04</span>
+          </div>
+          <p class="mt-2.5 text-[14.5px] font-bold text-fg">拉開一站＋離線地圖</p>
+          <p class="mt-1 text-[12.5px] text-fg-3 leading-[1.55]">避開最近捷運口：改搭世運免費接駁、北走 R18 或西走忠孝敦化進站。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+{diagram === "korea-shipping-flow" && (
+  <section
+    aria-label="韓國專輯集運三段換單號與免稅額度圖解"
+    class="not-prose my-7 rounded-[22px] border border-line bg-surface p-5 sm:p-6 space-y-5"
+  >
+    <div>
+      <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+        VISUAL FLOW · 韓國專輯跨境三段追蹤圖解
+      </span>
+      <h2 class="mt-1.5 text-[18px] font-bold text-fg">一圖看懂為什麼韓國買專輯會「換三次單號」</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <div class="rounded-[16px] border border-line bg-bg p-4 relative">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-[12px] font-bold flex items-center justify-center">1</span>
+          <span class="text-[14px] font-bold text-fg">韓國境內段</span>
+        </div>
+        <p class="text-[12.5px] text-fg-3 leading-[1.6]">Weverse / Ktown4u 發出 <strong>CJ 大韓通運／韓郵</strong> 單號送往韓倉。</p>
+        <p class="mt-2 font-mono text-[11px] text-primary bg-primary-tint inline-block px-2 py-0.5 rounded-full">關鍵：填對韓倉會員碼</p>
+      </div>
+
+      <div class="rounded-[16px] border border-primary/40 bg-bg p-4 relative">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-[12px] font-bold flex items-center justify-center">2</span>
+          <span class="text-[14px] font-bold text-fg">國際空運 ＋ 清關</span>
+        </div>
+        <p class="text-[12.5px] text-fg-3 leading-[1.6]">合箱出倉換成 <strong>EMS / DHL / 順豐 / 空運單號</strong>，抵台進海關。</p>
+        <p class="mt-2 font-mono text-[11px] text-[#b45309] bg-[#fef3c7] inline-block px-2 py-0.5 rounded-full">必做：EZ WAY 按申報相符</p>
+      </div>
+
+      <div class="rounded-[16px] border border-line bg-bg p-4 relative">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-[12px] font-bold flex items-center justify-center">3</span>
+          <span class="text-[14px] font-bold text-fg">台灣末端配送</span>
+        </div>
+        <p class="text-[12.5px] text-fg-3 leading-[1.6]">放行轉交 <strong>黑貓／新竹／郵局／超商</strong>，丟進取貨吧不漏領。</p>
+        <p class="mt-2 font-mono text-[11px] text-[#15803d] bg-[#dcfce7] inline-block px-2 py-0.5 rounded-full">提醒：最常忘記換這組單號</p>
+      </div>
+    </div>
+
+    <!-- EZ WAY 6-slot visual meter -->
+    <div class="rounded-[16px] border border-line bg-bg p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p class="text-[13.5px] font-bold text-fg">台灣個人海外網購免稅規則（單筆含運費 ≤ NT$2,000）</p>
+        <span class="font-mono text-[11.5px] text-fg-4">1/1 與 7/1 次數歸零</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="rounded-[12px] bg-surface p-3 border border-line">
+          <p class="font-mono text-[11.5px] text-fg-3 mb-2">上半年（1/1 – 6/30）免稅 6 次</p>
+          <div class="grid grid-cols-6 gap-1.5">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <span class="h-7 rounded-[8px] bg-[#dcfce7] text-[#15803d] font-mono text-[12px] font-bold flex items-center justify-center">
+                #{n}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div class="rounded-[12px] bg-surface p-3 border border-line">
+          <p class="font-mono text-[11.5px] text-fg-3 mb-2">下半年（7/1 – 12/31）免稅 6 次</p>
+          <div class="grid grid-cols-6 gap-1.5">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <span class="h-7 rounded-[8px] bg-[#dbeafe] text-[#0062cc] font-mono text-[12px] font-bold flex items-center justify-center">
+                #{n}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <p class="mt-2.5 text-[12px] text-fg-3">
+        <strong class="text-[#c81e1e]">第 7 次起：</strong>即使單筆低於 NT$2,000 也會課徵頻繁進口稅 → 同時買多通路特典建議先用韓倉合箱再出！
+      </p>
+    </div>
+  </section>
+)}
+
+{diagram === "pickup-deadline-radar" && (
+  <section
+    aria-label="追星收卡超商取貨期限視覺比較"
+    class="not-prose my-7 rounded-[22px] border border-line bg-surface p-5 sm:p-6 space-y-4"
+  >
+    <div>
+      <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+        DEADLINE RADAR · 防爆黑天數對照條
+      </span>
+      <h2 class="mt-1.5 text-[18px] font-bold text-fg">一眼分清 5 大收卡通路幾天會被退件</h2>
+    </div>
+
+    <div class="space-y-3">
+      <div class="rounded-[14px] border border-[#dc2626]/30 bg-bg p-3.5">
+        <div class="flex items-center justify-between gap-2 text-[13.5px] mb-1.5">
+          <span class="font-bold text-fg">蝦皮店到店 / 智取店（SPX）</span>
+          <span class="font-mono font-bold text-[#c81e1e] bg-[#fee2e2] px-2.5 py-0.5 rounded-full text-[12px]">僅 5 天 · 最易逾期</span>
+        </div>
+        <div class="h-2.5 rounded-full bg-surface overflow-hidden">
+          <div class="h-full rounded-full bg-[#dc2626]" style="width: 71%;"></div>
+        </div>
+        <p class="mt-1.5 text-[12px] text-fg-3">週五到店以為下週五再領，週三晚上就會被鎖櫃刷退！</p>
+      </div>
+
+      <div class="rounded-[14px] border border-line bg-bg p-3.5">
+        <div class="flex items-center justify-between gap-2 text-[13.5px] mb-1.5">
+          <span class="font-bold text-fg">7-ELEVEN 賣貨便 / 全家好賣+ / 萊賣貨</span>
+          <span class="font-mono font-bold text-[#15803d] bg-[#dcfce7] px-2.5 py-0.5 rounded-full text-[12px]">常溫 7 天</span>
+        </div>
+        <div class="h-2.5 rounded-full bg-surface overflow-hidden">
+          <div class="h-full rounded-full bg-[#16a34a]" style="width: 100%;"></div>
+        </div>
+        <p class="mt-1.5 text-[12px] text-fg-3">簡訊易被過濾進垃圾匣；建議拿到出貨截圖立刻丟進 Pickup 取貨吧 AI 辨識。</p>
+      </div>
+
+      <div class="rounded-[14px] border border-[#f59e0b]/40 bg-bg p-3.5">
+        <div class="flex items-center justify-between gap-2 text-[13.5px] mb-1.5">
+          <span class="font-bold text-fg">0 元純取貨（換卡／先匯款交貨便）</span>
+          <span class="font-mono font-bold text-[#b45309] bg-[#fef3c7] px-2.5 py-0.5 rounded-full text-[12px]">7 天 · 必帶實體證件</span>
+        </div>
+        <div class="h-2.5 rounded-full bg-surface overflow-hidden">
+          <div class="h-full rounded-full bg-[#d97706]" style="width: 100%;"></div>
+        </div>
+        <p class="mt-1.5 text-[12px] text-fg-3">收件人務必填證件本名（勿填追星暱稱），取貨時攜帶身分證或健保卡核對。</p>
+      </div>
+    </div>
+  </section>
+)}
+
+{diagram === "catchup-funnel" && (
+  <section
+    aria-label="跨平台追星連結匯流圖解"
+    class="not-prose my-7 rounded-[22px] border border-line bg-surface p-5 sm:p-6"
+  >
+    <div class="mb-4">
+      <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+        WORKFLOW VISUAL · 擺脫一人 LINE 群組
+      </span>
+      <h2 class="mt-1.5 text-[18px] font-bold text-fg">6 個散亂平台 → 1 秒收進同一份追星清單</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-center">
+      <!-- Left: 6 messy sources -->
+      <div class="md:col-span-5 grid grid-cols-2 gap-2">
+        {[
+          { name: "YouTube", desc: "直拍・40分團綜" },
+          { name: "Threads", desc: "應援地圖・出卡" },
+          { name: "X (Twitter)", desc: "站姐圖・韓翻" },
+          { name: "Instagram", desc: "Reels・聖地踩點" },
+          { name: "TikTok", desc: "Challenge 短片" },
+          { name: "網頁", desc: "搶票與場館攻略" },
+        ].map((src) => (
+          <div class="rounded-[12px] border border-line bg-bg px-3 py-2.5">
+            <p class="text-[13px] font-bold text-fg">{src.name}</p>
+            <p class="text-[11.5px] text-fg-3 mt-0.5">{src.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Middle arrow -->
+      <div class="md:col-span-1 flex md:flex-col items-center justify-center gap-1 py-1 text-primary font-mono text-[12px] font-bold">
+        <span class="hidden md:inline text-[22px]">&rarr;</span>
+        <span class="md:hidden text-[18px]">&darr;</span>
+        <span class="text-[10.5px] bg-primary-tint px-2 py-0.5 rounded-full whitespace-nowrap">1 秒分享</span>
+      </div>
+
+      <!-- Right: Catchup Inbox -->
+      <div class="md:col-span-5 rounded-[18px] border-2 border-primary/35 bg-bg p-4">
+        <div class="flex items-center gap-2.5 mb-3">
+          <img src="/assets/catchup/icon-160.png" alt="Catchup 晚點看" width="32" height="32" class="w-8 h-8 rounded-[8px] border border-line" />
+          <div>
+            <p class="text-[14px] font-bold text-fg leading-tight">Catchup 晚點看清單</p>
+            <p class="text-[11.5px] text-primary font-mono">自動分平台・去追蹤碼・不重複</p>
+          </div>
+        </div>
+        <ul class="space-y-1.5 text-[12.5px] text-fg-2 list-none p-0 m-0">
+          <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> 點開直接喚醒原 App 保有高清影音與留言</li>
+          <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> 選擇困難按「幫我挑一則」治好補檔囤積</li>
+          <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> 看完一鍵封存，隨時全文搜尋找回攻略</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+)}
+
+{diagram === "kpop-profit-waterfall" && (
+  <section
+    aria-label="30 張韓國回歸專拆售利潤蒸發瀑布圖"
+    class="not-prose my-7 rounded-[22px] border border-line bg-surface p-5 sm:p-6"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+          PROFIT WATERFALL · 30 張回歸專拆售實算
+        </span>
+        <h2 class="mt-1.5 text-[18px] font-bold text-fg">名義賺 NT$5,250 → 扣完隱形成本其實只剩 NT$950（5.1%）</h2>
+      </div>
+      <a
+        href="/sideprofit/tools/kpop-group-order-calculator/"
+        class="shrink-0 inline-flex items-center h-8 px-3.5 rounded-full bg-primary text-on-primary text-[12.5px] font-[500] no-underline hover:opacity-90"
+      >
+        自己試算這團 &rarr;
+      </a>
+    </div>
+
+    <div class="space-y-2.5">
+      {[
+        { label: "團員總實收（28 套全價＋2 套清倉）", val: "+NT$18,800", pct: "100%", w: "100%", color: "#1e6bc8" },
+        { label: "韓國官網 KRW 採購（含 1.5% 海外卡費）", val: "-NT$14,470", pct: "-77.0%", w: "77%", color: "#c8502f" },
+        { label: "韓國境內＋國際空運材積＆包稅", val: "-NT$2,380", pct: "-12.7%", w: "12.7%", color: "#e37434" },
+        { label: "硬卡套／卡膜／氣泡袋／飛機盒包材", val: "-NT$820", pct: "-4.4%", w: "4.4%", color: "#d97706" },
+        { label: "賣貨便／銀行轉帳雜支", val: "-NT$180", pct: "-1.0%", w: "1.5%", color: "#8e8e89" },
+      ].map((row) => (
+        <div class="rounded-[12px] bg-bg border border-line px-3.5 py-2.5">
+          <div class="flex items-center justify-between gap-2 text-[13px] mb-1.5">
+            <span class="text-fg-2 font-[500]">{row.label}</span>
+            <span class="font-mono font-bold text-fg whitespace-nowrap">
+              {row.val} <span class="text-fg-4 text-[11.5px] font-normal">({row.pct})</span>
+            </span>
+          </div>
+          <div class="h-2 rounded-full bg-surface overflow-hidden">
+            <div class="h-full rounded-full" style={`width: ${row.w}; background: ${row.color};`}></div>
+          </div>
+        </div>
+      ))}
+
+      <div class="rounded-[14px] border-2 border-[#16a34a]/40 bg-[#dcfce7]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p class="text-[13px] font-bold text-[#15803d]">最終真實淨利（ROI 5.3%）</p>
+          <p class="text-[11.5px] text-fg-3">只要多 2 筆買家未取跑單，整團直接倒貼！</p>
+        </div>
+        <div class="text-right">
+          <span class="font-mono text-[22px] font-bold text-[#15803d]">+NT$950</span>
+          <span class="ml-1.5 font-mono text-[12px] text-[#15803d] bg-[#dcfce7] px-2 py-0.5 rounded-full">毛利率 5.1%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

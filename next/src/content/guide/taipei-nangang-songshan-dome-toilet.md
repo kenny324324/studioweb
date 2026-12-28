@@ -109,6 +109,8 @@ label: "GUIDE"
 
 ## 延伸閱讀
 
+- [台灣演唱會場館求生總整理：全台 8 大場館公廁與散場對照表](/guide/taiwan-concert-venue-toilet-exit-guide/)
+- [台北小巨蛋、TICC 與 Zepp New Taipei 看演唱會攻略：90 間隱藏分流公廁與散場動線](/guide/taipei-arena-ticc-zepp-concert-toilet-guide/)
 - [台北市 1,232 間公廁地區總覽](/findtoilet/area/taipei/)（含 [南港區 59 間](/findtoilet/area/taipei/南港/)、[松山區 81 間](/findtoilet/area/taipei/松山/)、[大安區 107 間](/findtoilet/area/taipei/大安/)、[信義區 106 間](/findtoilet/area/taipei/信義/)）
 - [台北 101 跨年與大巨蛋找廁所：2027 交管、打烊後與散場攻略](/guide/taipei-101-new-year-eve-toilet/)
 - [台北信義區與西門町找廁所攻略：逛街看電影不排隊的實戰選擇](/guide/xinyi-ximen-toilet/)

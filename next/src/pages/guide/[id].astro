@@ -3,8 +3,11 @@ import Base from "../../layouts/Base.astro";
 import AppPromoCard from "../../components/AppPromoCard.astro";
 import AffiliateShelf from "../../components/AffiliateShelf.astro";
 import SupportCard from "../../components/SupportCard.astro";
+import GuideMiniMap from "../../components/guide/GuideMiniMap";
+import GuideVisualDiagram from "../../components/guide/GuideVisualDiagram.astro";
 import { getCollection, render } from "astro:content";
 import type { AppKey } from "../../lib/appLinks";
+import { getGuideVisuals } from "../../lib/guideVisuals";
 
 export async function getStaticPaths() {
   const posts = await getCollection("guide");
@@ -15,6 +18,9 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const canonical = `https://kennicraft.com/guide/${post.id}/`;
 const isEn = post.data.lang === "en";
+const visuals = getGuideVisuals(post.id, post.data.category);
+const ogImageUrl = `https://kennicraft.com${visuals.cover.ogSrc}`;
+
 const categorySuffix =
   post.data.category === "dev"
     ? " · 開發筆記"
@@ -26,11 +32,13 @@ const categorySuffix =
           ? isEn
             ? " · Profit Guide"
             : " · 副業利潤指南"
-          : post.data.category === "trails"
-            ? " · 步道攻略"
-            : post.data.category === "camping"
-              ? " · 露營避雷"
-              : "";
+          : post.data.category === "catchup"
+            ? " · 連結整理"
+            : post.data.category === "trails"
+              ? " · 步道攻略"
+              : post.data.category === "camping"
+                ? " · 露營避雷"
+                : "";
 
 const isTrailGuide = post.data.category === "trails";
 const isCampingGuide = post.data.category === "camping";
@@ -43,9 +51,11 @@ const promoApp: AppKey | "studio" =
         ? "mish"
         : post.data.category === "sideprofit"
           ? "sideprofit"
-          : post.id === "package-tracking-integration"
-            ? "pickup"
-            : "studio";
+          : post.data.category === "catchup"
+            ? "catchup"
+            : post.id === "package-tracking-integration"
+              ? "pickup"
+              : "studio";
 const pageTheme = isTrailGuide
   ? "trails"
   : isCampingGuide
@@ -68,6 +78,13 @@ const titleMatch = post.data.title.match(/^(.+?[：？])(.+)$/);
 const titleLines = titleMatch
   ? [titleMatch[1], titleMatch[2].trim()]
   : [post.data.title];
+
+const statToneClass: Record<string, string> = {
+  primary: "text-primary",
+  emerald: "text-[#15803d] dark:text-[#6cc4a4]",
+  amber: "text-[#b45309] dark:text-[#ffc570]",
+  red: "text-[#c81e1e] dark:text-[#f08a8f]",
+};
 ---
 <Base
   title={`${post.data.title}｜Kennicraft Guide`}
@@ -86,11 +103,19 @@ const titleLines = titleMatch
     <meta property="og:description" content={post.data.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={isEn ? "en_US" : "zh_TW"} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={post.data.title} />
+    <meta name="twitter:description" content={post.data.description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": post.data.title,
       "description": post.data.description,
+      "image": [ogImageUrl],
       "datePublished": post.data.date,
       "author": { "@type": "Person", "name": post.data.author },
       "publisher": { "@type": "Organization", "name": "Kennicraft" }
@@ -107,6 +132,53 @@ const titleLines = titleMatch
           ))}
         </h1>
       </header>
+
+      <!-- Editorial Photography Cover -->
+      <figure class="not-prose mt-5 mb-6">
+        <div class="overflow-hidden rounded-[20px] border border-line bg-surface">
+          <div class="aspect-[16/9] w-full overflow-hidden">
+            <img
+              src={visuals.cover.src}
+              alt={visuals.cover.alt}
+              width="1200"
+              height="675"
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+        {visuals.cover.credit && (
+          <figcaption class="mt-2 text-right font-mono text-[11px] text-fg-4">
+            {visuals.cover.credit}
+          </figcaption>
+        )}
+      </figure>
+
+      <!-- Key Stats Highlight Strip -->
+      {visuals.stats && visuals.stats.length > 0 && (
+        <div class="not-prose mb-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {visuals.stats.map((st) => (
+            <div class="rounded-[16px] border border-line bg-surface px-3.5 py-3">
+              <p class="text-[11px] font-mono text-fg-4 leading-snug">{st.label}</p>
+              <p class={`mt-1 text-[14.5px] sm:text-[15px] font-bold leading-snug ${statToneClass[st.tone ?? "primary"]}`}>
+                {st.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <!-- Embedded Interactive Geo Mini-Map (Toilet / Concert / Trail / Camping) -->
+      {visuals.map && (
+        <GuideMiniMap client:only="react" {...visuals.map} />
+      )}
+
+      <!-- Bespoke Visual Infographic (Wave 1-4 Workflows & Breakdowns) -->
+      {visuals.diagram && (
+        <GuideVisualDiagram diagram={visuals.diagram} />
+      )}
+
       {isTrailGuide ? (
         <a
           href="/trails/"

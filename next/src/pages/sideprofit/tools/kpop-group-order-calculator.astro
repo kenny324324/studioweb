@@ -1,0 +1,797 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { appStoreUrl } from "../../../lib/appLinks";
+
+const downloadCalc = appStoreUrl("sideprofit", "kc_sp_calc_kpop_gom", "global");
+
+const faqs = [
+  {
+    q: "How do I calculate the fair per-slot cost for a K-pop Group Order (GOM)?",
+    a: "Convert your total Korean Won (KRW) album or merch purchase into your home currency including your bank or PayPal FX markup (typically 1.5%–3.5%), add total EMS/DHL/K-address international shipping, customs/VAT, and domestic packaging supplies (toploaders, sleeves, mailers), then divide by the total number of claimed slots. That gives your exact break-even price per joiner so you never accidentally lose money hosting a GO.",
+  },
+  {
+    q: "Why do K-pop GOMs often lose money even when they charge EMS separately?",
+    a: "Four hidden costs quietly drain GO budgets: PayPal Goods & Services fees (or overseas card FX spread when paying Ktown4u, Weverse, or Korean proxies), volumetric weight jumps on posters/photobooks, customs handling charges, and unclaimed member slots or damaged pulls you have to discount. Building a 3%–5% buffer or tracking every KRW receipt in one project prevents surprise shortfalls.",
+  },
+  {
+    q: "How does Photocard Flip mode calculate Vinted, Depop, Mercari, and eBay fees?",
+    a: "Switch to Photocard Resale mode to pick built-in marketplace fee presets—Vinted (0% seller fee), Depop (~3.3% payment processing + fixed), Mercari (10% seller fee), or eBay (~13.25% + fixed)—or enter any custom percentage. The calculator subtracts platform fees, purchase cost, sleeves/toploaders, and seller-paid postage to show your real net profit, margin %, ROI %, and minimum break-even price.",
+  },
+  {
+    q: "Can I use this calculator for Taiwan (TWD) as well as US (USD), UK (GBP), and EU (EUR) group orders?",
+    a: "Yes. Tap USD $, GBP £, EUR €, or TWD NT$ at the top of the calculator. The KRW exchange rate pre-fills automatically for your selected currency, and you can overwrite the exact FX rate from your credit card statement or K-addy invoice at any time.",
+  },
+  {
+    q: "What is the easiest way to track multiple K-pop comebacks, GOMs, and photocard flips on iPhone?",
+    a: "SideProfit: Profit Tracker (iOS) lets you create one dedicated project per comeback GO or photocard store, enter KRW purchases with live conversion across 21 currencies, use Qty × Unit Price for bulk albums, attach K-addy and shipping receipts, and monitor real-time break-even progress—free for 1 active project with no login wall, no ads, and no IDFA tracking.",
+  },
+];
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "K-pop Group Order (GOM) & Photocard Profit Calculator",
+  url: "https://kennicraft.com/sideprofit/tools/kpop-group-order-calculator/",
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  author: { "@type": "Organization", name: "Kennicraft", url: "https://kennicraft.com/" },
+  description:
+    "Free K-pop Group Order (GOM) EMS split & photocard resale profit calculator. Convert KRW album costs to USD, GBP, EUR, or TWD, split international shipping, customs, and toploader packaging, or calculate Vinted, Depop, Mercari, and eBay photocard flip margins.",
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Kennicraft", item: "https://kennicraft.com/" },
+    { "@type": "ListItem", position: 2, name: "SideProfit", item: "https://kennicraft.com/sideprofit/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "K-pop Group Order & Photocard Calculator",
+      item: "https://kennicraft.com/sideprofit/tools/kpop-group-order-calculator/",
+    },
+  ],
+};
+---
+
+<Base
+  title="K-pop Group Order (GOM) & Photocard Profit Calculator (KRW → USD / GBP / EUR / TWD)｜SideProfit"
+  description="Free K-pop GOM EMS split & photocard resale profit calculator. Convert KRW album orders, split international shipping, customs, FX fees & toploaders, or model Vinted, Depop, Mercari & eBay photocard profit and break-even price."
+  theme="sideprofit"
+  current="apps"
+  lang="en"
+  backHref="/sideprofit/"
+  backLabel="SideProfit"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href="https://kennicraft.com/sideprofit/tools/kpop-group-order-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="K-pop Group Order (GOM) & Photocard Profit Calculator" />
+    <meta property="og:description" content="Calculate exact KRW-to-home-currency landed cost per slot, EMS & customs split, break-even claims, or Vinted/Depop/Mercari/eBay photocard flip profit." />
+    <meta property="og:url" content="https://kennicraft.com/sideprofit/tools/kpop-group-order-calculator/" />
+    <meta property="og:site_name" content="Kennicraft" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://kennicraft.com/assets/sideprofit/icon-160.png" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <!-- Header -->
+  <section class="pt-24 md:pt-28 pb-8 md:pb-10">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="max-w-[840px]">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+            Free K-pop GOM &amp; Reseller Tool · KRW Split
+          </span>
+          <span class="font-mono text-[12px] text-fg-4">USD $ · GBP £ · EUR € · TWD NT$</span>
+        </div>
+
+        <h1 class="text-[34px] sm:text-[44px] md:text-[50px] font-bold text-fg leading-[1.08] tracking-display-xl">
+          K-pop Group Order (GOM) &amp; Photocard Profit Calculator
+        </h1>
+        <p class="mt-4 text-[16px] md:text-[17px] leading-[1.7] text-fg-3">
+          Hosting a comeback <strong>K-pop Group Order (GO)</strong> from Weverse, Ktown4u, or a Korean proxy—or flipping photocards and POBs on <strong>Vinted, Depop, Mercari, or eBay</strong>? Split <strong>KRW stock costs, FX fees, EMS/DHL shipping, customs, and toploaders</strong> to see exact per-slot landed cost, real net profit, margin %, and break-even claims.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Calculator -->
+  <section class="pb-12 md:pb-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" data-kpop-calc>
+        <!-- Left: Inputs -->
+        <div class="lg:col-span-6 surface-card p-6 md:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-line">
+            <!-- Mode Switch -->
+            <div class="inline-flex p-1 rounded-full bg-bg border border-line" role="tablist" aria-label="Calculation mode">
+              <button type="button" role="tab" data-mode="gom" aria-selected="true" class="k-mode-btn px-3.5 py-1 rounded-full text-[12.5px] font-[600] bg-primary text-on-primary cursor-pointer transition-colors">Group Order (GOM)</button>
+              <button type="button" role="tab" data-mode="flip" aria-selected="false" class="k-mode-btn px-3.5 py-1 rounded-full text-[12.5px] font-[500] text-fg-3 cursor-pointer transition-colors hover:text-fg">Photocard Resale</button>
+            </div>
+
+            <!-- Currency Switch -->
+            <div class="inline-flex p-1 rounded-full bg-bg border border-line" role="group" aria-label="Select home currency">
+              <button type="button" data-curr="USD" data-symbol="$" data-krw="1430" aria-pressed="true" class="k-curr-btn px-2.5 py-1 rounded-full text-[12px] font-mono font-[600] bg-primary text-on-primary cursor-pointer transition-colors">USD $</button>
+              <button type="button" data-curr="GBP" data-symbol="£" data-krw="1800" aria-pressed="false" class="k-curr-btn px-2.5 py-1 rounded-full text-[12px] font-mono font-[500] text-fg-3 cursor-pointer transition-colors hover:text-fg">GBP £</button>
+              <button type="button" data-curr="EUR" data-symbol="€" data-krw="1500" aria-pressed="false" class="k-curr-btn px-2.5 py-1 rounded-full text-[12px] font-mono font-[500] text-fg-3 cursor-pointer transition-colors hover:text-fg">EUR €</button>
+              <button type="button" data-curr="TWD" data-symbol="NT$" data-krw="43.5" aria-pressed="false" class="k-curr-btn px-2.5 py-1 rounded-full text-[12px] font-mono font-[500] text-fg-3 cursor-pointer transition-colors hover:text-fg">TWD NT$</button>
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[11.5px] text-fg-4 mr-1">Presets:</span>
+            <button type="button" data-preset="us-gom" class="k-preset px-3 py-1 rounded-full bg-bg border border-line text-[12.5px] text-fg-2 hover:border-primary hover:text-primary cursor-pointer transition-colors">20-Album US GO</button>
+            <button type="button" data-preset="tw-gom" class="k-preset px-3 py-1 rounded-full bg-bg border border-line text-[12.5px] text-fg-2 hover:border-primary hover:text-primary cursor-pointer transition-colors">30-Slot Taiwan GO</button>
+            <button type="button" data-preset="uk-vinted" class="k-preset px-3 py-1 rounded-full bg-bg border border-line text-[12.5px] text-fg-2 hover:border-primary hover:text-primary cursor-pointer transition-colors">UK Vinted PC Flip</button>
+            <button type="button" data-preset="us-mercari" class="k-preset px-3 py-1 rounded-full bg-bg border border-line text-[12.5px] text-fg-2 hover:border-primary hover:text-primary cursor-pointer transition-colors">US Mercari POB (10%)</button>
+          </div>
+
+          <!-- GOM Mode Inputs -->
+          <div id="k-gom-fields" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Total Slots / Albums Ordered</span>
+              <input id="k-slots" type="number" inputmode="numeric" min="1" step="1" value="20" class="w-full h-11 px-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              <span class="block mt-1 text-[12px] text-fg-4">Albums, POB sets, or member claims</span>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Claimed / Paid Slots</span>
+              <input id="k-claimed" type="number" inputmode="numeric" min="1" step="1" value="18" class="w-full h-11 px-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              <span class="block mt-1 text-[12px] text-fg-4">Account for unclaimed slots or extras</span>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Unit Price in KRW (₩)</span>
+              <div class="relative">
+                <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">₩</span>
+                <input id="k-krw-unit" type="number" inputmode="decimal" min="0" step="500" value="19800" class="w-full h-11 pl-8 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+              <span id="k-krw-hint" class="block mt-1 text-[12px] text-fg-4">Total: ₩396,000</span>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">FX Rate (KRW per 1 <span class="k-curr-code">USD</span>)</span>
+              <input id="k-fx" type="number" inputmode="decimal" min="0.1" step="0.5" value="1430" class="w-full h-11 px-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              <span class="block mt-1 text-[12px] text-fg-4">Edit to match your exact card/proxy rate</span>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">All-In Price Charged / Slot</span>
+              <div class="relative">
+                <span class="k-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">$</span>
+                <input id="k-charge" type="number" inputmode="decimal" min="0" step="0.5" value="23.00" class="w-full h-11 pl-10 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+              <span class="block mt-1 text-[12px] text-fg-4">Initial payment + EMS/customs collected</span>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Total EMS / DHL Shipping</span>
+              <div class="relative">
+                <span class="k-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">$</span>
+                <input id="k-ems" type="number" inputmode="decimal" min="0" step="1" value="88.00" class="w-full h-11 pl-10 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+              <span class="block mt-1 text-[12px] text-fg-4">K-addy consolidation + international freight</span>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Total Customs / VAT / Duties</span>
+              <div class="relative">
+                <span class="k-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">$</span>
+                <input id="k-customs" type="number" inputmode="decimal" min="0" step="1" value="18.00" class="w-full h-11 pl-10 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+            </label>
+
+            <label class="block">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Packaging / Slot (Toploaders &amp; Mailers)</span>
+              <div class="relative">
+                <span class="k-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">$</span>
+                <input id="k-gom-pack" type="number" inputmode="decimal" min="0" step="0.1" value="0.80" class="w-full h-11 pl-10 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </div>
+            </label>
+
+            <label class="block sm:col-span-2">
+              <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Overseas Card / PayPal FX Fee (%)</span>
+              <input id="k-fx-fee" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="2.5" class="w-full h-11 px-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              <span class="block mt-1 text-[12px] text-fg-4">Typical: 1.5% bank foreign card fee or 3.5%–4.4% PayPal G&amp;S</span>
+            </label>
+          </div>
+
+          <!-- Photocard Flip Mode Inputs -->
+          <div id="k-flip-fields" class="mt-5 hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="text-[13px] font-[600] text-fg-2">Marketplace Fee Preset</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-plat="vinted" data-rate="0" data-fixed="0" class="k-plat-chip px-2.5 py-0.5 rounded-full text-[11.5px] font-mono bg-primary-tint text-primary cursor-pointer border border-transparent">Vinted 0%</button>
+                <button type="button" data-plat="depop" data-rate="3.3" data-fixed="0.30" class="k-plat-chip px-2.5 py-0.5 rounded-full text-[11.5px] font-mono bg-bg text-fg-3 border border-line cursor-pointer hover:text-fg">Depop ~3.3%</button>
+                <button type="button" data-plat="mercari" data-rate="10" data-fixed="0" class="k-plat-chip px-2.5 py-0.5 rounded-full text-[11.5px] font-mono bg-bg text-fg-3 border border-line cursor-pointer hover:text-fg">Mercari 10%</button>
+                <button type="button" data-plat="ebay" data-rate="13.25" data-fixed="0.30" class="k-plat-chip px-2.5 py-0.5 rounded-full text-[11.5px] font-mono bg-bg text-fg-3 border border-line cursor-pointer hover:text-fg">eBay 13.25%</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="block">
+                <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Sale Price</span>
+                <div class="relative">
+                  <span class="k-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">$</span>
+                  <input id="k-flip-price" type="number" inputmode="decimal" min="0" step="0.5" value="18.00" class="w-full h-11 pl-10 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+                </div>
+              </label>
+
+              <label class="block">
+                <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Card / Album Cost (COGS)</span>
+                <div class="relative">
+                  <span class="k-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">$</span>
+                  <input id="k-flip-cogs" type="number" inputmode="decimal" min="0" step="0.5" value="8.50" class="w-full h-11 pl-10 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+                </div>
+              </label>
+
+              <label class="block">
+                <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Sleeves, Toploader &amp; Envelope</span>
+                <div class="relative">
+                  <span class="k-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">$</span>
+                  <input id="k-flip-pack" type="number" inputmode="decimal" min="0" step="0.1" value="0.65" class="w-full h-11 pl-10 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+                </div>
+              </label>
+
+              <label class="block">
+                <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Seller-Paid Postage / Stamp</span>
+                <div class="relative">
+                  <span class="k-sym pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-[14px] text-fg-4">$</span>
+                  <input id="k-flip-ship" type="number" inputmode="decimal" min="0" step="0.25" value="0.00" class="w-full h-11 pl-10 pr-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+                </div>
+                <span class="block mt-1 text-[12px] text-fg-4">Leave 0 if buyer pays shipping label</span>
+              </label>
+
+              <label class="block">
+                <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Platform Fee (%)</span>
+                <input id="k-flip-rate" type="number" inputmode="decimal" min="0" max="40" step="0.25" value="0" class="w-full h-11 px-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </label>
+
+              <label class="block">
+                <span class="block text-[13.5px] font-[600] text-fg-2 mb-1.5">Fixed Payment Fee (<span class="k-sym">$</span>)</span>
+                <input id="k-flip-fixed" type="number" inputmode="decimal" min="0" max="10" step="0.05" value="0.00" class="w-full h-11 px-3.5 rounded-[12px] bg-bg border border-line-strong text-fg font-mono text-[15px] focus:outline-none focus:border-primary" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Results -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="surface-card p-6 md:p-7">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p id="k-net-label" class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-fg-4">Group Order Net Profit / Buffer</p>
+                <p id="k-net" class="mt-1 font-mono text-[38px] sm:text-[44px] font-bold leading-none tracking-tight" style="color: var(--c-success);">+$10.00</p>
+                <p id="k-sub-metric" class="mt-1.5 font-mono text-[12.5px] text-fg-4"></p>
+              </div>
+              <div class="text-right">
+                <span id="k-badge-top" class="inline-block font-mono text-[11.5px] px-2.5 py-1 rounded-full bg-primary-tint text-primary">
+                  $20.22 / slot cost
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-3 gap-3">
+              <div class="rounded-[16px] bg-bg border border-line p-3.5 sm:p-4">
+                <p class="text-[11.5px] text-fg-4">Profit Margin</p>
+                <p id="k-margin" class="mt-1 font-mono text-[20px] sm:text-[22px] font-bold text-fg">0.0%</p>
+              </div>
+              <div class="rounded-[16px] bg-bg border border-line p-3.5 sm:p-4">
+                <p class="text-[11.5px] text-fg-4">Cash ROI</p>
+                <p id="k-roi" class="mt-1 font-mono text-[20px] sm:text-[22px] font-bold text-primary">0.0%</p>
+              </div>
+              <div class="rounded-[16px] bg-bg border border-line p-3.5 sm:p-4">
+                <p id="k-third-label" class="text-[11.5px] text-fg-4">Landed / Slot</p>
+                <p id="k-third-val" class="mt-1 font-mono text-[20px] sm:text-[22px] font-bold text-fg">$0.00</p>
+              </div>
+            </div>
+
+            <!-- Detailed Breakdown -->
+            <dl class="mt-5 pt-4 border-t border-line space-y-2.5 text-[14px]">
+              <div class="flex items-center justify-between gap-3">
+                <dt id="k-row1-label" class="text-fg-3">Gross Collected</dt>
+                <dd id="k-row1-val" class="font-mono font-[600] text-fg">$0.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt id="k-row2-label" class="text-fg-3">KRW Stock Converted</dt>
+                <dd id="k-row2-val" class="font-mono text-fg-2">-$0.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt id="k-row3-label" class="text-fg-3">FX / Payment Fees</dt>
+                <dd id="k-row3-val" class="font-mono text-fg-2">-$0.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt id="k-row4-label" class="text-fg-3">EMS / DHL &amp; Customs</dt>
+                <dd id="k-row4-val" class="font-mono text-fg-2">-$0.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt id="k-row5-label" class="text-fg-3">Packaging &amp; Supplies</dt>
+                <dd id="k-row5-val" class="font-mono text-fg-2">-$0.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-line">
+                <dt class="font-[600] text-fg">Total Cost Outlay</dt>
+                <dd id="k-total-cost" class="font-mono font-[700] text-fg">$0.00</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Break-Even Checkpoint -->
+          <div class="surface-card p-6 md:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-[18px] font-bold text-fg">Break-Even Checkpoint</h2>
+              <span id="k-be-badge" class="font-mono text-[11.5px] px-2.5 py-0.5 rounded-full bg-bg border border-line text-fg-2">Safe</span>
+            </div>
+
+            <div class="mt-4">
+              <div class="flex items-baseline justify-between gap-2 text-[13px] mb-2">
+                <span id="k-be-sub" class="text-fg-3">Break-even status</span>
+                <span id="k-be-ratio" class="font-mono font-[700] text-fg">—</span>
+              </div>
+              <div class="h-3 w-full rounded-full bg-bg border border-line overflow-hidden">
+                <div id="k-be-bar" class="h-full rounded-full transition-all duration-300" style="width: 60%; background: linear-gradient(90deg, var(--c-success), var(--c-primary));"></div>
+              </div>
+            </div>
+
+            <p id="k-be-msg" class="mt-3.5 text-[13.5px] text-fg-3 leading-[1.65]"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conversion CTA Below Results -->
+      <aside class="mt-8 surface-card p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="flex items-start gap-4 max-w-[680px]">
+          <img src="/assets/sideprofit/icon-160.png" alt="SideProfit App icon" width="56" height="56" class="w-14 h-14 rounded-[15px] border border-line shrink-0" />
+          <div>
+            <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-2">
+              SIDEPROFIT FOR iOS · 21 LIVE CURRENCIES INCL. KRW
+            </span>
+            <h2 class="text-[21px] md:text-[24px] font-bold text-fg leading-[1.25]">
+              Track every comeback GO &amp; photocard batch in one iPhone ledger
+            </h2>
+            <p class="mt-1.5 text-[14.5px] text-fg-3 leading-[1.65]">
+              Create one clean project per comeback, log Korean Won orders with <strong>Qty × Unit Price</strong>, attach K-addy &amp; customs receipts, and watch your real break-even bar—<strong>free to start, no login, no ads, no IDFA</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href={downloadCalc}
+            class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-primary text-on-primary text-[15px] font-[500] no-underline hover:opacity-90 transition-opacity"
+          >
+            <span>Download SideProfit Free</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+          <a
+            href="/sideprofit/tools/vinted-profit-calculator/"
+            class="inline-flex items-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors"
+          >
+            Vinted Calculator &rarr;
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Formula Reference -->
+  <section class="py-10 md:py-14 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="mb-7">
+        <p class="font-mono text-[12px] text-primary mb-2">TRANSPARENT MATH</p>
+        <h2 class="text-[26px] md:text-[32px] font-bold text-fg leading-[1.15]">How K-pop Group Order Landed Cost Works</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="surface-card p-6">
+          <p class="font-mono text-[12px] text-primary mb-2">01 · REAL KRW COST</p>
+          <p class="font-mono text-[14px] text-fg font-[600]">(Total KRW ÷ FX Rate) × (1 + FX Fee %)</p>
+          <p class="mt-2.5 text-[14px] text-fg-3 leading-[1.65]">Never use Google’s mid-market rate alone—card foreign transaction spreads and PayPal G&amp;S fees add 1.5%–4.4% immediately.</p>
+        </div>
+        <div class="surface-card p-6">
+          <p class="font-mono text-[12px] text-primary mb-2">02 · PER-SLOT LANDED COST</p>
+          <p class="font-mono text-[14px] text-fg font-[600]">(Stock + EMS + Customs + Pack) ÷ Claimed Slots</p>
+          <p class="mt-2.5 text-[14px] text-fg-3 leading-[1.65]">Dividing by <em>claimed</em> slots rather than ordered slots immediately reveals how unclaimed members raise your true break-even cost.</p>
+        </div>
+        <div class="surface-card p-6">
+          <p class="font-mono text-[12px] text-primary mb-2">03 · PHOTOCARD FLIP FLOOR</p>
+          <p class="font-mono text-[14px] text-fg font-[600]">(COGS + Pack + Ship + Fixed Fee) ÷ (1 − Fee %)</p>
+          <p class="mt-2.5 text-[14px] text-fg-3 leading-[1.65]">Know the lowest listing price on Depop, Mercari, or eBay before you accept a buyer’s offer at a hidden loss.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-12 md:py-16 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="mb-7">
+        <h2 class="text-[28px] md:text-[34px] font-bold text-fg leading-[1.15]">K-pop GOM &amp; Photocard Profit FAQ</h2>
+        <p class="mt-2 text-[15px] text-fg-3">Practical answers for K-pop group order managers, proxy hosts, and photocard collectors reselling duplicates.</p>
+      </div>
+
+      <div class="studio-faq divide-y divide-line border-y border-line">
+        {faqs.map((item) => (
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[17px] font-bold text-fg leading-[1.4]">
+              <span>{item.q}</span>
+              <span aria-hidden="true" class="faq-plus shrink-0 font-mono text-[20px] font-[400] text-fg-4 transition-transform duration-200">+</span>
+            </summary>
+            <p class="mt-3 pr-8 text-[15px] text-fg-3 leading-[1.7] max-w-[70ch]">{item.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4 text-[14px] text-fg-3">
+        <a href="/sideprofit/" class="text-primary no-underline hover:underline underline-offset-4">&larr; SideProfit Overview</a>
+        <span class="text-fg-5">·</span>
+        <a href="/sideprofit/tools/vinted-profit-calculator/" class="text-primary no-underline hover:underline underline-offset-4">Vinted Profit Calculator</a>
+        <span class="text-fg-5">·</span>
+        <a href="/sideprofit/tools/whatnot-profit-calculator/" class="text-primary no-underline hover:underline underline-offset-4">Whatnot Fee Calculator</a>
+        <span class="text-fg-5">·</span>
+        <a href="/guide/kpop-korea-proxy-group-order-profit-guide/" class="text-primary no-underline hover:underline underline-offset-4">繁中版：韓星代購拼車算帳實戰</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector("[data-kpop-calc]");
+    if (!root) return;
+
+    let mode = "gom";
+    let currCode = "USD";
+    let symbol = "$";
+
+    const gomFields = document.getElementById("k-gom-fields");
+    const flipFields = document.getElementById("k-flip-fields");
+
+    // GOM inputs
+    const slotsEl = document.getElementById("k-slots");
+    const claimedEl = document.getElementById("k-claimed");
+    const krwUnitEl = document.getElementById("k-krw-unit");
+    const krwHintEl = document.getElementById("k-krw-hint");
+    const fxEl = document.getElementById("k-fx");
+    const chargeEl = document.getElementById("k-charge");
+    const emsEl = document.getElementById("k-ems");
+    const customsEl = document.getElementById("k-customs");
+    const gomPackEl = document.getElementById("k-gom-pack");
+    const fxFeeEl = document.getElementById("k-fx-fee");
+
+    // Flip inputs
+    const flipPriceEl = document.getElementById("k-flip-price");
+    const flipCogsEl = document.getElementById("k-flip-cogs");
+    const flipPackEl = document.getElementById("k-flip-pack");
+    const flipShipEl = document.getElementById("k-flip-ship");
+    const flipRateEl = document.getElementById("k-flip-rate");
+    const flipFixedEl = document.getElementById("k-flip-fixed");
+
+    // Outputs
+    const netLabelEl = document.getElementById("k-net-label");
+    const netEl = document.getElementById("k-net");
+    const subMetricEl = document.getElementById("k-sub-metric");
+    const badgeTopEl = document.getElementById("k-badge-top");
+    const marginEl = document.getElementById("k-margin");
+    const roiEl = document.getElementById("k-roi");
+    const thirdLabelEl = document.getElementById("k-third-label");
+    const thirdValEl = document.getElementById("k-third-val");
+
+    const row1Label = document.getElementById("k-row1-label");
+    const row1Val = document.getElementById("k-row1-val");
+    const row2Label = document.getElementById("k-row2-label");
+    const row2Val = document.getElementById("k-row2-val");
+    const row3Label = document.getElementById("k-row3-label");
+    const row3Val = document.getElementById("k-row3-val");
+    const row4Label = document.getElementById("k-row4-label");
+    const row4Val = document.getElementById("k-row4-val");
+    const row5Label = document.getElementById("k-row5-label");
+    const row5Val = document.getElementById("k-row5-val");
+    const totalCostEl = document.getElementById("k-total-cost");
+
+    const beBadgeEl = document.getElementById("k-be-badge");
+    const beSubEl = document.getElementById("k-be-sub");
+    const beRatioEl = document.getElementById("k-be-ratio");
+    const beBarEl = document.getElementById("k-be-bar");
+    const beMsgEl = document.getElementById("k-be-msg");
+
+    const num = (el, fallback = 0) => {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    };
+
+    const decimals = () => (currCode === "TWD" ? 0 : 2);
+
+    const fmt = (amount) => {
+      const d = decimals();
+      const abs = Math.abs(amount).toLocaleString("en-US", {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d,
+      });
+      return `${amount < 0 ? "-" : ""}${symbol}${abs}`;
+    };
+
+    const fmtSigned = (amount) => {
+      const d = decimals();
+      const abs = Math.abs(amount).toLocaleString("en-US", {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d,
+      });
+      if (amount > 0) return `+${symbol}${abs}`;
+      if (amount < 0) return `-${symbol}${abs}`;
+      return `${symbol}${d === 0 ? "0" : "0.00"}`;
+    };
+
+    function setCurrency(code, sym, krwDefault) {
+      currCode = code;
+      symbol = sym;
+      if (krwDefault) fxEl.value = String(krwDefault);
+      root.querySelectorAll(".k-curr-btn").forEach((b) => {
+        const active = b.getAttribute("data-curr") === currCode;
+        b.setAttribute("aria-pressed", String(active));
+        b.classList.toggle("bg-primary", active);
+        b.classList.toggle("text-on-primary", active);
+        b.classList.toggle("font-[600]", active);
+        b.classList.toggle("text-fg-3", !active);
+        b.classList.toggle("font-[500]", !active);
+      });
+      root.querySelectorAll(".k-sym").forEach((s) => (s.textContent = symbol));
+      root.querySelectorAll(".k-curr-code").forEach((s) => (s.textContent = currCode));
+      recalc();
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const isGom = mode === "gom";
+      gomFields.classList.toggle("hidden", !isGom);
+      flipFields.classList.toggle("hidden", isGom);
+      root.querySelectorAll(".k-mode-btn").forEach((b) => {
+        const active = b.getAttribute("data-mode") === mode;
+        b.setAttribute("aria-selected", String(active));
+        b.classList.toggle("bg-primary", active);
+        b.classList.toggle("text-on-primary", active);
+        b.classList.toggle("font-[600]", active);
+        b.classList.toggle("text-fg-3", !active);
+        b.classList.toggle("font-[500]", !active);
+      });
+      recalc();
+    }
+
+    function recalc() {
+      if (mode === "gom") {
+        const slots = Math.max(1, Math.round(num(slotsEl, 1)));
+        const claimed = Math.max(1, Math.round(num(claimedEl, 1)));
+        const krwUnit = num(krwUnitEl);
+        const fx = Math.max(0.01, num(fxEl, 1430));
+        const charge = num(chargeEl);
+        const ems = num(emsEl);
+        const customs = num(customsEl);
+        const packPerSlot = num(gomPackEl);
+        const fxFeeRate = num(fxFeeEl) / 100;
+
+        const totalKrw = krwUnit * slots;
+        krwHintEl.textContent = `Total: ₩${totalKrw.toLocaleString("en-US")}`;
+
+        const stockBase = totalKrw / fx;
+        const fxFeeCost = stockBase * fxFeeRate;
+        const shippingAndCustoms = ems + customs;
+        const totalPack = packPerSlot * claimed;
+        const totalCost = stockBase + fxFeeCost + shippingAndCustoms + totalPack;
+
+        const gross = charge * claimed;
+        const net = gross - totalCost;
+        const margin = gross > 0 ? (net / gross) * 100 : 0;
+        const roi = totalCost > 0 ? (net / totalCost) * 100 : 0;
+        const landedPerClaimed = totalCost / claimed;
+        const landedIfFull = (stockBase + fxFeeCost + shippingAndCustoms + packPerSlot * slots) / slots;
+
+        netLabelEl.textContent = "Group Order Net Profit / Buffer";
+        netEl.textContent = fmtSigned(net);
+        netEl.style.color = net >= 0 ? "var(--c-success)" : "var(--c-error)";
+        subMetricEl.textContent = `${fmtSigned(net / claimed)} / claimed slot · ${claimed}/${slots} claimed`;
+        badgeTopEl.textContent = `${fmt(landedPerClaimed)} break-even`;
+
+        marginEl.textContent = `${margin.toFixed(1)}%`;
+        roiEl.textContent = `${roi.toFixed(1)}%`;
+        thirdLabelEl.textContent = "Landed / Slot";
+        thirdValEl.textContent = fmt(landedPerClaimed);
+
+        row1Label.textContent = `Gross Collected (${claimed} slots)`;
+        row1Val.textContent = fmt(gross);
+        row2Label.textContent = `KRW Stock (${slots} × ₩${krwUnit.toLocaleString("en-US")})`;
+        row2Val.textContent = `-${fmt(stockBase)}`;
+        row3Label.textContent = `FX / Payment Fee (${(fxFeeRate * 100).toFixed(1)}%)`;
+        row3Val.textContent = `-${fmt(fxFeeCost)}`;
+        row4Label.textContent = "EMS / DHL Shipping + Customs";
+        row4Val.textContent = `-${fmt(shippingAndCustoms)}`;
+        row5Label.textContent = "Packaging & Toploaders";
+        row5Val.textContent = `-${fmt(totalPack)}`;
+        totalCostEl.textContent = fmt(totalCost);
+
+        // Break-even slots needed at current charge price
+        const netPerUnitAfterPack = charge - packPerSlot;
+        const fixedOrderOutlay = stockBase + fxFeeCost + shippingAndCustoms;
+        if (netPerUnitAfterPack <= 0) {
+          beBadgeEl.textContent = "Below packaging cost";
+          beSubEl.textContent = "Charge per slot doesn’t cover supplies";
+          beRatioEl.textContent = "Loss";
+          beBarEl.style.width = "0%";
+          beBarEl.style.background = "var(--c-error)";
+          beMsgEl.innerHTML = `Raise your per-slot charge to at least <strong>${fmt(landedPerClaimed)}</strong> (or <strong>${fmt(landedIfFull)}</strong> if all ${slots} slots fill) to avoid losing money.`;
+        } else {
+          const beSlots = Math.ceil(fixedOrderOutlay / netPerUnitAfterPack);
+          const ratioPct = Math.min(100, (claimed / Math.max(1, beSlots)) * 100);
+          if (claimed >= beSlots) {
+            beBadgeEl.textContent = "Break-even cleared ✓";
+            beSubEl.textContent = `Need ${beSlots} paid slots to recover all costs`;
+            beRatioEl.textContent = `${claimed} of ${slots} claimed`;
+            beBarEl.style.width = "100%";
+            beBarEl.style.background = "linear-gradient(90deg, var(--c-success), var(--c-primary))";
+            beMsgEl.innerHTML = `Your first <strong>${beSlots} claimed slots</strong> recover the full ${fmt(fixedOrderOutlay)} KRW stock + EMS + customs cost. If all <strong>${slots} slots</strong> fill, landed cost drops to <strong>${fmt(landedIfFull)}</strong>/slot.`;
+          } else {
+            const needMore = beSlots - claimed;
+            beBadgeEl.textContent = `${needMore} more needed`;
+            beSubEl.textContent = `Need ${beSlots} paid slots to break even`;
+            beRatioEl.textContent = `${ratioPct.toFixed(0)}% covered`;
+            beBarEl.style.width = `${Math.max(8, ratioPct).toFixed(1)}%`;
+            beBarEl.style.background = "var(--c-warning)";
+            beMsgEl.innerHTML = `At <strong>${fmt(charge)}</strong>/slot, you need <strong>${needMore} more claimed slots</strong> to break even—or set the claim price to <strong>${fmt(landedPerClaimed)}</strong> for the current ${claimed} joiners.`;
+          }
+        }
+      } else {
+        const price = num(flipPriceEl);
+        const cogs = num(flipCogsEl);
+        const pack = num(flipPackEl);
+        const ship = num(flipShipEl);
+        const rate = num(flipRateEl) / 100;
+        const fixed = num(flipFixedEl);
+
+        const platFee = price * rate + fixed;
+        const totalCost = cogs + pack + ship + platFee;
+        const outOfPocket = cogs + pack + ship;
+        const net = price - totalCost;
+        const margin = price > 0 ? (net / price) * 100 : 0;
+        const roi = outOfPocket > 0 ? (net / outOfPocket) * 100 : 0;
+        const minSalePrice = 1 - rate > 0 ? (outOfPocket + fixed) / (1 - rate) : 0;
+
+        netLabelEl.textContent = "Photocard Flip Net Profit";
+        netEl.textContent = fmtSigned(net);
+        netEl.style.color = net >= 0 ? "var(--c-success)" : "var(--c-error)";
+        subMetricEl.textContent = `Payout before COGS: ${fmt(price - platFee)}`;
+        badgeTopEl.textContent = `${(price > 0 ? (platFee / price) * 100 : 0).toFixed(1)}% fee`;
+
+        marginEl.textContent = `${margin.toFixed(1)}%`;
+        roiEl.textContent = `${roi.toFixed(1)}%`;
+        thirdLabelEl.textContent = "Min. Break-Even";
+        thirdValEl.textContent = fmt(minSalePrice);
+
+        row1Label.textContent = "Sale Price";
+        row1Val.textContent = fmt(price);
+        row2Label.textContent = "Card / Album Cost (COGS)";
+        row2Val.textContent = `-${fmt(cogs)}`;
+        row3Label.textContent = `Marketplace Fee (${(rate * 100).toFixed(rate * 100 % 1 === 0 ? 0 : 2)}% + ${fmt(fixed)})`;
+        row3Val.textContent = `-${fmt(platFee)}`;
+        row4Label.textContent = "Seller-Paid Postage / Stamp";
+        row4Val.textContent = `-${fmt(ship)}`;
+        row5Label.textContent = "Sleeves, Toploader & Envelope";
+        row5Val.textContent = `-${fmt(pack)}`;
+        totalCostEl.textContent = fmt(totalCost);
+
+        if (net >= 0) {
+          const bufferPct = price > 0 ? Math.min(100, ((price - minSalePrice) / price) * 100) : 0;
+          beBadgeEl.textContent = "Profitable ✓";
+          beSubEl.textContent = "Buffer above break-even listing price";
+          beRatioEl.textContent = `${fmtSigned(price - minSalePrice)} above floor`;
+          beBarEl.style.width = `${Math.max(12, bufferPct).toFixed(1)}%`;
+          beBarEl.style.background = "linear-gradient(90deg, var(--c-success), var(--c-primary))";
+          beMsgEl.innerHTML = `Your lowest break-even offer price is <strong>${fmt(minSalePrice)}</strong>. Any offer above that clears fees, toploaders, and card cost.`;
+        } else {
+          beBadgeEl.textContent = "Net Loss";
+          beSubEl.textContent = "Shortfall below break-even floor";
+          beRatioEl.textContent = `Need +${fmt(minSalePrice - price)}`;
+          beBarEl.style.width = "100%";
+          beBarEl.style.background = "var(--c-error)";
+          beMsgEl.innerHTML = `Selling at ${fmt(price)} loses <strong>${fmt(Math.abs(net))}</strong> after fees and supplies. List at or above <strong>${fmt(minSalePrice)}</strong> to break even.`;
+        }
+      }
+    }
+
+    root.querySelectorAll(".k-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setMode(btn.getAttribute("data-mode") || "gom"));
+    });
+
+    root.querySelectorAll(".k-curr-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setCurrency(
+          btn.getAttribute("data-curr") || "USD",
+          btn.getAttribute("data-symbol") || "$",
+          btn.getAttribute("data-krw")
+        );
+      });
+    });
+
+    root.querySelectorAll(".k-plat-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        flipRateEl.value = chip.getAttribute("data-rate") || "0";
+        flipFixedEl.value = chip.getAttribute("data-fixed") || "0";
+        root.querySelectorAll(".k-plat-chip").forEach((c) => {
+          const active = c === chip;
+          c.classList.toggle("bg-primary-tint", active);
+          c.classList.toggle("text-primary", active);
+          c.classList.toggle("border-transparent", active);
+          c.classList.toggle("bg-bg", !active);
+          c.classList.toggle("text-fg-3", !active);
+          c.classList.toggle("border-line", !active);
+        });
+        recalc();
+      });
+    });
+
+    root.querySelectorAll(".k-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-preset");
+        if (key === "us-gom") {
+          setCurrency("USD", "$", "1430");
+          slotsEl.value = "20";
+          claimedEl.value = "18";
+          krwUnitEl.value = "19800";
+          chargeEl.value = "23.00";
+          emsEl.value = "88.00";
+          customsEl.value = "18.00";
+          gomPackEl.value = "0.80";
+          fxFeeEl.value = "2.5";
+          setMode("gom");
+        } else if (key === "tw-gom") {
+          setCurrency("TWD", "NT$", "41.7");
+          slotsEl.value = "30";
+          claimedEl.value = "28";
+          krwUnitEl.value = "19800";
+          chargeEl.value = "650";
+          emsEl.value = "2380";
+          customsEl.value = "0";
+          gomPackEl.value = "25";
+          fxFeeEl.value = "1.5";
+          setMode("gom");
+        } else if (key === "uk-vinted") {
+          setCurrency("GBP", "£", "1800");
+          flipPriceEl.value = "14.00";
+          flipCogsEl.value = "6.50";
+          flipPackEl.value = "0.55";
+          flipShipEl.value = "0.00";
+          flipRateEl.value = "0";
+          flipFixedEl.value = "0.00";
+          setMode("flip");
+        } else if (key === "us-mercari") {
+          setCurrency("USD", "$", "1430");
+          flipPriceEl.value = "22.00";
+          flipCogsEl.value = "10.00";
+          flipPackEl.value = "0.75";
+          flipShipEl.value = "0.00";
+          flipRateEl.value = "10";
+          flipFixedEl.value = "0.00";
+          setMode("flip");
+        }
+      });
+    });
+
+    [
+      slotsEl, claimedEl, krwUnitEl, fxEl, chargeEl, emsEl, customsEl, gomPackEl, fxFeeEl,
+      flipPriceEl, flipCogsEl, flipPackEl, flipShipEl, flipRateEl, flipFixedEl,
+    ].forEach((el) => el.addEventListener("input", recalc));
+
+    recalc();
+  })();
+</script>

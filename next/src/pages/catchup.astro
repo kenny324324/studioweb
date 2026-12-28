@@ -1,10 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import CatchupPreviewCard from "../components/catchup/CatchupPreviewCard.astro";
+import RelatedGuidesSection from "../components/RelatedGuidesSection.astro";
+import { getCollection } from "astro:content";
 import { appStoreUrl } from "../lib/appLinks";
 
 const downloadHero = appStoreUrl("catchup", "kennicraft_product_catchup_hero");
 const downloadFooter = appStoreUrl("catchup", "kennicraft_product_catchup_footer");
+
+const relatedGuides = (await getCollection("guide")).filter((p) => p.data.category === "catchup");
 
 const steps = [
   {
@@ -377,6 +381,14 @@ const faqSchema = {
       </div>
     </div>
   </section>
+
+  <!-- 相關指南 -->
+  <RelatedGuidesSection
+    guides={relatedGuides}
+    heading="跨平台收藏與稍後觀看整理指南"
+    subheading="如何擺脫一人 LINE 群組與散亂書籤，把 X、Threads、IG、YouTube 連結收成真正看得完的清單。"
+    badge="連結整理"
+  />
 
   <!-- FAQ -->
   <section class="py-12 md:py-16">

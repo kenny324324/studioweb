@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://kennicraft.com/</loc>
-        <lastmod>2026-12-22</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <priority>0.9</priority>
     </url>
     <url>
@@ -38,6 +38,11 @@
     </url>
     <url>
         <loc>https://kennicraft.com/sideprofit/tools/whatnot-profit-calculator/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.85</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/sideprofit/tools/kpop-group-order-calculator/</loc>
         <lastmod>2026-12-28</lastmod>
         <priority>0.85</priority>
     </url>
@@ -84,6 +89,26 @@
     <url>
         <loc>https://kennicraft.com/guide/shopee-carousell-cross-border-reseller-profit-guide/</loc>
         <lastmod>2026-12-25</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/kpop-korea-proxy-group-order-profit-guide/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/cross-platform-save-later-kpop-bookmarks-guide/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/korea-weverse-album-shipping-ezway-guide/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/kpop-photocard-myship-pickup-tracking-guide/</loc>
+        <lastmod>2026-12-28</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
@@ -180,8 +205,28 @@
     </url>
     <url>
         <loc>https://kennicraft.com/guide/</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/taiwan-concert-venue-toilet-exit-guide/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.85</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/kaohsiung-national-stadium-concert-guide/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/linkou-arena-concert-survival-guide/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/guide/taipei-arena-ticc-zepp-concert-toilet-guide/</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://kennicraft.com/guide/taiwan-new-year-eve-toilet-guide/</loc>

@@ -1,13 +1,16 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
+import { getGuideVisuals } from "../../lib/guideVisuals";
 
 const posts = await getCollection("guide");
 const ORDER = [
   "side-hustle-profit-tracking-app-guide",
   "reseller-order-profit-margin-break-even-guide",
   "shopee-carousell-cross-border-reseller-profit-guide",
+  "kpop-korea-proxy-group-order-profit-guide",
   "freelance-renovation-project-cost-tracking-guide",
+  "cross-platform-save-later-kpop-bookmarks-guide",
   "taiwan-legal-camping-check-guide",
   "winter-camping-warmth-power-station-guide",
   "camping-rain-refund-insurance-pitfalls-guide",
@@ -31,6 +34,10 @@ const ORDER = [
   "taiwan-seasonal-trails-calendar-guide",
   "beginner-easy-trails-and-gear-checklist",
   "hiking-knee-brace-trekking-poles-guide",
+  "taiwan-concert-venue-toilet-exit-guide",
+  "kaohsiung-national-stadium-concert-guide",
+  "linkou-arena-concert-survival-guide",
+  "taipei-arena-ticc-zepp-concert-toilet-guide",
   "taiwan-new-year-eve-toilet-guide",
   "taipei-101-new-year-eve-toilet",
   "taipei-station-toilet",
@@ -52,14 +59,19 @@ const ORDER = [
   "taiwan-courier-tracking-guide",
   "international-parcel-customs-ezway",
   "japan-taobao-consolidation-parcel-guide",
+  "korea-weverse-album-shipping-ezway-guide",
+  "kpop-photocard-myship-pickup-tracking-guide",
   "reading-notes-book-tracking-guide",
   "how-to-build-daily-reading-habit",
   "book-recommendation-list-for-busy-readers",
   "package-tracking-integration",
   "solo-dev-first-year",
 ];
-const byOrder = (a: CollectionEntry<"guide">, b: CollectionEntry<"guide">) =>
-  ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
+const byOrder = (a: CollectionEntry<"guide">, b: CollectionEntry<"guide">) => {
+  const ia = ORDER.indexOf(a.id);
+  const ib = ORDER.indexOf(b.id);
+  return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+};
 
 interface GuideSection {
   id: string;
@@ -72,11 +84,41 @@ interface GuideSection {
 
 const sections: GuideSection[] = [
   {
+    id: "toilet",
+    badge: "演唱會＆公廁攻略",
+    title: "演唱會場館與公共廁所實查",
+    relationLabel: "相關產品",
+    links: [
+      { label: "找廁所", href: "/findtoilet/" },
+      { label: "網頁版地圖", href: "/findtoilet/map/" },
+    ],
+    items: posts.filter((p) => p.data.category === "toilet").sort(byOrder),
+  },
+  {
+    id: "pickup",
+    badge: "取貨指南",
+    title: "物流、跨境集運與取貨指南",
+    relationLabel: "相關產品",
+    links: [{ label: "Pickup 取貨吧", href: "/packagetracker/" }],
+    items: posts.filter((p) => p.data.category === "pickup").sort(byOrder),
+  },
+  {
+    id: "catchup",
+    badge: "連結整理",
+    title: "跨平台稍後觀看與收藏整理指南",
+    relationLabel: "相關產品",
+    links: [{ label: "Catchup 晚點看", href: "/catchup/" }],
+    items: posts.filter((p) => p.data.category === "catchup").sort(byOrder),
+  },
+  {
     id: "sideprofit",
     badge: "副業利潤指南",
-    title: "副業、轉賣與接單利潤追蹤指南",
+    title: "副業、轉賣與代購利潤追蹤指南",
     relationLabel: "相關產品",
-    links: [{ label: "SideProfit 利潤追蹤", href: "/sideprofit/zh/" }],
+    links: [
+      { label: "SideProfit 利潤追蹤", href: "/sideprofit/zh/" },
+      { label: "K-pop GOM 計算機", href: "/sideprofit/tools/kpop-group-order-calculator/" },
+    ],
     items: posts.filter((p) => p.data.category === "sideprofit" && p.data.lang === "zh-Hant").sort(byOrder),
   },
   {
@@ -94,25 +136,6 @@ const sections: GuideSection[] = [
     relationLabel: "相關工具",
     links: [{ label: "台灣自然步道＆即時路況地圖", href: "/trails/" }],
     items: posts.filter((p) => p.data.category === "trails").sort(byOrder),
-  },
-  {
-    id: "toilet",
-    badge: "公廁攻略",
-    title: "公共廁所與友善設施",
-    relationLabel: "相關產品",
-    links: [
-      { label: "找廁所", href: "/findtoilet/" },
-      { label: "網頁版地圖", href: "/findtoilet/map/" },
-    ],
-    items: posts.filter((p) => p.data.category === "toilet").sort(byOrder),
-  },
-  {
-    id: "pickup",
-    badge: "取貨指南",
-    title: "物流與取貨指南",
-    relationLabel: "相關產品",
-    links: [{ label: "Pickup 取貨吧", href: "/packagetracker/" }],
-    items: posts.filter((p) => p.data.category === "pickup").sort(byOrder),
   },
   {
     id: "mish",
@@ -138,16 +161,17 @@ const sections: GuideSection[] = [
 
 <Base
   title="Guide — Kennicraft 攻略與開發筆記"
-  description="Kennicraft 的公開文章集合：副業利潤追蹤、自然步道與露營攻略、公共廁所使用攻略、物流查件指南，以及獨立 App 開發者的工程與商業筆記。"
+  description="Kennicraft 的公開文章集合：台灣演唱會場館與公廁實查、韓國專輯集運與超商取貨、跨平台稍後觀看、副業代購利潤追蹤、自然步道與合法露營攻略，以及獨立開發筆記。"
   current="guide"
 >
   <Fragment slot="head">
     <link rel="canonical" href="https://kennicraft.com/guide/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Guide — Kennicraft 攻略與開發筆記" />
-    <meta property="og:description" content="副業利潤、步道露營、公共廁所攻略、物流取貨與獨立開發筆記。" />
+    <meta property="og:description" content="演唱會場館、副業代購、步道露營、公共廁所攻略、物流取貨與獨立開發筆記。" />
     <meta property="og:url" content="https://kennicraft.com/guide/" />
     <meta property="og:locale" content="zh_TW" />
+    <meta property="og:image" content="https://kennicraft.com/assets/guide/concert-venues.jpg" />
     <script is:inline type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -167,7 +191,7 @@ const sections: GuideSection[] = [
           攻略與開發筆記
         </h1>
         <p class="mt-4 text-[17px] text-fg-3 leading-[1.7]">
-          整理副業利潤追蹤、步道與露營實查、公廁動線、物流串接細節，以及一人做 iOS App 過程的真實紀錄。只寫實際做過與查證過的內容。
+          整理演唱會場館動線、副業利潤追蹤、步道與露營實查、公廁指南、跨境物流與取貨技巧，以及一人做 iOS App 過程的真實紀錄。只寫實際做過與查證過的內容。
         </p>
       </div>
 
@@ -186,66 +210,132 @@ const sections: GuideSection[] = [
     </div>
   </section>
 
-  {sections.map((section) => (
-    <section id={section.id} class="py-10 md:py-12">
-      <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-          <div>
-            <span class="inline-block font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-3">
-              {section.badge}
-            </span>
-            <h2 class="text-[26px] md:text-[32px] font-bold text-fg leading-[1.15]">
-              {section.title}
-            </h2>
+  {sections.map((section) => {
+    const [lead, ...rest] = section.items;
+    const leadVisuals = lead ? getGuideVisuals(lead.id, lead.data.category) : null;
+    return (
+      <section id={section.id} class="py-10 md:py-12">
+        <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span class="inline-block font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-3">
+                {section.badge}
+              </span>
+              <h2 class="text-[26px] md:text-[32px] font-bold text-fg leading-[1.15]">
+                {section.title}
+              </h2>
+            </div>
+            <p class="text-[14px] text-fg-3 shrink-0">
+              {section.relationLabel}：
+              {section.links.map((link, i) => (
+                <>
+                  {i > 0 && <span class="mx-1.5 text-fg-4">·</span>}
+                  <a href={link.href} class="text-primary no-underline hover:underline underline-offset-4">
+                    {link.label} &rarr;
+                  </a>
+                </>
+              ))}
+            </p>
           </div>
-          <p class="text-[14px] text-fg-3 shrink-0">
-            {section.relationLabel}：
-            {section.links.map((link, i) => (
-              <>
-                {i > 0 && <span class="mx-1.5 text-fg-4">·</span>}
-                <a href={link.href} class="text-primary no-underline hover:underline underline-offset-4">
-                  {link.label} &rarr;
-                </a>
-              </>
-            ))}
-          </p>
-        </div>
 
-        <ul class="divide-y divide-line border-y border-line list-none p-0 m-0">
-          {section.items.map((p, idx) => (
-            <li>
-              <a
-                href={`/guide/${p.id}/`}
-                class="group flex items-start justify-between gap-4 sm:gap-8 py-5 no-underline rounded-sm transition-colors"
-              >
-                <div class="flex items-start gap-3.5 sm:gap-5 min-w-0">
-                  <span class="font-mono text-[12px] text-fg-4 pt-1 shrink-0 tabular-nums">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <div class="min-w-0">
-                    <h3 class="text-[17px] sm:text-[18.5px] font-bold text-fg leading-[1.4] group-hover:text-primary transition-colors">
-                      {p.data.title}
-                    </h3>
-                    <p class="mt-1.5 text-[14.5px] text-fg-3 leading-[1.65] max-w-[66ch] line-clamp-2">
-                      {p.data.excerpt}
-                    </p>
+          <ul class="divide-y divide-line border-y border-line list-none p-0 m-0">
+            {/* Lead article: 1 tasteful real-photo editorial row per category */}
+            {lead && leadVisuals && (
+              <li>
+                <a
+                  href={`/guide/${lead.id}/`}
+                  class="group flex flex-col md:flex-row md:items-center justify-between gap-5 py-6 no-underline transition-colors"
+                >
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 min-w-0">
+                    <div class="sm:w-[220px] md:w-[248px] shrink-0 aspect-[16/9] overflow-hidden rounded-[14px] border border-line bg-surface">
+                      <img
+                        src={leadVisuals.cover.src}
+                        alt={leadVisuals.cover.alt}
+                        width="480"
+                        height="270"
+                        loading="lazy"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 font-mono text-[11.5px] text-fg-4 mb-1.5">
+                        <span class="tabular-nums">01</span>
+                        <span>·</span>
+                        <span>{lead.data.date}</span>
+                        <span>·</span>
+                        <span>{lead.data.readMin} min</span>
+                      </div>
+                      <h3 class="text-[18.5px] sm:text-[20px] font-bold text-fg leading-[1.38] group-hover:text-primary transition-colors">
+                        {lead.data.title}
+                      </h3>
+                      <p class="mt-1.5 text-[14.5px] text-fg-3 leading-[1.65] max-w-[64ch] line-clamp-2">
+                        {lead.data.excerpt}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <div class="shrink-0 flex items-center gap-3 pt-1 font-mono text-[12px] text-fg-4">
-                  <span class="hidden md:inline whitespace-nowrap">{p.data.date}</span>
-                  <span class="hidden sm:inline whitespace-nowrap">{p.data.readMin} min</span>
                   <span
                     aria-hidden="true"
-                    class="text-[15px] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
+                    class="hidden md:inline-block shrink-0 font-mono text-[16px] text-fg-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
                   >
                     &rarr;
                   </span>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
+                </a>
+              </li>
+            )}
+
+            {/* All remaining articles: clean original editorial list */}
+            {rest.map((p, idx) => (
+              <li>
+                <a
+                  href={`/guide/${p.id}/`}
+                  class="group flex items-start justify-between gap-4 sm:gap-8 py-5 no-underline rounded-sm transition-colors"
+                >
+                  <div class="flex items-start gap-3.5 sm:gap-5 min-w-0">
+                    <span class="font-mono text-[12px] text-fg-4 pt-1 shrink-0 tabular-nums">
+                      {String(idx + 2).padStart(2, "0")}
+                    </span>
+                    <div class="min-w-0">
+                      <h3 class="text-[17px] sm:text-[18.5px] font-bold text-fg leading-[1.4] group-hover:text-primary transition-colors">
+                        {p.data.title}
+                      </h3>
+                      <p class="mt-1.5 text-[14.5px] text-fg-3 leading-[1.65] max-w-[66ch] line-clamp-2">
+                        {p.data.excerpt}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="shrink-0 flex items-center gap-3 pt-1 font-mono text-[12px] text-fg-4">
+                    <span class="hidden md:inline whitespace-nowrap">{p.data.date}</span>
+                    <span class="hidden sm:inline whitespace-nowrap">{p.data.readMin} min</span>
+                    <span
+                      aria-hidden="true"
+                      class="text-[15px] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
+                    >
+                      &rarr;
+                    </span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  })}
+
+  <!-- Bottom note -->
+  <section class="pt-4 pb-16">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="surface-card p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="text-[14.5px] text-fg-3 leading-[1.7] max-w-[56ch]">
+          持續更新中。如果你在使用我們任何一款 App 遇到問題，或有想看的主題，歡迎直接來信告訴我們。
+        </p>
+        <a
+          href="/contact/"
+          class="shrink-0 inline-flex items-center h-10 px-5 rounded-full border border-line-strong text-fg text-[14px] font-[500] no-underline hover:border-fg transition-colors"
+        >
+          聯絡與回報 &rarr;
+        </a>
       </div>
-    </section>
-  ))}
+    </div>
+  </section>
 </Base>

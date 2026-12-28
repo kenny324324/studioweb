@@ -25,6 +25,7 @@ SideProfit is a lightweight, local-first iOS profit & loss tracker built for res
 
 - [Vinted Profit & UK HMRC £1,000 Allowance Calculator](https://kennicraft.com/sideprofit/tools/vinted-profit-calculator/): Free GBP / EUR / USD Vinted reseller calculator for real net profit, profit margin %, ROI %, and live progress toward the UK HMRC £1,000 Trading Allowance.
 - [Whatnot Fee & Live Show Profit Calculator](https://kennicraft.com/sideprofit/tools/whatnot-profit-calculator/): Free GBP / USD Whatnot calculator with built-in 8% commission + 2.9% + £0.30/$0.30 processing fee, supporting single flips and full live-show batches with break-even units.
+- [K-pop Group Order (GOM) & Photocard Profit Calculator](https://kennicraft.com/sideprofit/tools/kpop-group-order-calculator/): Free KRW-to-USD/GBP/EUR/TWD calculator for K-pop Group Orders (EMS/DHL split, customs, FX fees, unclaimed slot break-even) and Vinted/Depop/Mercari/eBay photocard flip margins.
 
 ## SideProfit Guides (English — UK / US / Global)
 
@@ -38,6 +39,7 @@ SideProfit is a lightweight, local-first iOS profit & loss tracker built for res
 - [副業與小本生意記帳 App 推薦（繁中）](https://kennicraft.com/guide/side-hustle-profit-tracking-app-guide/): Why personal budget apps and Excel fail for side hustles and how to choose an iOS profit tracker.
 - [代購、批發接單、裝修工程案毛利率 % 與回本點計算實戰（繁中）](https://kennicraft.com/guide/reseller-order-profit-margin-break-even-guide/): Worked cost breakdowns for wholesale orders, renovation contracting, and cross-border reselling.
 - [蝦皮、旋轉拍賣與日韓代購怎麼算真實利潤？手續費、匯差與包材成本全拆解](https://kennicraft.com/guide/shopee-carousell-cross-border-reseller-profit-guide/): Shopee stacked fees, JPY/KRW FX shifts, international shipping, and packaging cost breakdown.
+- [韓星代購、拆售拼車與快閃店代排怎麼算淨利？KRW 匯差、國際運費分攤與硬卡套包材實戰](https://kennicraft.com/guide/kpop-korea-proxy-group-order-profit-guide/): Worked 30-album comeback group order P&L with KRW FX spread, volumetric air freight, customs, toploader packaging, and per-comeback project tracking.
 - [接案、裝修工程、一人工作室怎麼做專案成本控管？避免追加雜支吃掉利潤](https://kennicraft.com/guide/freelance-renovation-project-cost-tracking-guide/): Per-project job costing for interior contracting, catering, and solo studios with mobile receipt logging and archiving.
 
 ## Other Kennicraft iOS Apps & Web Tools
@@ -48,6 +50,16 @@ SideProfit is a lightweight, local-first iOS profit & loss tracker built for res
 - [FindToilets 找廁所 (iOS & Web Map)](https://kennicraft.com/findtoilet/): Map of 12,800+ public restrooms in Taiwan with cleanliness ratings and accessibility filters.
 - [Taiwan Natural Trails Live Status Map](https://kennicraft.com/trails/): Live closure and condition tracker for 115 official Forestry Agency trails (daily synced).
 - [Taiwan Legal Camping Checker](https://kennicraft.com/camping/): Legal status lookup for 1,807 campsites using Taiwan Tourism Administration open data (203 legal / 1,604 non-compliant).
+
+## Taiwan Concert Venue, K-pop Shipping & Bookmark Guides (Traditional Chinese)
+
+- [台灣演唱會場館求生總整理：高雄世運、大巨蛋、小巨蛋、林口體育館、TICC 與北流女廁散場攻略](https://kennicraft.com/guide/taiwan-concert-venue-toilet-exit-guide/)
+- [高雄世運主場館＆高流看演唱會攻略：5 萬人散場捷運避塞、R16 分流與周邊 29 間實查公廁](https://kennicraft.com/guide/kaohsiung-national-stadium-concert-guide/)
+- [林口體育館看演唱會＆見面會求生指南：2 公里僅 5 間公廁！機捷 A7／A8／A9 補血與散場動線](https://kennicraft.com/guide/linkou-arena-concert-survival-guide/)
+- [台北小巨蛋、TICC 與 Zepp New Taipei 看演唱會攻略：90 間隱藏分流公廁與散場動線](https://kennicraft.com/guide/taipei-arena-ticc-zepp-concert-toilet-guide/)
+- [買韓國專輯周邊必看：Weverse／Ktown4u 直寄 vs 韓國集運、EZ WAY 報關與半年 6 次免稅攻略](https://kennicraft.com/guide/korea-weverse-album-shipping-ezway-guide/)
+- [追星收卡、跟團拼車防爆黑指南：7-11 賣貨便／全家好賣+ 取貨期限與多筆包裹不漏領教學](https://kennicraft.com/guide/kpop-photocard-myship-pickup-tracking-guide/)
+- [X、Threads、IG、YouTube 收藏太亂？不用再開一人 LINE 群組：跨平台存連結與追星補檔整理術](https://kennicraft.com/guide/cross-platform-save-later-kpop-bookmarks-guide/)
 
 ## Taiwan Outdoor Open-Data Guides (Traditional Chinese)
 
