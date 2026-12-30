@@ -342,6 +342,10 @@ const SLUG_COVER_OVERRIDES: Record<string, GuideCoverMeta> = {
     "溫潤木桌筆記本、手機與代購對帳空間實景",
     "Photo: Markus Spiske (CC0)"
   ),
+  "findtoilets-v1-5-redesign-devlog": coverMeta(
+    "findtoilets-v15-cover",
+    "FindToilets 1.5 在 MacBook Pro 網頁版、iPhone Duo 展開雙欄與 iPhone 18 Pro 的介面總覽"
+  ),
 };
 
 const SLUG_STATS: Record<string, GuideStatItem[]> = {
@@ -392,6 +396,12 @@ const SLUG_STATS: Record<string, GuideStatItem[]> = {
     { label: "隱形成本吞噬", value: "KRW 匯差＋空運＋包材", tone: "amber" },
     { label: "真實結案淨利", value: "+NT$950（毛利 5.1%）", tone: "emerald" },
     { label: "即時匯率支援", value: "21 國貨幣（含 KRW）", tone: "primary" },
+  ],
+  "findtoilets-v1-5-redesign-devlog": [
+    { label: "主要改版範圍", value: "UI 重構・Duo・Web", tone: "primary" },
+    { label: "環境部資料規模", value: "12,866 處場所", tone: "emerald" },
+    { label: "支援裝置與平台", value: "iPhone・Duo・網頁", tone: "primary" },
+    { label: "舊版衛星圖權益", value: "終身保留免費", tone: "amber" },
   ],
 };
 

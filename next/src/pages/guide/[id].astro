@@ -58,7 +58,9 @@ const promoApp: AppKey | "studio" =
             ? "catchup"
             : post.id === "package-tracking-integration"
               ? "pickup"
-              : "studio";
+              : post.id === "findtoilets-v1-5-redesign-devlog"
+                ? "toilet"
+                : "studio";
 const pageTheme = isTrailGuide
   ? "trails"
   : isCampingGuide
