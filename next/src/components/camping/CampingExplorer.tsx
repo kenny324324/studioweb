@@ -688,7 +688,7 @@ export default function CampingExplorer() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="輸入露營區名稱 3 秒驗明正身（例：那一村、飛牛、向海那漾、鳳梨屋、泰安）..."
+              placeholder="輸入露營區名稱查詢（例：那一村、飛牛、向海那漾、鳳梨屋、泰安）"
               aria-label="搜尋台灣露營場名稱或區域"
               className="w-full h-11 rounded-[10px] border border-line bg-bg px-3.5 text-[14.5px] text-fg placeholder:text-fg-4 focus:outline-none focus:border-primary"
             />
@@ -1104,7 +1104,7 @@ export default function CampingExplorer() {
               {/* 互動式「訂位前 4 項避雷自檢表」 */}
               <div className="mt-4 rounded-[12px] border border-line bg-surface p-4">
                 <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-primary">
-                  PRE-BOOKING CHECKLIST · 訂位前避雷自檢
+                  PRE-BOOKING CHECKLIST · 訂位前檢查清單
                 </p>
                 <ul className="mt-2.5 space-y-2 list-none p-0 m-0">
                   {BOOKING_CHECKLIST.map((item, idx) => (

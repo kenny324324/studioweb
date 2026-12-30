@@ -367,7 +367,7 @@ const faqLd = {
         <div class="stats">
             <div class="stat">
                 <div class="stat-number">{total}</div>
-                <div class="stat-label">處去重場所（{totalRecords} 筆紀錄）</div>
+                <div class="stat-label">處場所（{totalRecords} 筆紀錄）</div>
             </div>
             <div class="stat">
                 <div class="stat-number">{premiumPct}%</div>
@@ -384,9 +384,9 @@ const faqLd = {
         </div>
 
         <div class="section">
-            <h2><span class="mi">info</span> 資料口徑與場域開放提醒</h2>
+            <h2><span class="mi">info</span> 資料說明與開放提醒</h2>
             <div class="summary-card">
-                本頁整理自 <a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部政府資料開放平臺（列管公廁資料集 fac_p_07）</a>（快照日 <strong>{TOILET_SNAPSHOT_DATE}</strong>），彙整{city}{district}共 {total} 處場所。{topCat ? `區域內以「${topCat[0]}」場域佔比最高（${topCat[1]} 處）` : ""}{sampleTopNames && (<>，主要列管據點包含 <strong>{sampleTopNames}</strong> 等</>)}。<strong>請留意：各商場、公務機關、學校、公園與加油站之實際開放時段、夜間門禁與借用規則不同，出發前請以現場公告為準</strong>；若需依定位查找周邊全部 {total} 處據點，可開啟 <a href="/findtoilet/map/">全臺公廁互動地圖</a>。
+                本頁整理自 <a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部政府資料開放平臺（列管公廁資料集 fac_p_07）</a>（更新日期：{TOILET_SNAPSHOT_DATE}），收錄{city}{district}共 {total} 處場所（相鄰紀錄已合併計算）。{topCat ? `區域內以「${topCat[0]}」場域佔比最高（${topCat[1]} 處）` : ""}{sampleTopNames && (<>，包含 <strong>{sampleTopNames}</strong> 等</>)}。各商場、公務機關、學校、公園與加油站之實際開放時段與進出方式不同，請以現場公告為準；如需依定位查看周邊全部 {total} 處地點，可開啟 <a href="/findtoilet/map/">全臺公廁地圖</a>。
             </div>
         </div>
 
@@ -438,7 +438,7 @@ const faqLd = {
                                     <div class="toilet-name">{display.displayName}</div>
                                     {display.address && <div class="toilet-addr">{display.address}</div>}
                                     <div class="toilet-meta">
-                                        {display.addressOnly && <span class="badge badge-addr-only">來源僅提供地址</span>}
+                                        {display.addressOnly && <span class="badge badge-addr-only">僅提供地址</span>}
                                         {grade && <span class="badge badge-grade">{grade}</span>}
                                         {t.c && <span class="badge">{t.c}</span>}
                                         {(t.tc ?? 1) > 1 && <span class="badge">{t.tc} 筆列管紀錄</span>}
@@ -504,8 +504,8 @@ const faqLd = {
         <SupportCard />
 
         <footer>
-            <p><a href="/findtoilet/map/">全臺公廁即時地圖</a> · <a href={`/findtoilet/area/${citySlug}/`}>返回{city}公廁總覽</a> · <a href="/guide/">找廁所攻略</a> · <a href="/contact/">資料錯誤回報</a></p>
-            <p style="margin-top: 0.4rem;">&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a> · 資料來源：<a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部公開資料（fac_p_07）</a>（快照 {TOILET_SNAPSHOT_DATE}）</p>
+            <p><a href="/findtoilet/map/">全臺公廁地圖</a> · <a href={`/findtoilet/area/${citySlug}/`}>返回{city}公廁總覽</a> · <a href="/guide/">實用指南</a> · <a href="/contact/">回報更新</a></p>
+            <p style="margin-top: 0.4rem;">&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a> · 資料來源：<a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部公開資料（fac_p_07）</a>（更新 {TOILET_SNAPSHOT_DATE}）</p>
         </footer>
     </div>
 

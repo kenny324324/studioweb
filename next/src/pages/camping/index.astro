@@ -11,8 +11,8 @@ const allGuides = await getCollection("guide");
 const campingGuides = allGuides.filter((g) => g.data.category === "camping");
 
 const canonical = "https://kennicraft.com/camping/";
-const pageTitle = `全台合法露營場查詢＆避雷地圖（觀光署 ${stats.total.toLocaleString()} 家實查）｜Kennicraft`;
-const pageDesc = `訂位前 3 秒輸入露營區名稱驗明正身！整合交通部觀光署全台 ${stats.total.toLocaleString()} 家露營場開放資料（合法僅 ${stats.legal} 家 / ${stats.legalRate}%），一眼查合法登記、違反法規明細與縣市合法率排行。`;
+const pageTitle = `全台合法露營場查詢地圖（觀光署 ${stats.total.toLocaleString()} 家資料）｜Kennicraft`;
+const pageDesc = `訂位前輸入露營區名稱，查詢交通部觀光署全台 ${stats.total.toLocaleString()} 家露營場合法登記與法規狀態（符合相關法規 ${stats.legal} 家，約 ${stats.legalRate}%），附各縣市統計與訂位前檢查清單。`;
 ---
 
 <Base
@@ -37,7 +37,7 @@ const pageDesc = `訂位前 3 秒輸入露營區名稱驗明正身！整合交�
       set:html={JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        name: "全台合法露營場查詢＆避雷地圖",
+        name: "全台合法露營場查詢地圖",
         url: canonical,
         description: pageDesc,
         applicationCategory: "TravelApplication",
@@ -116,11 +116,11 @@ const pageDesc = `訂位前 3 秒輸入露營區名稱驗明正身！整合交�
           KENNICRAFT CAMPING · 交通部觀光署開放資料（資料集 #{datasetId}｜基準日 {dataDate}）
         </p>
         <h1 class="text-[32px] sm:text-[42px] font-bold text-fg leading-[1.12] tracking-tight">
-          全台合法露營場查詢＆避雷地圖
+          全台合法露營場查詢地圖
         </h1>
         <p class="mt-3 text-[15.5px] text-fg-3 leading-[1.7]">
-          全台觀光署建檔 <strong class="text-fg">{stats.total.toLocaleString()} 家</strong>營業中露營場，僅{" "}
-          <strong class="text-fg">{stats.legal} 家（{stats.legalRate}%）</strong>符合相關法規。訂位前輸入營區名 3 秒查詢合法／違規原因，並搭配內建 4 項避雷自檢表安心出發。
+          整理觀光署建檔 <strong class="text-fg">{stats.total.toLocaleString()} 家</strong>營業中露營場資料，其中{" "}
+          <strong class="text-fg">{stats.legal} 家（{stats.legalRate}%）</strong>符合相關法規。訂位前輸入營區名稱即可查詢合法登記與法規明細，並搭配訂位前檢查清單確認細節。
         </p>
       </div>
 
@@ -210,13 +210,13 @@ const pageDesc = `訂位前 3 秒輸入露營區名稱驗明正身！整合交�
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div>
             <span class="inline-block font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-3">
-              露營攻略
+              露營指南
             </span>
             <h2 class="text-[28px] md:text-[34px] font-bold text-fg leading-[1.15]">
-              合法露營名單與新手裝備避雷攻略
+              合法露營名單與新手裝備指南
             </h2>
             <p class="mt-2 text-[15px] text-fg-3 leading-[1.65]">
-              整理各縣市合法露營場實查重點、訂位前避雷自檢與新手裝備挑選指南。
+              整理各縣市合法露營場資訊、訂位前確認事項與新手裝備挑選建議。
             </p>
           </div>
           <a

@@ -13,39 +13,39 @@ const campLegal = campingDataset.stats.legal;
 
 const featuredGuides = [
   {
-    tag: "公廁查核",
+    tag: "公廁指南",
     title: "台北車站找廁所指南：捷運免刷卡選擇、車站大廳、地下街與周邊百貨整理",
-    meta: "2026-12-30 查核 · 北捷 M1／M2 非付費區與免費借用",
+    meta: "2026-12-30 更新 · 北捷 M1／M2 非付費區與免費協助",
     href: "/guide/taipei-station-toilet/",
   },
   {
-    tag: "即時路況",
-    title: "出發前必看：台灣自然步道封閉＆即時路況怎麼查？（共用官方即時清單）",
-    meta: `與地圖共用同步源（${trailUpdated}）· 含金瓜寮實查範例`,
+    tag: "步道路況",
+    title: "台灣自然步道封閉與即時路況查詢指南",
+    meta: `林業保育署同步（${trailUpdated}）· 含金瓜寮路段範例`,
     href: "/guide/taiwan-trail-closure-status-guide/",
   },
   {
-    tag: "開發札記",
+    tag: "開發筆記",
     title: "整合 21 家物流的開發札記：從零做一個包裹追蹤 App",
-    meta: "21 家物流 API／爬蟲實戰 · 5 狀態機對照表",
+    meta: "21 家物流整合實錄 · 貨態對照與狀態機設計",
     href: "/guide/package-tracking-integration/",
   },
   {
     tag: "演唱會公廁",
     title: "台灣演唱會場館公廁與散場總整理：高雄世運、大巨蛋、小巨蛋、林口體育館、TICC 與北流",
-    meta: `8 大場館 · 環境部 ${toiletLocations.toLocaleString()} 處場所口徑對齊`,
+    meta: `8 大場館 · 環境部 ${toiletLocations.toLocaleString()} 處場所資料`,
     href: "/guide/taiwan-concert-venue-toilet-exit-guide/",
   },
   {
-    tag: "森林票價",
-    title: "台灣國家森林遊樂區門票優惠＆免開車接駁指南：太平山實算示範與各園區官方查詢",
-    meta: "太平山國光客運 NT$100 實算 · 14:30 回程核對",
+    tag: "森林遊樂區",
+    title: "台灣國家森林遊樂區門票與接駁指南：太平山試算與各園區官方查詢",
+    meta: "太平山客運優惠試算 · 回程班次與官方入口",
     href: "/guide/taiwan-national-forest-recreation-tickets-guide/",
   },
   {
-    tag: "露營實查",
-    title: "台灣 1,807 家露營區只有 11.2% 合法？2026 全台合法露營場查詢＋訂位避雷指南",
-    meta: `觀光署開放資料 · ${campLegal} 家合法營地統計`,
+    tag: "露營指南",
+    title: "台灣 1,807 家露營區合法現況與訂位前檢查指南",
+    meta: `觀光署開放資料 · ${campLegal} 家符合法規營地統計`,
     href: "/guide/taiwan-legal-camping-check-guide/",
   },
 ];
@@ -105,10 +105,10 @@ const featuredGuides = [
         </div>
 
         <h1 class="text-[44px] sm:text-[58px] md:text-[72px] font-bold text-fg leading-[1.06] tracking-display-xl">
-          做給日常用的<br />工具與查核指南
+          做給日常用的<br />工具與生活指南
         </h1>
         <p class="mt-5 text-[17px] md:text-[19px] leading-[1.7] text-fg-3 max-w-[38em]">
-          台北一人獨立工作室。除了五款 iOS 小工具，我們也把環境部公廁、林業保育署自然步道與觀光署合法露營場公開資料整理成免下載即可使用的網頁工具與查核攻略。
+          台北一人工作室。除了五款 iOS 小工具，也將環境部公廁、林業保育署自然步道與觀光署露營場公開資料整理成免安裝的網頁工具與實用指南。
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -116,14 +116,14 @@ const featuredGuides = [
             href="#web-tools"
             class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-fg text-bg text-[15px] font-[500] no-underline transition-all duration-200 hover:bg-primary hover:text-on-primary active:scale-[0.97]"
           >
-            <span>立即使用免費工具</span>
+            <span>使用線上工具</span>
             <span aria-hidden="true">&darr;</span>
           </a>
           <a
             href="#featured-guides"
             class="inline-flex items-center gap-1.5 h-12 px-5 rounded-full border border-line-strong text-fg text-[15px] font-[500] no-underline transition-colors duration-200 hover:border-fg"
           >
-            <span>編輯精選攻略</span>
+            <span>閱讀指南與筆記</span>
             <span aria-hidden="true">&darr;</span>
           </a>
           <a
@@ -143,10 +143,10 @@ const featuredGuides = [
     <div class="max-w-[1400px] mx-auto px-5 md:px-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
-          <p class="font-mono text-[12px] text-primary mb-1.5">OPEN DATA WEB TOOLS · 免下載打開即用</p>
-          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">免費即時查詢工具（公廁／步道／露營）</h2>
+          <p class="font-mono text-[12px] text-primary mb-1.5">WEB TOOLS · 免安裝直接使用</p>
+          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">開放資料查詢工具</h2>
         </div>
-        <p class="text-[14px] text-fg-3">串接環境部、林業保育署與觀光署公開資料，手機瀏覽器直接查</p>
+        <p class="text-[14px] text-fg-3">整合環境部、林業保育署與觀光署公開資料，打開瀏覽器即可查詢</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -156,10 +156,10 @@ const featuredGuides = [
               {toiletLocations.toLocaleString()} 處場所 · 環境部資料
             </span>
             <h3 class="mt-3.5 text-[22px] font-bold text-fg leading-snug">
-              全台免費公廁地圖＆地區清單
+              全台公廁地圖與地區清單
             </h3>
             <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.68]">
-              整合環境部 {toiletRecords.toLocaleString()} 筆列管紀錄（去重 {toiletLocations.toLocaleString()} 處場所），可依 GPS 定位或縣市行政區篩選無障礙、親子與尿布台。
+              整合環境部 {toiletRecords.toLocaleString()} 筆列管紀錄（合併為 {toiletLocations.toLocaleString()} 處場所），支援定位查詢與依縣市篩選無障礙、親子與尿布台設施。
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-line">
@@ -168,7 +168,7 @@ const featuredGuides = [
             </a>
             <span class="text-fg-4">·</span>
             <a href="/findtoilet/area/" class="text-[13.5px] font-[500] text-fg-2 no-underline hover:text-primary hover:underline">
-              依縣市地區查詢
+              依縣市查詢
             </a>
           </div>
         </div>
@@ -182,16 +182,16 @@ const featuredGuides = [
               {trailTotal} 條官方步道 · 同步 {trailUpdated}
             </span>
             <h3 class="mt-3.5 text-[22px] font-bold text-fg leading-snug group-hover:text-primary transition-colors">
-              台灣自然步道＆即時路況地圖
+              台灣自然步道與即時路況地圖
             </h3>
             <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.68]">
-              每日自動同步林業保育署開放／部分封閉／暫停開放狀態與管制路段，支援難度 1–5 級與縣市篩選，出發前 3 秒避開封閉步道。
+              每日自動同步林業保育署開放、部分封閉與暫停開放狀態，可依縣市與難度 1–5 級篩選路線，出發前快速確認路況。
             </p>
           </div>
           <div class="flex items-center justify-between pt-4 border-t border-line">
             <span class="text-[12.5px] text-fg-4">林業保育署開放資料</span>
             <span class="inline-flex items-center gap-1 text-[14px] font-[600] text-primary">
-              <span>查路況</span>
+              <span>查看路況</span>
               <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
             </span>
           </div>
@@ -203,19 +203,19 @@ const featuredGuides = [
         >
           <div>
             <span class="inline-block font-mono text-[11.5px] font-[600] px-2.5 py-0.5 rounded-full" style="color:#b45309;background:rgba(180,83,9,0.12);">
-              {campTotal.toLocaleString()} 家營地 · 合法 {campLegal} 家
+              {campTotal.toLocaleString()} 家營地 · 符合法規 {campLegal} 家
             </span>
             <h3 class="mt-3.5 text-[22px] font-bold text-fg leading-snug group-hover:text-primary transition-colors">
-              全台合法露營場查詢＆避雷地圖
+              全台合法露營場查詢地圖
             </h3>
             <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.68]">
-              轉載交通部觀光署盤點名單，輸入營地名稱即時確認符合／違反法規事由與各縣市合法率，附訂位前避雷自檢表。
+              整理交通部觀光署盤點名單，輸入營地名稱即可查詢合法登記狀態、相關法規說明與各縣市統計，附訂位前檢查清單。
             </p>
           </div>
           <div class="flex items-center justify-between pt-4 border-t border-line">
             <span class="text-[12.5px] text-fg-4">觀光署資料集 #132066</span>
             <span class="inline-flex items-center gap-1 text-[14px] font-[600] text-primary">
-              <span>查合法營地</span>
+              <span>查詢營地</span>
               <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
             </span>
           </div>
@@ -224,16 +224,16 @@ const featuredGuides = [
     </div>
   </section>
 
-  <!-- 編輯精選原創攻略＆開發札記（置於 5 款 App 產品牆前） -->
+  <!-- 精選文章與開發筆記 -->
   <section id="featured-guides" class="pb-16 md:pb-20">
     <div class="max-w-[1400px] mx-auto px-5 md:px-6">
       <div class="flex items-baseline justify-between gap-4 mb-6">
         <div>
-          <p class="font-mono text-[12px] text-primary mb-1.5">EDITORIAL PICKS · 原創查核與開發實錄</p>
-          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">編輯精選原創攻略＆開發札記</h2>
+          <p class="font-mono text-[12px] text-primary mb-1.5">GUIDES & NOTES</p>
+          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">精選指南與開發筆記</h2>
         </div>
         <a href="/guide/" class="shrink-0 text-[14.5px] font-[500] text-primary no-underline hover:underline underline-offset-4">
-          全部 65 篇文章 &rarr;
+          瀏覽全部文章 &rarr;
         </a>
       </div>
 

@@ -176,8 +176,8 @@ function buildToiletMiniMap(
   return {
     title,
     subtitle,
-    badge: "INTERACTIVE MAP · 環境部公廁公開資料地圖",
-    datasetLabel: `顯示 ${points.filter((p) => p.kind !== "anchor").length} 處去重場所（數字＝環境部列管紀錄數，非隔間數）`,
+    badge: "INTERACTIVE MAP · 環境部公廁資料地圖",
+    datasetLabel: `顯示 ${points.filter((p) => p.kind !== "anchor").length} 處場所（數字為環境部列管紀錄數，非隔間數）`,
     fullMapHref: `/findtoilet/map/?lat=${first.lat.toFixed(4)}&lng=${first.lng.toFixed(4)}&zoom=${Math.min(16, Math.round(first.zoom))}`,
     fullMapLabel: "開全台公廁地圖",
     tabs,
@@ -347,9 +347,9 @@ const SLUG_COVER_OVERRIDES: Record<string, GuideCoverMeta> = {
 const SLUG_STATS: Record<string, GuideStatItem[]> = {
   "taiwan-concert-venue-toilet-exit-guide": [
     { label: "涵蓋主力場館", value: "8 大場館", tone: "primary" },
-    { label: "環境部核對資料", value: "12,866 處場所", tone: "emerald" },
-    { label: "周邊最稀缺場館", value: "林口（2km 僅 5 處）", tone: "red" },
-    { label: "資料快照查核日", value: "2026-12-30", tone: "amber" },
+    { label: "環境部資料規模", value: "12,866 處場所", tone: "emerald" },
+    { label: "周邊據點最少", value: "林口（2km 內 5 處）", tone: "red" },
+    { label: "資料更新日期", value: "2026-12-30", tone: "amber" },
   ],
   "kaohsiung-national-stadium-concert-guide": [
     { label: "場館容納人潮", value: "4.5–5 萬人", tone: "primary" },
@@ -745,8 +745,8 @@ function getSlugMiniMap(slug: string): GuideMiniMapProps | undefined {
 
     case "banqiao-station-toilet":
       return buildToiletMiniMap(
-        "板橋車站三鐵共構＆新板特區公廁地圖",
-        "耶誕城與三鐵轉乘必看：板橋大遠百、麗寶百貨與市民廣場分流據點。",
+        "板橋車站三鐵共構與新板特區公廁地圖",
+        "整理板橋大遠百、麗寶百貨與市民廣場周邊公廁據點。",
         [
           {
             id: "banqiao",
@@ -880,8 +880,8 @@ function getSlugMiniMap(slug: string): GuideMiniMapProps | undefined {
 
     case "taichung-station-fengjia-toilet":
       return buildToiletMiniMap(
-        "台中火車站 × 逢甲夜市公廁地圖",
-        "逛逢甲夜市與台中站前必看，快速定位百貨與公有停車場洗手間。",
+        "台中火車站與逢甲夜市公廁地圖",
+        "整理逢甲夜市與台中站前周邊百貨及公有停車場洗手間。",
         [
           {
             id: "tc-stn",

@@ -21,8 +21,8 @@ const allGuides = await getCollection("guide");
 const trailGuides = allGuides.filter((g) => g.data.category === "trails");
 
 const canonical = "https://kennicraft.com/trails/";
-const pageTitle = `台灣自然步道地圖＆即時路況查詢（全台 ${totalTrails} 條官方步道）｜Kennicraft`;
-const pageDesc = `出發前 3 秒查台灣 ${totalTrails} 條林業保育署官方自然步道是否開放或封閉！支援 GPS 找附近步道、依縣市／難度 1–5 級／半天或一日行程快速篩選，每日自動同步最新封閉與預計開放日期。`;
+const pageTitle = `台灣自然步道與即時路況地圖（全台 ${totalTrails} 條官方步道）｜Kennicraft`;
+const pageDesc = `出發前查詢台灣 ${totalTrails} 條林業保育署自然步道開放與封閉狀態，支援依縣市、難度 1–5 級與行程時間篩選，每日自動同步最新路況。`;
 ---
 
 <Base
@@ -132,8 +132,8 @@ const pageDesc = `出發前 3 秒查台灣 ${totalTrails} 條林業保育署官�
           台灣自然步道地圖＆即時路況查詢
         </h1>
         <p class="mt-3 text-[15.5px] text-fg-3 leading-[1.7]">
-          出發前 3 秒確認全台 <strong class="text-fg">{totalTrails} 條</strong>林業保育署自然步道是否封閉（目前
-          <strong class="text-fg">{openCount} 條全線開放</strong>）。依縣市、難度 1–5 級、半天／一日與小客車可達度快速篩選，一鍵導航到步道口。
+          出發前可快速查詢全台 <strong class="text-fg">{totalTrails} 條</strong>林業保育署自然步道開放狀態（目前
+          <strong class="text-fg">{openCount} 條全線開放</strong>），依縣市、難度 1–5 級、半天／一日行程與小客車可達度篩選並導航至步道口。
         </p>
       </div>
 

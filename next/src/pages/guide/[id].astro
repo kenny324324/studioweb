@@ -37,9 +37,9 @@ const categorySuffix =
           : post.data.category === "catchup"
             ? " · 連結整理"
             : post.data.category === "trails"
-              ? " · 步道攻略"
+              ? " · 步道指南"
               : post.data.category === "camping"
-                ? " · 露營避雷"
+                ? " · 露營指南"
                 : "";
 
 const isTrailGuide = post.data.category === "trails";
@@ -130,7 +130,7 @@ const statToneClass: Record<string, string> = {
     <article>
       <header class="guide-header">
         <p class="page-meta">
-          <a href="/guide/">&larr; Guide</a> · <a href="/about/">{post.data.author}</a> · {post.data.date}{post.data.updatedDate && post.data.updatedDate !== post.data.date ? `（查核更新 ${post.data.updatedDate}）` : ""} · {post.data.readMin} min read{categorySuffix}
+          <a href="/guide/">&larr; Guide</a> · <a href="/about/">{post.data.author}</a> · {post.data.date}{post.data.updatedDate && post.data.updatedDate !== post.data.date ? ` · 更新 ${post.data.updatedDate}` : ""} · {post.data.readMin} min read{categorySuffix}
         </p>
         <h1 class="guide-title">
           {titleLines.map((line) => (
@@ -225,13 +225,13 @@ const statToneClass: Record<string, string> = {
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="space-y-1">
               <p class="font-mono text-[11.5px] text-fg-4">
-                作者：<a href="/about/" class="text-primary no-underline hover:underline">{post.data.author}（Kennicraft）</a> · 發布 {post.data.date} · 資料查核／更新 {verifiedDate}
+                <a href="/about/" class="text-primary no-underline hover:underline">{post.data.author}</a> · 發布 {post.data.date} · 更新 {verifiedDate}
               </p>
               {post.data.verifiedNote ? (
                 <p class="text-[13px] text-fg-3">{post.data.verifiedNote}</p>
               ) : (
                 <p class="text-[13px] text-fg-3">
-                  公開資料、場館開放時段與業者規定可能異動，出發或操作前請以各官方網站與現場公告為準。
+                  公開資料、場館開放時段與業者規定可能隨時間調整，出發或操作前請以各官方公告為準。
                 </p>
               )}
             </div>
@@ -239,7 +239,7 @@ const statToneClass: Record<string, string> = {
               href="/contact/"
               class="shrink-0 text-[13px] font-[500] text-primary no-underline hover:underline underline-offset-4"
             >
-              發現過時或錯誤？點此回報 &rarr;
+              資訊有變動？聯絡我們更新 &rarr;
             </a>
           </div>
         )}
@@ -269,9 +269,9 @@ const statToneClass: Record<string, string> = {
         <div class="not-prose mt-8 surface-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">KENNICRAFT CAMPING</p>
-            <h2 class="mt-1.5 text-[20px] font-bold text-fg">全台 1,807 家合法露營場查詢＆避雷地圖</h2>
+            <h2 class="mt-1.5 text-[20px] font-bold text-fg">全台合法露營場查詢地圖</h2>
             <p class="mt-1 text-[14px] text-fg-3 leading-[1.6]">
-              資料來自交通部觀光署政府資料開放平臺，輸入營地名稱 3 秒確認是否符合法規，並提供訂位前 4 項避雷自檢表與周邊步道查詢。
+              整理交通部觀光署政府資料開放平臺 1,807 家露營場名單，輸入營地名稱即可查看合法登記狀態與訂位前檢查清單。
             </p>
           </div>
           <div class="flex flex-wrap gap-2.5 shrink-0">

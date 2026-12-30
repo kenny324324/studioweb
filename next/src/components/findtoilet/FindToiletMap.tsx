@@ -1445,7 +1445,7 @@ export default function FindToiletMap() {
                               <span className={`grade-badge grade-${Math.min(gradeNum, 3)}`}>
                                 {gradeLabel}
                               </span>
-                              {isAddrOnly && <span className="list-meta-tc">來源僅提供地址</span>}
+                              {isAddrOnly && <span className="list-meta-tc">僅提供地址</span>}
                               {tc > 1 && <span className="list-meta-tc">{tc}筆紀錄</span>}
                               {hasFloors && (
                                 <span className="list-meta-fl">
@@ -1531,7 +1531,7 @@ export default function FindToiletMap() {
                         {(selectedToilet.g && GRADE_MAP[selectedToilet.g]) || "普通級"}
                       </span>
                       {selectedToilet.n && selectedToilet.a && selectedToilet.n.trim() === selectedToilet.a.trim() && (
-                        <span className="detail-badge badge-tc">來源僅提供地址</span>
+                        <span className="detail-badge badge-tc">僅提供地址</span>
                       )}
                       {(selectedToilet.tc || 1) > 1 && (
                         <span className="detail-badge badge-tc">

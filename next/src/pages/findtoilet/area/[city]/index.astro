@@ -260,8 +260,8 @@ const breadcrumbLd = {
         </nav>
 
         <div class="hero">
-            <h1>{city}公共廁所地區總覽</h1>
-            <p>收錄{city} {total} 處環境部列管公廁場所（對應 {totalRecords} 筆列管紀錄，快照日 {TOILET_SNAPSHOT_DATE}），涵蓋{top5}等地區；實際開放時段與進出限制請以各場域現場公告為準。</p>
+            <h1>{city}公共廁所總覽</h1>
+            <p>整理{city} {total} 處環境部列管公廁場所（對應 {totalRecords} 筆列管紀錄，更新日期 {TOILET_SNAPSHOT_DATE}），涵蓋{top5}等地區；實際開放時段與進出規定請以各現場公告為準。</p>
             <a href={`/findtoilet/map/?lat=${lat}&lng=${lng}&zoom=12`} class="map-link" rel="nofollow">
                 <span class="mi">map</span> 在地圖上查看{city}公廁
             </a>
@@ -270,7 +270,7 @@ const breadcrumbLd = {
         <div class="stats">
             <div class="stat">
                 <div class="stat-number">{total}</div>
-                <div class="stat-label">處去重場所</div>
+                <div class="stat-label">處場所</div>
             </div>
             <div class="stat">
                 <div class="stat-number">{districtCount}</div>
@@ -321,7 +321,7 @@ const breadcrumbLd = {
         <SupportCard />
 
         <footer>
-            <p>&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a> · 資料來源：<a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部公開資料</a>（快照 {TOILET_SNAPSHOT_DATE}）· <a href="/contact/">錯誤回報</a></p>
+            <p>&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a> · 資料來源：<a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部公開資料</a>（更新 {TOILET_SNAPSHOT_DATE}）· <a href="/contact/">回報更新</a></p>
         </footer>
     </div>
 </body>

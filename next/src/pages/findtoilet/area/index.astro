@@ -148,9 +148,9 @@ const breadcrumbLd = {
 
         <div class="hero">
             <h1>全台灣公共廁所地區查詢</h1>
-            <p>選擇縣市查詢當地環境部列管公廁，全站共收錄 <strong>{total.toLocaleString()} 處去重場所</strong>（對應 {totalRecords.toLocaleString()} 筆環境部列管紀錄）。也可直接使用 <a href="/findtoilet/map/" style="color: var(--blue); text-decoration: none;">互動公廁地圖</a>。</p>
+            <p>依縣市查詢全台環境部列管公廁，共收錄 <strong>{total.toLocaleString()} 處場所</strong>（對應 {totalRecords.toLocaleString()} 筆列管紀錄），也可直接使用 <a href="/findtoilet/map/" style="color: var(--blue); text-decoration: none;">互動地圖</a>。</p>
             <div class="meta-box">
-                <strong>資料來源與計數口徑</strong>：整理自 <a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部政府資料開放平臺（列管公廁資料集 fac_p_07）</a>，快照查核日 <strong>{TOILET_SNAPSHOT_DATE}</strong>。同一地址或 20 公尺內相鄰之男廁、女廁、無障礙與親子列管紀錄合併計為 1 處場所；實際開放時段與進出限制請以各場域現場公告為準。
+                <strong>資料說明</strong>：整理自 <a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部政府資料開放平臺（列管公廁資料集 fac_p_07）</a>（更新日期：{TOILET_SNAPSHOT_DATE}）。同一地址或相鄰 20 公尺內之男廁、女廁、無障礙與親子列管紀錄已合併為單一場所；各處實際開放時段與進出限制請以現場公告為準。
             </div>
         </div>
 
@@ -165,7 +165,7 @@ const breadcrumbLd = {
         <SupportCard />
 
         <footer>
-            <p>&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a> · 資料來源：<a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部公開資料</a>（快照 {TOILET_SNAPSHOT_DATE}）· <a href="/contact/">錯誤回報</a></p>
+            <p>&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a> · 資料來源：<a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部公開資料</a>（更新 {TOILET_SNAPSHOT_DATE}）· <a href="/contact/">回報更新</a></p>
         </footer>
     </div>
 </body>

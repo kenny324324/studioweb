@@ -33,13 +33,13 @@ const HeadingTag = headingLevel;
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
     <div>
       <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">
-        LIVE CLOSURE STATUS · 與 /trails/ 共用資料源 · 同步日 {updatedDate}
+        TRAIL STATUS · 林業保育署同步（{updatedDate}）
       </p>
       <HeadingTag class="mt-1 text-[22px] md:text-[26px] font-bold text-fg leading-snug">
-        目前暫停開放與部分封閉步道一覽（共 {closedTrails.length} 條）
+        目前暫停開放與部分封閉步道（共 {closedTrails.length} 條）
       </HeadingTag>
       <p class="mt-1.5 text-[13.5px] text-fg-3 leading-relaxed">
-        全台 {totalTrails} 條林業保育署自然步道中，目前 {openCount} 條全線開放、{partialCount} 條部分封閉、{closedCount} 條暫停開放、{noticeCount} 條施工／注意。預計開放日為分署工程預估，<strong>非保證開放日</strong>，出發前請點右側官方公告核對最新狀態。
+        全台 {totalTrails} 條自然步道中，目前 {openCount} 條全線開放、{partialCount} 條部分封閉、{closedCount} 條暫停開放、{noticeCount} 條施工或注意。預計開放日為管理單位工程預估，實際通行以出發當日官方公告為準。
       </p>
     </div>
     <p class="text-[12.5px] text-fg-4 shrink-0">
