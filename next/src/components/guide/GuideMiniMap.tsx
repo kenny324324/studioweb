@@ -272,6 +272,7 @@ export default function GuideMiniMap({
         </div>
         <a
           href={currentFullHref}
+          rel="nofollow"
           className="shrink-0 inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-primary text-on-primary text-[13px] font-[500] no-underline hover:opacity-90 transition-opacity"
         >
           <span>{fullMapLabel}</span>
