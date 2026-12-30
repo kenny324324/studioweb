@@ -8,6 +8,8 @@ const guide = defineCollection({
     description: z.string(),
     excerpt: z.string(),
     date: z.string(),
+    updatedDate: z.string().optional(),
+    verifiedNote: z.string().optional(),
     author: z.string().default("Kenny"),
     readMin: z.number(),
     category: z.enum(["toilet", "pickup", "mish", "sideprofit", "catchup", "trails", "camping", "dev"]),

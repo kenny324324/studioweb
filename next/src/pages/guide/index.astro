@@ -66,6 +66,10 @@ const ORDER = [
   "book-recommendation-list-for-busy-readers",
   "package-tracking-integration",
   "solo-dev-first-year",
+  "best-profit-tracker-app-vinted-whatnot-resellers",
+  "uk-reseller-hmrc-side-hustle-tax-expenses-checklist",
+  "side-hustle-profit-margin-break-even-guide",
+  "small-wholesale-order-job-costing-guide",
 ];
 const byOrder = (a: CollectionEntry<"guide">, b: CollectionEntry<"guide">) => {
   const ia = ORDER.indexOf(a.id);
@@ -155,6 +159,18 @@ const sections: GuideSection[] = [
       { label: "Mish", href: "/mish/" },
     ],
     items: posts.filter((p) => p.data.category === "dev").sort(byOrder),
+  },
+  {
+    id: "english",
+    badge: "English Guides",
+    title: "English Guides · Reselling, Profit Margin & UK HMRC",
+    relationLabel: "Related Product & Calculators",
+    links: [
+      { label: "SideProfit (EN)", href: "/sideprofit/" },
+      { label: "Vinted Calculator", href: "/sideprofit/tools/vinted-profit-calculator/" },
+      { label: "Whatnot Calculator", href: "/sideprofit/tools/whatnot-profit-calculator/" },
+    ],
+    items: posts.filter((p) => p.data.lang === "en").sort(byOrder),
   },
 ].filter((section) => section.items.length > 0);
 ---

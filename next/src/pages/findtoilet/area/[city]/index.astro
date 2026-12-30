@@ -1,6 +1,8 @@
 ---
 import {
   BASE_URL,
+  MOENV_SOURCE_URL,
+  TOILET_SNAPSHOT_DATE,
   avgCoords,
   categoryStats,
   districtSlug,
@@ -37,6 +39,7 @@ const CATEGORY_ICONS: Record<string, string> = {
 
 const allToilets = [...districts.values()].flat();
 const total = allToilets.length;
+const totalRecords = allToilets.reduce((s, t) => s + (t.tc ?? 1), 0);
 const accessibleCount = allToilets.filter((t) => ((t.f ?? 0) & 4) !== 0).length;
 const familyCount = allToilets.filter((t) => ((t.f ?? 0) & (8 | 32)) !== 0).length;
 const districtList = [...districts.entries()].sort((a, b) => b[1].length - a[1].length);
@@ -120,8 +123,9 @@ const breadcrumbLd = {
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{city}附近公共廁所地圖（{total} 間）— 即時定位・免費公廁查詢｜找廁所</title>
-    <meta name="description" content={`快速查詢${city}附近公共廁所位置，收錄全${city} ${total} 間環境部公廁（含${top5}等 ${districtCount} 個地區），其中 ${accessibleCount} 間無障礙、${familyCount} 間親子／尿布台設施。免下載線上定位導航。`} />
+    <meta name="google-adsense-account" content="ca-pub-9616816354780961" />
+    <title>{city}公共廁所地圖與地區清單（{total} 處場所）— 評等與設施查詢｜找廁所</title>
+    <meta name="description" content={`查詢${city}環境部列管公廁位置，共收錄 ${total} 處去重場所（${totalRecords} 筆列管紀錄，含${top5}等 ${districtCount} 個地區），其中 ${accessibleCount} 處標示無障礙、${familyCount} 處標示親子／尿布台。資料快照 ${TOILET_SNAPSHOT_DATE}。`} />
     <link rel="canonical" href={`${BASE_URL}/findtoilet/area/${citySlug}/`} />
 
     <!-- Open Graph -->
@@ -256,8 +260,8 @@ const breadcrumbLd = {
         </nav>
 
         <div class="hero">
-            <h1>{city}附近公共廁所地圖</h1>
-            <p>查詢{city}附近 {total} 間免費公共廁所位置，涵蓋{top5}等地區，支援環境部評等、無障礙與親子設施查詢。</p>
+            <h1>{city}公共廁所地區總覽</h1>
+            <p>收錄{city} {total} 處環境部列管公廁場所（對應 {totalRecords} 筆列管紀錄，快照日 {TOILET_SNAPSHOT_DATE}），涵蓋{top5}等地區；實際開放時段與進出限制請以各場域現場公告為準。</p>
             <a href={`/findtoilet/map/?lat=${lat}&lng=${lng}&zoom=12`} class="map-link" rel="nofollow">
                 <span class="mi">map</span> 在地圖上查看{city}公廁
             </a>
@@ -266,7 +270,7 @@ const breadcrumbLd = {
         <div class="stats">
             <div class="stat">
                 <div class="stat-number">{total}</div>
-                <div class="stat-label">間公共廁所</div>
+                <div class="stat-label">處去重場所</div>
             </div>
             <div class="stat">
                 <div class="stat-number">{districtCount}</div>
@@ -274,7 +278,7 @@ const breadcrumbLd = {
             </div>
             <div class="stat">
                 <div class="stat-number">{accessibleCount}</div>
-                <div class="stat-label">無障礙設施</div>
+                <div class="stat-label">標示無障礙</div>
             </div>
         </div>
 
@@ -317,7 +321,7 @@ const breadcrumbLd = {
         <SupportCard />
 
         <footer>
-            <p>&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a>. 資料來源：環境部公開資料。</p>
+            <p>&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a> · 資料來源：<a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部公開資料</a>（快照 {TOILET_SNAPSHOT_DATE}）· <a href="/contact/">錯誤回報</a></p>
         </footer>
     </div>
 </body>

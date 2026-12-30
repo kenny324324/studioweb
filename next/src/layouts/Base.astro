@@ -14,6 +14,8 @@ interface Props {
   mainClass?: string;
   backClass?: string;
   lang?: string;
+  /** 是否載入 Google AdSense 腳本（/privacy/*、/contact/、/about/ 預設停用，僅保留全站驗證 meta） */
+  loadAdSense?: boolean;
 }
 
 const {
@@ -26,7 +28,18 @@ const {
   backLabel = "返回首頁",
   mainClass,
   lang = "zh-Hant",
+  loadAdSense,
 } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const isNonAdRoute =
+  pathname === "/about" ||
+  pathname === "/about/" ||
+  pathname === "/contact" ||
+  pathname === "/contact/" ||
+  pathname === "/privacy" ||
+  pathname.startsWith("/privacy/");
+const shouldLoadAdSense = loadAdSense ?? !isNonAdRoute;
 ---
 <!DOCTYPE html>
 <html lang={lang} data-product={theme}>
@@ -42,7 +55,10 @@ const {
   <link rel="preload" href="/assets/fonts/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/fonts/Sentient-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/fonts/brand-fonts.css?v=2" />
-  <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9616816354780961" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-9616816354780961" />
+  {shouldLoadAdSense && (
+    <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9616816354780961" crossorigin="anonymous"></script>
+  )}
   <slot name="head" />
 </head>
 <body class="bg-bg text-fg min-h-screen flex flex-col">

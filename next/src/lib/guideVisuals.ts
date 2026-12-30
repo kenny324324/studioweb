@@ -176,8 +176,8 @@ function buildToiletMiniMap(
   return {
     title,
     subtitle,
-    badge: "INTERACTIVE MAP · 環境部實查公廁地圖",
-    datasetLabel: `收錄 ${points.filter((p) => p.kind !== "anchor").length} 個實測據點`,
+    badge: "INTERACTIVE MAP · 環境部公廁公開資料地圖",
+    datasetLabel: `顯示 ${points.filter((p) => p.kind !== "anchor").length} 處去重場所（數字＝環境部列管紀錄數，非隔間數）`,
     fullMapHref: `/findtoilet/map/?lat=${first.lat.toFixed(4)}&lng=${first.lng.toFixed(4)}&zoom=${Math.min(16, Math.round(first.zoom))}`,
     fullMapLabel: "開全台公廁地圖",
     tabs,
@@ -347,27 +347,27 @@ const SLUG_COVER_OVERRIDES: Record<string, GuideCoverMeta> = {
 const SLUG_STATS: Record<string, GuideStatItem[]> = {
   "taiwan-concert-venue-toilet-exit-guide": [
     { label: "涵蓋主力場館", value: "8 大場館", tone: "primary" },
-    { label: "環境部核對資料", value: "12,866 間", tone: "emerald" },
-    { label: "最缺廁所場館", value: "林口（2km 僅 5 間）", tone: "red" },
-    { label: "開演前安全線", value: "提早 45 分鐘", tone: "amber" },
+    { label: "環境部核對資料", value: "12,866 處場所", tone: "emerald" },
+    { label: "周邊最稀缺場館", value: "林口（2km 僅 5 處）", tone: "red" },
+    { label: "資料快照查核日", value: "2026-12-30", tone: "amber" },
   ],
   "kaohsiung-national-stadium-concert-guide": [
     { label: "場館容納人潮", value: "4.5–5 萬人", tone: "primary" },
-    { label: "2km 實查公廁", value: "29 間（場內登錄 6 間）", tone: "amber" },
-    { label: "最強前置補血", value: "R16 新光 56 間", tone: "emerald" },
+    { label: "2km 登錄公廁", value: "29 處（本體 6 筆紀錄）", tone: "amber" },
+    { label: "前站轉乘據點", value: "R16 新光（56 筆紀錄）", tone: "emerald" },
     { label: "高流珊瑚礁群提醒", value: "資料集標註不合格", tone: "red" },
   ],
   "linkou-arena-concert-survival-guide": [
-    { label: "2km 內登錄公廁", value: "全台最稀缺・僅 5 間", tone: "red" },
-    { label: "A7 體育大學站", value: "僅 3 間（步行上坡 15 分）", tone: "amber" },
-    { label: "最強跳島補血", value: "A8 環球＋長庚 53 間", tone: "emerald" },
-    { label: "建議搭車策略", value: "先搭直達車到 A8", tone: "primary" },
+    { label: "2km 內去重場所", value: "8 場館最少・僅 5 處", tone: "red" },
+    { label: "A7 體育大學站", value: "僅 3 筆列管紀錄", tone: "amber" },
+    { label: "前站商場補血", value: "A8 環球／長庚周邊", tone: "emerald" },
+    { label: "建議搭車策略", value: "先於 A8／A9 解決", tone: "primary" },
   ],
   "taipei-arena-ticc-zepp-concert-toilet-guide": [
-    { label: "小巨蛋旁隱藏分流", value: "合計 90 間（230m 內）", tone: "emerald" },
-    { label: "TICC 本館登錄", value: "僅 8 間（隔壁世貿 28 間）", tone: "amber" },
-    { label: "Zepp 開演前口訣", value: "宏匯改走 3F–6F", tone: "primary" },
-    { label: "11:00 前夜排外援", value: "A4 站／勞工中心 12 間", tone: "emerald" },
+    { label: "小巨蛋 1km 內", value: "53 處（434 筆紀錄）", tone: "emerald" },
+    { label: "TICC 本館紀錄", value: "僅 8 筆（900m 內 47 處）", tone: "amber" },
+    { label: "Zepp 營業時段", value: "宏匯可改走 3F–6F", tone: "primary" },
+    { label: "門禁時段提醒", value: "公務／百貨夜間關閉", tone: "red" },
   ],
   "korea-weverse-album-shipping-ezway-guide": [
     { label: "免關稅完稅門檻", value: "NT$2,000（含運費）", tone: "primary" },
@@ -469,7 +469,7 @@ function getSlugMiniMap(slug: string): GuideMiniMapProps | undefined {
             limit: 10,
             anchorName: "台北小巨蛋",
             anchorHref: "/guide/taipei-arena-ticc-zepp-concert-toilet-guide/",
-            note: "隔壁步行 2 分鐘即達臺北田徑場（42 間）＋體育局（38 間）＋微風南京（10 間）。",
+            note: "1km 內 53 處場所（434 筆列管紀錄）；鄰近田徑場、體育局與微風南京皆有營業／門禁時段限制。",
             cityAllow: ["台北市"],
           },
           {
@@ -482,7 +482,7 @@ function getSlugMiniMap(slug: string): GuideMiniMapProps | undefined {
             limit: 10,
             anchorName: "TICC 國際會議中心",
             anchorHref: "/guide/taipei-arena-ticc-zepp-concert-toilet-guide/",
-            note: "本館僅 8 間，見面會開場前請轉用世貿一館（28 間）、101（18 間）或微風南山（38 間）。",
+            note: "本館僅 8 筆列管紀錄；開演前可先用 101、微風南山或世貿一館（依營業與展覽時段）。",
             cityAllow: ["台北市"],
           },
           {
@@ -495,7 +495,7 @@ function getSlugMiniMap(slug: string): GuideMiniMapProps | undefined {
             limit: 8,
             anchorName: "Zepp New Taipei（宏匯 8F）",
             anchorHref: "/guide/taipei-arena-ticc-zepp-concert-toilet-guide/",
-            note: "營業時段避開 8F 改用 3F–6F；11:00 前夜排用 A4 站或新北勞工中心（12 間）。",
+            note: "營業時段可跨樓層使用 3F–6F；11:00 開門前與深夜改走機捷 A4 站或周邊加油站。",
             cityAllow: ["新北市"],
           },
           {
@@ -604,19 +604,19 @@ function getSlugMiniMap(slug: string): GuideMiniMapProps | undefined {
 
     case "taipei-arena-ticc-zepp-concert-toilet-guide":
       return buildToiletMiniMap(
-        "台北小巨蛋 × TICC × Zepp New Taipei 分流公廁地圖",
-        "點上方按鈕切換三大室內場館，數字圈即為廁間數，一眼找到 200 公尺內免排隊據點。",
+        "台北小巨蛋 × TICC × Zepp New Taipei 周邊候選公廁地圖",
+        "點上方按鈕切換三大室內場館，數字圈為環境部列管公廁紀錄數（非隔間數）；前往前請核對商場與公部門開放時段。",
         [
           {
             id: "tp-arena",
-            label: "台北小巨蛋（90 間彩蛋）",
+            label: "台北小巨蛋周邊",
             lat: 25.051,
             lng: 121.55,
             zoom: 15.8,
             radiusM: 650,
             limit: 15,
             anchorName: "台北小巨蛋",
-            note: "避開 1F 大廳，步行 2 分鐘切臺北田徑場（42 間）＋北市體育局（38 間）＋微風南京（10 間）。",
+            note: "230m 內有臺北田徑場（42 筆紀錄）、體育局（38 筆）與微風南京（10 筆），惟體育局限平日白天、微風夜間打烊、田徑場門禁以現場為準。",
             cityAllow: ["台北市"],
           },
           {
@@ -628,7 +628,7 @@ function getSlugMiniMap(slug: string): GuideMiniMapProps | undefined {
             radiusM: 650,
             limit: 15,
             anchorName: "TICC 國際會議中心",
-            note: "本館僅 8 間！開演前改用隔壁世貿一館（28 間）、四四南村（8 間）或微風南山（38 間）。",
+            note: "本館僅 8 筆紀錄；開演前可先用 101、微風南山或世貿一館（依營業／展覽時段），打烊後改看公有地下停車場。",
             cityAllow: ["台北市"],
           },
           {
@@ -640,7 +640,7 @@ function getSlugMiniMap(slug: string): GuideMiniMapProps | undefined {
             radiusM: 1200,
             limit: 14,
             anchorName: "Zepp New Taipei（宏匯 8F）",
-            note: "開演前下 2 層去宏匯 3F–6F；11:00 開門前用 A4 站（3 間）或新北勞工中心（12 間）。",
+            note: "營業時段可往 3F–6F 分流；11:00 開門前與深夜散場改走機捷 A4 站（3 筆紀錄）或周邊加油站。",
             cityAllow: ["新北市"],
           },
         ]
@@ -693,8 +693,8 @@ function getSlugMiniMap(slug: string): GuideMiniMapProps | undefined {
 
     case "taipei-station-toilet":
       return buildToiletMiniMap(
-        "台北車站＆周邊百貨地下街公廁實查地圖",
-        "北車一樓大廳尖峰易排隊，點地圖看京站、微風、M 區地下街與公園路外圍分流。",
+        "台北車站＆周邊地下街、百貨公廁位置地圖",
+        "先查北捷 M1／M2 非付費區與付費區站內廁所，再對照台北地下街與周邊百貨營業時段據點。",
         [
           {
             id: "tpe-main",
@@ -705,7 +705,7 @@ function getSlugMiniMap(slug: string): GuideMiniMapProps | undefined {
             radiusM: 800,
             limit: 18,
             anchorName: "台北車站",
-            note: "趕高鐵避開剪票口旁，往 2F 微風或北側京站中高樓層排隊短一半。",
+            note: "未進捷運站可往 M1／M2 非付費區或請站務人員協助借用；地下街與百貨依營業時段開放。",
             cityAllow: ["台北市"],
           },
         ]

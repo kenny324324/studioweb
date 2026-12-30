@@ -381,6 +381,7 @@ export default function FindToiletMap() {
 
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [geoNotice, setGeoNotice] = useState<"denied" | "unavailable" | null>(null);
   const [allData, setAllData] = useState<ToiletItem[]>([]);
   const [currentFilter, setCurrentFilter] = useState("all");
   const currentFilterRef = useRef(currentFilter);
@@ -693,12 +694,16 @@ export default function FindToiletMap() {
 
   // Geolocation helper
   const geolocate = useCallback((shouldFly: boolean) => {
-    if (!navigator.geolocation) return;
+    if (!navigator.geolocation) {
+      setGeoNotice("unavailable");
+      return;
+    }
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const lat = pos.coords.latitude;
         const lng = pos.coords.longitude;
         setUserPos({ lat, lng });
+        setGeoNotice(null);
 
         const map = mapRef.current;
         if (!map) return;
@@ -715,7 +720,13 @@ export default function FindToiletMap() {
           if (!isDesktopRef.current) setSheetState("medium");
         }
       },
-      () => {},
+      (err) => {
+        if (err && err.code === 1) {
+          setGeoNotice("denied");
+        } else {
+          setGeoNotice("unavailable");
+        }
+      },
       { enableHighAccuracy: true, timeout: 8000 }
     );
   }, []);
@@ -795,8 +806,12 @@ export default function FindToiletMap() {
 
     // Fetch toilet data
     fetch("/assets/findtoilet/toilets.json")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((raw: Omit<ToiletItem, "_idx">[]) => {
+        if (!Array.isArray(raw) || raw.length === 0) throw new Error("Empty dataset");
         const indexed = raw.map((d, idx) => ({ ...d, _idx: idx }));
         allDataRef.current = indexed;
         setAllData(indexed);
@@ -1023,7 +1038,7 @@ export default function FindToiletMap() {
     <div className="ft-app">
       <h1 className="sr-only">附近公廁地圖 — 找廁所！Find Toilet 網頁版</h1>
 
-      {/* Loading */}
+      {/* Loading / Load Error Fallback */}
       {loading && (
         <div className={`loading-overlay${allData.length ? " fade-out" : ""}`}>
           <img
@@ -1033,10 +1048,24 @@ export default function FindToiletMap() {
             width={64}
             height={64}
           />
-          <div className="loading-spinner" />
+          {!loadError && <div className="loading-spinner" />}
           <div className="loading-text">
-            {loadError ? "載入失敗，請重新整理" : "載入公廁資料中..."}
+            {loadError ? "公廁地圖資料載入失敗，可能是網路連線不穩" : "載入公廁資料中..."}
           </div>
+          {loadError && (
+            <div className="loading-fallback-actions">
+              <a href="/findtoilet/area/" className="fallback-primary-link">
+                改用縣市地區清單查詢（免地圖） &rarr;
+              </a>
+              <button
+                type="button"
+                className="fallback-retry-btn"
+                onClick={() => window.location.reload()}
+              >
+                重新載入地圖
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -1238,7 +1267,7 @@ export default function FindToiletMap() {
             />
             <div className="sidebar-brand-info">
               <strong>找廁所！Find Toilet</strong>
-              <span>全台 12,800+ 免費公廁</span>
+              <span>全台 12,866 處環境部列管公廁</span>
             </div>
             <div className="sidebar-brand-actions btn-nowrap">
               <Button
@@ -1330,13 +1359,54 @@ export default function FindToiletMap() {
                   if (scrolled !== listScrolled) setListScrolled(scrolled);
                 }}
               >
+                {geoNotice && (
+                  <div className="geo-fallback-banner" role="status">
+                    <div className="geo-fallback-body">
+                      <span>
+                        {geoNotice === "denied"
+                          ? "未授權定位，可改以搜尋、拖動地圖或直接用清單查詢。"
+                          : "目前無法取得定位，可改以搜尋、拖動地圖或直接用清單查詢。"}
+                      </span>
+                      <a href="/findtoilet/area/" className="geo-fallback-link">
+                        改用縣市地區清單查詢 &rarr;
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      className="geo-fallback-close"
+                      aria-label="關閉定位提示"
+                      onClick={() => setGeoNotice(null)}
+                    >
+                      <span className="mi mi-xs" aria-hidden="true">close</span>
+                    </button>
+                  </div>
+                )}
+
                 <div className="sheet-list">
                   {listItems.length === 0 ? (
                     <div className="empty-state">
                       <span className="mi" aria-hidden="true">search_off</span>
                       找不到符合條件的公廁
                       <br />
-                      試試清除篩選或改換關鍵字
+                      試試清除篩選、改換關鍵字，或改用縣市清單瀏覽
+                      <div className="empty-fallback-actions">
+                        {(currentFilter !== "all" || searchInput.trim() !== "") && (
+                          <button
+                            type="button"
+                            className="fallback-retry-btn"
+                            onClick={() => {
+                              setCurrentFilter("all");
+                              setSearchInput("");
+                              setSearchQuery("");
+                            }}
+                          >
+                            清除篩選與搜尋
+                          </button>
+                        )}
+                        <a href="/findtoilet/area/" className="fallback-primary-link">
+                          改用縣市地區清單查詢 &rarr;
+                        </a>
+                      </div>
                     </div>
                   ) : (
                     listItems.map((d) => {
@@ -1346,6 +1416,10 @@ export default function FindToiletMap() {
                       const pinColor = getMarkerColor(d);
                       const gradeNum = d.g && GRADE_MAP[d.g] ? d.g : 3;
                       const gradeLabel = GRADE_MAP[gradeNum] || "普通級";
+                      const isAddrOnly = Boolean(d.n && d.a && d.n.trim() === d.a.trim());
+                      const displayTitle = isAddrOnly
+                        ? `${d.c && d.c !== "其他" ? `${d.c}場域` : "環境部"}列管公廁`
+                        : d.n;
                       return (
                         <button
                           key={d._idx}
@@ -1366,12 +1440,13 @@ export default function FindToiletMap() {
                             </span>
                           </div>
                           <div className="list-content">
-                            <div className="list-name">{d.n}</div>
+                            <div className="list-name">{displayTitle}</div>
                             <div className="list-meta">
                               <span className={`grade-badge grade-${Math.min(gradeNum, 3)}`}>
                                 {gradeLabel}
                               </span>
-                              {tc > 1 && <span className="list-meta-tc">{tc}間</span>}
+                              {isAddrOnly && <span className="list-meta-tc">來源僅提供地址</span>}
+                              {tc > 1 && <span className="list-meta-tc">{tc}筆紀錄</span>}
                               {hasFloors && (
                                 <span className="list-meta-fl">
                                   <span className="mi" style={{ fontSize: 11 }} aria-hidden="true">
@@ -1395,6 +1470,13 @@ export default function FindToiletMap() {
                     })
                   )}
                 </div>
+
+                <a href="/findtoilet/area/" className="sheet-support-link">
+                  <span className="mi mi-xs" style={{ color: "var(--blue)" }} aria-hidden="true">
+                    location_city
+                  </span>
+                  <span>改用縣市地區清單查詢（21 縣市）&rarr;</span>
+                </a>
 
                 {supportCfg?.url && (
                   <a
@@ -1434,7 +1516,11 @@ export default function FindToiletMap() {
 
                 <div className="detail-title-row">
                   <div>
-                    <div className="detail-title">{selectedToilet.n}</div>
+                    <div className="detail-title">
+                      {selectedToilet.n && selectedToilet.a && selectedToilet.n.trim() === selectedToilet.a.trim()
+                        ? `${selectedToilet.c && selectedToilet.c !== "其他" ? `${selectedToilet.c}場域` : "環境部"}列管公廁`
+                        : selectedToilet.n}
+                    </div>
                     <div className="detail-badges">
                       <span
                         className={`grade-badge grade-${Math.min(
@@ -1444,10 +1530,13 @@ export default function FindToiletMap() {
                       >
                         {(selectedToilet.g && GRADE_MAP[selectedToilet.g]) || "普通級"}
                       </span>
+                      {selectedToilet.n && selectedToilet.a && selectedToilet.n.trim() === selectedToilet.a.trim() && (
+                        <span className="detail-badge badge-tc">來源僅提供地址</span>
+                      )}
                       {(selectedToilet.tc || 1) > 1 && (
                         <span className="detail-badge badge-tc">
                           <span className="mi" aria-hidden="true">wc</span>
-                          {selectedToilet.tc}間
+                          {selectedToilet.tc}筆紀錄
                         </span>
                       )}
                       {selectedToilet.fl && selectedToilet.fl.length > 1 && (

@@ -3,9 +3,9 @@ import Base from "../../layouts/Base.astro";
 import AffiliateShelf from "../../components/AffiliateShelf.astro";
 import SupportCard from "../../components/SupportCard.astro";
 import TrailExplorer from "../../components/trails/TrailExplorer";
+import LiveTrailClosuresTable from "../../components/trails/LiveTrailClosuresTable.astro";
 import { getCollection } from "astro:content";
 import {
-  STATUS_META,
   formatUpdatedDate,
   trailDataset,
 } from "../../lib/trails";
@@ -13,9 +13,6 @@ import {
 const updatedDate = formatUpdatedDate(trailDataset.updatedAt);
 const totalTrails = trailDataset.stats.total;
 const openCount = trailDataset.stats.byStatus.open ?? 0;
-const closedTrails = trailDataset.trails.filter(
-  (t) => t.status === "closed" || t.status === "partial",
-);
 const counties = Object.entries(trailDataset.stats.byCounty).sort(
   (a, b) => b[1] - a[1],
 );
@@ -144,64 +141,10 @@ const pageDesc = `出發前 3 秒查台灣 ${totalTrails} 條林業保育署官�
     </div>
   </section>
 
-  <!-- 靜態高價值 SEO/GEO 區：目前封閉／部分封閉步道速查表 -->
+  <!-- 靜態高價值 SEO/GEO 區：目前封閉／部分封閉步道速查表（與攻略頁共用元件） -->
   <section class="py-10 border-t border-line">
     <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
-        <div>
-          <p class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-primary">
-            LIVE CLOSURE STATUS · {updatedDate}
-          </p>
-          <h2 class="mt-1 text-[24px] md:text-[28px] font-bold text-fg">
-            目前暫停開放與部分封閉步道一覽（共 {closedTrails.length} 條）
-          </h2>
-        </div>
-        <p class="text-[13px] text-fg-4">資料來源：農業部林業及自然保育署</p>
-      </div>
-
-      <div class="overflow-x-auto surface-card">
-        <table class="w-full text-left border-collapse text-[13.5px]">
-          <thead>
-            <tr class="border-b border-line text-fg-4 font-mono text-[12px]">
-              <th class="py-3 px-4 font-medium">步道名稱</th>
-              <th class="py-3 px-4 font-medium">縣市</th>
-              <th class="py-3 px-4 font-medium">狀態</th>
-              <th class="py-3 px-4 font-medium">官方路況說明</th>
-              <th class="py-3 px-4 font-medium whitespace-nowrap">預計開放</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-line">
-            {closedTrails.map((t) => {
-              const st = STATUS_META[t.status];
-              const notice = t.notices[0];
-              return (
-                <tr class="hover:bg-bg/60 transition-colors">
-                  <td class="py-3 px-4 font-[600] text-fg whitespace-nowrap">
-                    <a href={`?trail=${t.id}`} class="text-fg no-underline hover:text-primary hover:underline">
-                      {t.name}
-                    </a>
-                  </td>
-                  <td class="py-3 px-4 text-fg-3 whitespace-nowrap">{t.county}</td>
-                  <td class="py-3 px-4 whitespace-nowrap">
-                    <span
-                      class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px] font-[600]"
-                      style={`color:${st.color};background:${st.bg};`}
-                    >
-                      {st.label}
-                    </span>
-                  </td>
-                  <td class="py-3 px-4 text-fg-2 max-w-[460px] leading-relaxed">
-                    {notice?.title ?? "依官方公告管制中"}
-                  </td>
-                  <td class="py-3 px-4 font-mono text-[12.5px] text-fg-3 whitespace-nowrap">
-                    {notice?.openDate || "另行公告"}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <LiveTrailClosuresTable />
     </div>
   </section>
 

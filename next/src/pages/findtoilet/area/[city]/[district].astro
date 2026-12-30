@@ -3,11 +3,17 @@ import {
   BASE_URL,
   GRADE_LABELS,
   INDEXABLE_TOILETS_THRESHOLD,
+  MOENV_SOURCE_URL,
+  TOILET_SNAPSHOT_DATE,
+  VENUE_GROUPS,
   avgCoords,
   categoryStats,
   districtSlug,
   facilityLabels,
+  formatToiletDisplay,
   getCities,
+  getVenueGroupId,
+  isAddressOnlyToilet,
   publishableDistricts,
   topToilets,
   type Toilet,
@@ -60,11 +66,18 @@ const CATEGORY_ICONS: Record<string, string> = {
 };
 
 const total = toilets.length;
+const totalRecords = toilets.reduce((s, t) => s + (t.tc ?? 1), 0);
 const isIndexable = total >= INDEXABLE_TOILETS_THRESHOLD;
 const cats = categoryStats(toilets);
 const topCat = cats[0];
 const [lat, lng] = avgCoords(toilets);
 const top = topToilets(toilets, 15);
+
+// 依場域類型分組，減少樣板重複感並提供各場域進出限制提醒
+const groupedTop = VENUE_GROUPS.map((group) => ({
+  ...group,
+  items: top.filter((t) => getVenueGroupId(t.c) === group.id),
+})).filter((g) => g.items.length > 0);
 
 const premiumCount = toilets.filter((t) => t.g === 1).length;
 const premiumPct = total > 0 ? Math.round((premiumCount / total) * 100) : 0;
@@ -73,22 +86,30 @@ const familyToilets = toilets.filter((t) => ((t.f ?? 0) & (8 | 32)) !== 0);
 const accessibleCount = accessibleToilets.length;
 const familyCount = familyToilets.length;
 
-const sampleTopNames = top.slice(0, 3).map((t) => t.n).join("、");
-const sampleAccessibleNames = topToilets(accessibleToilets, 3).map((t) => t.n).join("、");
-const sampleFamilyNames = topToilets(familyToilets, 3).map((t) => t.n).join("、");
+// 代表性場所名稱僅列有明確場所名者（排除「來源僅提供地址」項目）
+const namedTop = top.filter((t) => !isAddressOnlyToilet(t));
+const namedAccessible = topToilets(accessibleToilets, 6).filter((t) => !isAddressOnlyToilet(t));
+const namedFamily = topToilets(familyToilets, 6).filter((t) => !isAddressOnlyToilet(t));
+
+const sampleTopNames = namedTop.slice(0, 3).map((t) => t.n).join("、");
+const sampleAccessibleNames = namedAccessible.slice(0, 3).map((t) => t.n).join("、");
+const sampleFamilyNames = namedFamily.slice(0, 3).map((t) => t.n).join("、");
 
 const relatedGuides: Array<{ title: string; href: string }> = [
   ...(citySlug === "taipei"
     ? [
-        { title: "2027 全台跨年找廁所總整理（四大主場）", href: "/guide/taiwan-new-year-eve-toilet-guide/" },
-        { title: "2027 台北 101 跨年與大巨蛋找廁所攻略", href: "/guide/taipei-101-new-year-eve-toilet/" },
+        { title: "台北車站找廁所指南（捷運免刷卡與周邊整理）", href: "/guide/taipei-station-toilet/" },
+        { title: "台北小巨蛋、TICC、Zepp 散場找廁所與進出限制", href: "/guide/taipei-arena-ticc-zepp-concert-toilet-guide/" },
         { title: "南港松山車站、饒河夜市與東區大巨蛋攻略", href: "/guide/taipei-nangang-songshan-dome-toilet/" },
-        { title: "台北車站找廁所完整攻略", href: "/guide/taipei-station-toilet/" },
         { title: "台北信義區與西門町找廁所攻略", href: "/guide/xinyi-ximen-toilet/" },
+        { title: "2027 全台跨年找廁所總整理（四大主場）", href: "/guide/taiwan-new-year-eve-toilet-guide/" },
       ]
     : []),
   ...(citySlug === "newtaipei"
-    ? [{ title: "板橋車站與新板特區找廁所攻略", href: "/guide/banqiao-station-toilet/" }]
+    ? [
+        { title: "板橋車站與新板特區找廁所攻略", href: "/guide/banqiao-station-toilet/" },
+        { title: "台北小巨蛋、TICC、Zepp（新莊宏匯）進出限制", href: "/guide/taipei-arena-ticc-zepp-concert-toilet-guide/" },
+      ]
     : []),
   ...(citySlug === "taoyuan"
     ? [
@@ -123,20 +144,20 @@ const relatedGuides: Array<{ title: string; href: string }> = [
 
 const faqs = [
   {
-    q: `${city}${district}共有多少間公共廁所？特優級比例高嗎？`,
-    a: `依環境部公開資料統計，${city}${district}共收錄 ${total} 間公共廁所，其中 ${premiumCount} 間（約 ${premiumPct}%）獲得「特優級」評等${topCat ? `，場所類型以「${topCat[0]}」（${topCat[1]} 間）最多` : ""}。`,
+    q: `${city}${district}共有多少處環境部列管公廁？特優級比例高嗎？`,
+    a: `依環境部公開資料快照（${TOILET_SNAPSHOT_DATE}），${city}${district}合併去重後共收錄 ${total} 處公廁場所（對應 ${totalRecords} 筆環境部列管紀錄），其中 ${premiumCount} 處（約 ${premiumPct}%）具「特優級」評等${topCat ? `，場所類型以「${topCat[0]}」（${topCat[1]} 處）最多` : ""}。實際開放時段仍依各場域現場公告為準。`,
   },
   {
     q: `${city}${district}哪裡有無障礙廁所？`,
     a: accessibleCount > 0
-      ? `${city}${district}目前標示有 ${accessibleCount} 間無障礙公廁，主要據點包含${sampleAccessibleNames}等，可透過上方地圖或清單一鍵開啟 Google 地圖導航。`
+      ? `${city}${district}目前標示有 ${accessibleCount} 處具無障礙設施之場所${sampleAccessibleNames ? `，例如${sampleAccessibleNames}等` : ""}，可透過上方清單依場域分類篩選或點「導航」開啟路線。`
       : `環境部公開資料在${city}${district}目前尚未標記獨立無障礙欄位，建議開啟全臺公廁地圖查看鄰近行政區或大型車站、醫院與政府機關設施。`,
   },
   {
     q: `帶小孩到${city}${district}，哪裡可以找到親子廁所或尿布台？`,
     a: familyCount > 0
-      ? `${city}${district}共有 ${familyCount} 處公廁具備親子廁所或尿布台設施，例如${sampleFamilyNames}等；也可以直接開啟找廁所網頁版地圖篩選「親子」或「尿布台」。`
-      : `目前公開資料中${city}${district}的親子與尿布台標記較少，建議優先選擇鄰近的大型百貨、圖書館、醫療院所或轉運站，或使用地圖查看周邊據點。`,
+      ? `${city}${district}共有 ${familyCount} 處公廁標示具備親子廁所或尿布台設施${sampleFamilyNames ? `，例如${sampleFamilyNames}等` : ""}；也可直接開啟找廁所網頁版地圖篩選「親子」或「尿布台」。`
+      : `目前公開資料中${city}${district}的親子與尿布台標記較少，建議優先選擇鄰近的大型百貨、圖書館、醫療院所或轉運站，並依現場營業時段查詢。`,
   },
 ];
 
@@ -144,7 +165,7 @@ const itemListLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: `${city}${district}公共廁所`,
-  description: `${city}${district}公共廁所位置，共 ${total} 間`,
+  description: `${city}${district}環境部列管公共廁所位置清單，去重後共 ${total} 處場所（${totalRecords} 筆列管紀錄）`,
   numberOfItems: total,
 };
 const breadcrumbLd = {
@@ -172,14 +193,15 @@ const faqLd = {
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{city}{district}附近公共廁所（{total} 間）— 地圖定位與評等查詢｜找廁所</title>
-    <meta name="description" content={`查詢${city}${district}附近公共廁所，共收錄 ${total} 間環境部公廁（${premiumCount} 間特優級、${accessibleCount} 間無障礙、${familyCount} 間親子／尿布台）。含完整地址與一鍵 Google 地圖導航。`} />
+    <meta name="google-adsense-account" content="ca-pub-9616816354780961" />
+    <title>{city}{district}公共廁所清單（{total} 處場所）— 場域分類、評等與導航｜找廁所</title>
+    <meta name="description" content={`查詢${city}${district}環境部列管公廁，去重後共 ${total} 處場所（${totalRecords} 筆列管紀錄；${premiumCount} 處特優級、${accessibleCount} 處無障礙、${familyCount} 處親子／尿布台）。依場域類型分組，資料快照 ${TOILET_SNAPSHOT_DATE}。`} />
     <link rel="canonical" href={`${BASE_URL}/findtoilet/area/${citySlug}/${dSlug}/`} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={`${city}${district}附近公共廁所（${total} 間）— 找廁所！`} />
-    <meta property="og:description" content={`查詢${city}${district}附近 ${total} 間免費公共廁所，含環境部特優評等、無障礙與親子設施。`} />
+    <meta property="og:title" content={`${city}${district}公共廁所清單（${total} 處場所）— 找廁所！`} />
+    <meta property="og:description" content={`依場域類型查詢${city}${district} ${total} 處環境部列管公廁場所，含評等、無障礙與親子設施標示。`} />
     <meta property="og:url" content={`${BASE_URL}/findtoilet/area/${citySlug}/${dSlug}/`} />
     <meta property="og:site_name" content="Kennicraft" />
     <meta property="og:locale" content="zh_TW" />
@@ -187,8 +209,8 @@ const faqLd = {
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${city}${district}附近公共廁所（${total} 間）— 找廁所！`} />
-    <meta name="twitter:description" content={`查詢${city}${district}附近 ${total} 間免費公共廁所，含環境部特優評等、無障礙與親子設施。`} />
+    <meta name="twitter:title" content={`${city}${district}公共廁所清單（${total} 處場所）— 找廁所！`} />
+    <meta name="twitter:description" content={`查詢${city}${district} ${total} 處環境部列管公廁場所，含評等與設施標示。`} />
     <meta name="twitter:image" content={`${BASE_URL}/assets/findtoilet/og-image.png`} />
 
     <meta name="robots" content={isIndexable ? "index,follow" : "noindex,follow"} />
@@ -226,7 +248,7 @@ const faqLd = {
             --blue: #0062CC;
             --on-blue: #ffffff;
             --green: #2f7d63;
-            --orange: #e37434;
+            --orange: #b45309;
         }
         @media (prefers-color-scheme: dark) {
             :root {
@@ -240,7 +262,7 @@ const faqLd = {
                 --blue: #6aa9ff;
                 --on-blue: #171717;
                 --green: #6cc4a4;
-                --orange: #f0955e;
+                --orange: #f0a85e;
             }
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -251,27 +273,40 @@ const faqLd = {
         nav { padding: 1rem 0; font-size: 0.85rem; color: var(--text-tertiary); }
         nav a { color: var(--blue); text-decoration: none; }
         nav a:hover { text-decoration: underline; }
-        .hero { padding: 2rem 0 1.25rem; }
+        .hero { padding: 1.75rem 0 1.25rem; }
         .hero h1 { font-family: var(--font-display); font-size: 1.75rem; font-weight: var(--font-weight-display); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
-        .hero p { color: var(--text-secondary); font-size: 0.98rem; line-height: 1.75; }
+        .hero p { color: var(--text-secondary); font-size: 0.96rem; line-height: 1.75; }
         .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.75rem; margin: 1.25rem 0 1.5rem; }
         .stat { background: var(--surface); border: 1px solid var(--divider); padding: 0.95rem 1.1rem; border-radius: 18px; }
         .stat-number { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.4rem; font-weight: 700; color: var(--blue); }
         .stat-label { font-size: 0.78rem; color: var(--text-tertiary); margin-top: 0.15rem; }
         .section { margin: 2rem 0; }
-        .section h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: var(--font-weight-display); letter-spacing: -0.02em; margin-bottom: 0.9rem; }
-        .summary-card { background: var(--surface); border: 1px solid var(--divider); border-radius: 18px; padding: 1.1rem 1.25rem; color: var(--text-secondary); font-size: 0.94rem; line-height: 1.8; }
+        .section h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: var(--font-weight-display); letter-spacing: -0.02em; margin-bottom: 0.85rem; }
+        .summary-card { background: var(--surface); border: 1px solid var(--divider); border-radius: 18px; padding: 1.05rem 1.2rem; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.8; }
+        .summary-card a { color: var(--blue); text-decoration: none; }
+        .summary-card a:hover { text-decoration: underline; }
+        .filter-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+        .filter-pill { cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.42rem 0.8rem; border-radius: 999px; border: 1px solid var(--divider); background: var(--surface); color: var(--text-secondary); font-size: 0.82rem; font-weight: 500; transition: all 0.15s; }
+        .filter-pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
+        .filter-pill.active { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+        .venue-group { margin-bottom: 1.5rem; }
+        .venue-group[hidden] { display: none; }
+        .venue-group-head { margin-bottom: 0.6rem; }
+        .venue-group-title { font-size: 1rem; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 0.35rem; }
+        .venue-group-title .mi { font-size: 18px; color: var(--blue); }
+        .venue-group-note { font-size: 0.8rem; color: var(--text-tertiary); margin-top: 0.2rem; }
         .cat-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .cat-tag { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.75rem; background: var(--surface); border: 1px solid var(--divider); border-radius: 10px; font-size: 0.85rem; color: var(--text-secondary); }
         .cat-tag .mi { font-size: 18px; color: var(--blue); }
-        .toilet-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.85rem; padding: 0.95rem 1.1rem; background: var(--surface); border: 1px solid var(--divider); border-radius: 18px; margin-bottom: 0.6rem; }
+        .toilet-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.85rem; padding: 0.95rem 1.1rem; background: var(--surface); border: 1px solid var(--divider); border-radius: 18px; margin-bottom: 0.55rem; }
         .toilet-info { flex: 1; min-width: 0; }
         .toilet-name { font-weight: 600; color: var(--text-primary); font-size: 0.96rem; }
         .toilet-addr { font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.2rem; word-break: break-word; }
         .toilet-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-size: 0.76rem; color: var(--text-tertiary); margin-top: 0.4rem; }
         .badge { display: inline-block; padding: 0.12rem 0.5rem; border-radius: 999px; background: var(--canvas); border: 1px solid var(--divider); color: var(--text-secondary); font-size: 0.72rem; }
         .badge-grade { color: var(--green); border-color: color-mix(in srgb, var(--green) 35%, transparent); }
-        .nav-btn { shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.4rem 0.75rem; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--blue); text-decoration: none; font-size: 0.78rem; font-weight: 500; }
+        .badge-addr-only { color: var(--orange); border-color: color-mix(in srgb, var(--orange) 38%, transparent); }
+        .nav-btn { flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.4rem 0.75rem; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--blue); text-decoration: none; font-size: 0.78rem; font-weight: 500; }
         .nav-btn:hover { border-color: var(--blue); }
         .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
         .faq-item { background: var(--surface); border: 1px solid var(--divider); border-radius: 16px; padding: 1rem 1.15rem; }
@@ -322,41 +357,41 @@ const faqLd = {
         </nav>
 
         <div class="hero">
-            <h1>{city}{district}附近公共廁所</h1>
-            <p>{city}{district}共收錄 {total} 間環境部列管公廁，涵蓋{topCat ? `${topCat[0]}等 ` : ""}{cats.length} 種場所類型；特優級比例達 {premiumPct}%，含 {accessibleCount} 間無障礙與 {familyCount} 間親子／尿布台設施。</p>
+            <h1>{city}{district}公共廁所清單</h1>
+            <p>{city}{district}共收錄 <strong>{total} 處</strong>環境部列管公廁場所（對應 {totalRecords} 筆列管紀錄），涵蓋{topCat ? `${topCat[0]}等 ` : ""}{cats.length} 種場所類型；特優級比例 {premiumPct}%，其中 {accessibleCount} 處標示無障礙、{familyCount} 處標示親子／尿布台。</p>
             <a href={`/findtoilet/map/?lat=${lat}&lng=${lng}&zoom=14`} class="map-link" rel="nofollow">
-                <span class="mi">map</span> 在地圖上查看{district}公廁
+                <span class="mi">map</span> 在互動地圖上查看{district}全部 {total} 處公廁
             </a>
         </div>
 
         <div class="stats">
             <div class="stat">
                 <div class="stat-number">{total}</div>
-                <div class="stat-label">間公共廁所</div>
+                <div class="stat-label">處去重場所（{totalRecords} 筆紀錄）</div>
             </div>
             <div class="stat">
                 <div class="stat-number">{premiumPct}%</div>
-                <div class="stat-label">特優級（{premiumCount} 間）</div>
+                <div class="stat-label">特優級（{premiumCount} 處）</div>
             </div>
             <div class="stat">
                 <div class="stat-number">{accessibleCount}</div>
-                <div class="stat-label">無障礙廁所</div>
+                <div class="stat-label">標示無障礙</div>
             </div>
             <div class="stat">
                 <div class="stat-number">{familyCount}</div>
-                <div class="stat-label">親子／尿布台</div>
+                <div class="stat-label">標示親子／尿布台</div>
             </div>
         </div>
 
         <div class="section">
-            <h2><span class="mi">info</span> {district}公廁分布重點</h2>
+            <h2><span class="mi">info</span> 資料口徑與場域開放提醒</h2>
             <div class="summary-card">
-                本頁彙整環境部公開資料中位於{city}{district}的 {total} 處免費公共廁所。{topCat ? `區域內以「${topCat[0]}」場域佔比最高（${topCat[1]} 間），` : ""}代表性大型或高評等據點包含<strong>{sampleTopNames}</strong>等。如果你正在{district}逛街、轉車或出遊，點選下方「導航」即可直接開啟 Google 地圖路線，或透過 <a href="/findtoilet/map/" style="color: var(--blue);">全臺公廁即時地圖</a> 用 GPS 定位離你最近的廁所。
+                本頁整理自 <a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部政府資料開放平臺（列管公廁資料集 fac_p_07）</a>（快照日 <strong>{TOILET_SNAPSHOT_DATE}</strong>），彙整{city}{district}共 {total} 處場所。{topCat ? `區域內以「${topCat[0]}」場域佔比最高（${topCat[1]} 處）` : ""}{sampleTopNames && (<>，主要列管據點包含 <strong>{sampleTopNames}</strong> 等</>)}。<strong>請留意：各商場、公務機關、學校、公園與加油站之實際開放時段、夜間門禁與借用規則不同，出發前請以現場公告為準</strong>；若需依定位查找周邊全部 {total} 處據點，可開啟 <a href="/findtoilet/map/">全臺公廁互動地圖</a>。
             </div>
         </div>
 
         <div class="section">
-            <h2><span class="mi">category</span> 場所類型</h2>
+            <h2><span class="mi">category</span> 全區場所類型分布</h2>
             <div class="cat-tags">
                 {cats.map(([c, n]) => (
                     <span class="cat-tag"><span class="mi">{CATEGORY_ICONS[c] ?? "wc"}</span>{c} ({n})</span>
@@ -369,32 +404,60 @@ const faqLd = {
         )}
 
         <div class="section">
-            <h2><span class="mi">wc</span> 主要公廁清單（依評等與規模排序）</h2>
-            {top.map((t) => {
-                const badges = facilityLabels(t.f);
-                const grade = GRADE_LABELS[t.g ?? 0] ?? "";
-                return (
-                    <div class="toilet-item">
-                        <div class="toilet-info">
-                            <div class="toilet-name">{t.n}</div>
-                            {t.a && <div class="toilet-addr">{t.a}</div>}
-                            <div class="toilet-meta">
-                                {grade && <span class="badge badge-grade">{grade}</span>}
-                                {t.c && <span class="badge">{t.c}</span>}
-                                {badges.map((b) => <span class="badge">{b}</span>)}
-                            </div>
-                        </div>
-                        <a
-                            href={`https://www.google.com/maps/search/?api=1&query=${t.lt},${t.lg}`}
-                            target="_blank"
-                            rel="noopener noreferrer nofollow"
-                            class="nav-btn"
-                        >
-                            導航 &nearr;
-                        </a>
+            <h2><span class="mi">wc</span> 主要公廁清單（依場域類型分組，顯示前 {top.length} 處）</h2>
+
+            {groupedTop.length > 1 && (
+                <div class="filter-row" role="toolbar" aria-label="依場域類型篩選公廁">
+                    <button type="button" class="filter-pill active" data-group-filter="all">
+                        全部 ({top.length})
+                    </button>
+                    {groupedTop.map((g) => (
+                        <button type="button" class="filter-pill" data-group-filter={g.id}>
+                            {g.label.split("（")[0]} ({g.items.length})
+                        </button>
+                    ))}
+                </div>
+            )}
+
+            {groupedTop.map((group) => (
+                <div class="venue-group" data-venue-group={group.id}>
+                    <div class="venue-group-head">
+                        <h3 class="venue-group-title">
+                            <span class="mi" aria-hidden="true">{group.icon}</span>
+                            <span>{group.label}（{group.items.length} 處）</span>
+                        </h3>
+                        <p class="venue-group-note">{group.accessNote}</p>
                     </div>
-                );
-            })}
+                    {group.items.map((t) => {
+                        const badges = facilityLabels(t.f);
+                        const grade = GRADE_LABELS[t.g ?? 0] ?? "";
+                        const display = formatToiletDisplay(t);
+                        return (
+                            <div class="toilet-item">
+                                <div class="toilet-info">
+                                    <div class="toilet-name">{display.displayName}</div>
+                                    {display.address && <div class="toilet-addr">{display.address}</div>}
+                                    <div class="toilet-meta">
+                                        {display.addressOnly && <span class="badge badge-addr-only">來源僅提供地址</span>}
+                                        {grade && <span class="badge badge-grade">{grade}</span>}
+                                        {t.c && <span class="badge">{t.c}</span>}
+                                        {(t.tc ?? 1) > 1 && <span class="badge">{t.tc} 筆列管紀錄</span>}
+                                        {badges.map((b) => <span class="badge">{b}</span>)}
+                                    </div>
+                                </div>
+                                <a
+                                    href={`https://www.google.com/maps/search/?api=1&query=${t.lt},${t.lg}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer nofollow"
+                                    class="nav-btn"
+                                >
+                                    導航 &nearr;
+                                </a>
+                            </div>
+                        );
+                    })}
+                </div>
+            ))}
         </div>
 
         <div class="section">
@@ -416,7 +479,7 @@ const faqLd = {
                     {siblingDistricts.map((s) => (
                         <a href={`/findtoilet/area/${citySlug}/${s.slug}/`} class="link-card">
                             <span>{s.name}</span>
-                            <span class="link-count">{s.count} 間</span>
+                            <span class="link-count">{s.count} 處</span>
                         </a>
                     ))}
                 </div>
@@ -434,16 +497,34 @@ const faqLd = {
 
         <div class="cta-section">
             <h2>下載找廁所 App</h2>
-            <p>GPS 即時定位附近公廁，查看評等、無障礙與親子設施，地下街也能離線查詢</p>
+            <p>GPS 即時定位附近公廁，查看評等、無障礙與親子設施，支援本機快取離線查詢</p>
             <a href={areaCtaDownload} class="cta-btn">免費下載 iOS App</a>
         </div>
 
         <SupportCard />
 
         <footer>
-            <p><a href="/findtoilet/map/">全臺公廁即時地圖</a> · <a href={`/findtoilet/area/${citySlug}/`}>返回{city}公廁總覽</a> · <a href="/guide/">找廁所攻略</a></p>
-            <p style="margin-top: 0.4rem;">&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a>. 資料來源：環境部公開資料。</p>
+            <p><a href="/findtoilet/map/">全臺公廁即時地圖</a> · <a href={`/findtoilet/area/${citySlug}/`}>返回{city}公廁總覽</a> · <a href="/guide/">找廁所攻略</a> · <a href="/contact/">資料錯誤回報</a></p>
+            <p style="margin-top: 0.4rem;">&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a> · 資料來源：<a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部公開資料（fac_p_07）</a>（快照 {TOILET_SNAPSHOT_DATE}）</p>
         </footer>
     </div>
+
+    <script is:inline>
+      (function () {
+        var btns = document.querySelectorAll('[data-group-filter]');
+        var groups = document.querySelectorAll('[data-venue-group]');
+        if (!btns.length || !groups.length) return;
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-group-filter');
+            btns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+            groups.forEach(function (g) {
+              var id = g.getAttribute('data-venue-group');
+              g.hidden = target !== 'all' && id !== target;
+            });
+          });
+        });
+      })();
+    </script>
 </body>
 </html>

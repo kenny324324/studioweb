@@ -1,57 +1,67 @@
 ---
 import Base from "../layouts/Base.astro";
+import { allToiletsCount, totalRecordsCount } from "../lib/toilets";
+import { trailDataset, formatUpdatedDate } from "../lib/trails";
+import { campingDataset } from "../lib/camping";
 
-const guides = [
+const toiletLocations = allToiletsCount();
+const toiletRecords = totalRecordsCount();
+const trailTotal = trailDataset.stats.total;
+const trailUpdated = formatUpdatedDate(trailDataset.updatedAt);
+const campTotal = campingDataset.stats.total;
+const campLegal = campingDataset.stats.legal;
+
+const featuredGuides = [
   {
-    tag: "演唱會攻略",
-    title: "台灣演唱會場館求生總整理：高雄世運、大巨蛋、小巨蛋、林口體育館、TICC 與北流女廁散場攻略",
-    meta: "8 大場館 · 環境部 12,866 筆資料 · 散場動線",
-    href: "/guide/taiwan-concert-venue-toilet-exit-guide/",
+    tag: "公廁查核",
+    title: "台北車站找廁所指南：捷運免刷卡選擇、車站大廳、地下街與周邊百貨整理",
+    meta: "2026-12-30 查核 · 北捷 M1／M2 非付費區與免費借用",
+    href: "/guide/taipei-station-toilet/",
   },
   {
-    tag: "跨境取貨",
-    title: "買韓國專輯周邊必看：Weverse／Ktown4u 直寄 vs 韓國集運、EZ WAY 報關與半年 6 次免稅攻略",
-    meta: "韓國集運 · 半年 6 次免稅 · 三段換單號",
-    href: "/guide/korea-weverse-album-shipping-ezway-guide/",
-  },
-  {
-    tag: "副業利潤",
-    title: "副業與小本生意記帳 App 推薦：為什麼生活記帳跟 Excel 算不清真實淨利？",
-    meta: "毛利率 % · 回本追蹤 · 21 國匯率",
-    href: "/guide/side-hustle-profit-tracking-app-guide/",
-  },
-  {
-    tag: "步道攻略",
-    title: "2026 台灣自然步道封閉＆即時路況查詢指南",
-    meta: "林業保育署即時路況 · 10 條熱門管制清單",
+    tag: "即時路況",
+    title: "出發前必看：台灣自然步道封閉＆即時路況怎麼查？（共用官方即時清單）",
+    meta: `與地圖共用同步源（${trailUpdated}）· 含金瓜寮實查範例`,
     href: "/guide/taiwan-trail-closure-status-guide/",
   },
   {
-    tag: "露營避雷",
-    title: "台灣 1,807 家露營區只有 11.2% 合法？實查與避雷",
-    meta: "觀光署開放資料 · 各縣市合法率排行",
-    href: "/guide/taiwan-legal-camping-check-guide/",
+    tag: "開發札記",
+    title: "整合 21 家物流的開發札記：從零做一個包裹追蹤 App",
+    meta: "21 家物流 API／爬蟲實戰 · 5 狀態機對照表",
+    href: "/guide/package-tracking-integration/",
   },
   {
-    tag: "公廁攻略",
-    title: "台北車站 13 個最近最乾淨的公廁",
-    meta: "車站內 · 地下街 · 周邊百貨",
-    href: "/guide/taipei-station-toilet/",
+    tag: "演唱會公廁",
+    title: "台灣演唱會場館公廁與散場總整理：高雄世運、大巨蛋、小巨蛋、林口體育館、TICC 與北流",
+    meta: `8 大場館 · 環境部 ${toiletLocations.toLocaleString()} 處場所口徑對齊`,
+    href: "/guide/taiwan-concert-venue-toilet-exit-guide/",
+  },
+  {
+    tag: "森林票價",
+    title: "台灣國家森林遊樂區門票優惠＆免開車接駁指南：太平山實算示範與各園區官方查詢",
+    meta: "太平山國光客運 NT$100 實算 · 14:30 回程核對",
+    href: "/guide/taiwan-national-forest-recreation-tickets-guide/",
+  },
+  {
+    tag: "露營實查",
+    title: "台灣 1,807 家露營區只有 11.2% 合法？2026 全台合法露營場查詢＋訂位避雷指南",
+    meta: `觀光署開放資料 · ${campLegal} 家合法營地統計`,
+    href: "/guide/taiwan-legal-camping-check-guide/",
   },
 ];
 ---
 
 <Base
-  title="Kennicraft — 臺灣獨立 iOS App 工作室｜晚點看、SideProfit、取貨吧、Mish、找廁所"
-  description="Kennicraft 是臺灣的一人 iOS 開發工作室，專注做好日常與副業小工具：Catchup 晚點看（跨平台連結清單）、SideProfit（副業與轉賣利潤追蹤）、Pickup 取貨吧（包裹追蹤）、Mish（讀書筆記）、FindToilets 找廁所（全臺公廁地圖）。"
+  title="Kennicraft — 臺灣獨立 iOS App 工作室｜免費台灣公開資料查詢工具、原創攻略與五款小工具"
+  description="Kennicraft 是臺灣的一人 iOS 開發工作室。除了五款日常與副業小工具（Catchup 晚點看、SideProfit、取貨吧、Mish、找廁所），也提供免下載即用的台灣公廁地圖、自然步道即時路況、合法露營查詢與原創實查攻略。"
   current="home"
 >
   <Fragment slot="head">
     <meta name="google-site-verification" content="pKMjK0859MtcqL2gR8n0npRlkoIcC2j44IJpKHi6nPs" />
     <link rel="canonical" href="https://kennicraft.com/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Kennicraft — 臺灣獨立 iOS App 工作室" />
-    <meta property="og:description" content="台北一人工作室，目前在 App Store 推出 Catchup 晚點看 連結清單、SideProfit 利潤追蹤、Pickup 取貨吧包裹追蹤、Mish 讀書筆記、FindToilets 找廁所公廁地圖。" />
+    <meta property="og:title" content="Kennicraft — 臺灣獨立 iOS App 工作室與免費台灣生活查詢工具" />
+    <meta property="og:description" content="台北一人工作室：免費免安裝的公廁地圖、自然步道即時路況與合法露營場查詢工具，加上 Catchup 晚點看、SideProfit、取貨吧、Mish、找廁所五款 iOS App。" />
     <meta property="og:url" content="https://kennicraft.com/" />
     <meta property="og:site_name" content="Kennicraft" />
     <meta property="og:locale" content="zh_TW" />
@@ -62,7 +72,7 @@ const guides = [
         "@type": "Organization",
         "name": "Kennicraft",
         "url": "https://kennicraft.com/",
-        "description": "臺灣獨立 iOS App 開發工作室，產品包括 Catchup 晚點看、SideProfit: Profit Tracker、Pickup 取貨吧、Mish｜讀書筆記與閱讀紀錄、FindToilets 找廁所。",
+        "description": "臺灣獨立 iOS App 開發工作室，產品包括 Catchup 晚點看、SideProfit: Profit Tracker、Pickup 取貨吧、Mish｜讀書筆記與閱讀紀錄、FindToilets 找廁所，並維護全台公廁、自然步道與合法露營公開資料網頁查詢工具。",
         "founder": { "@type": "Person", "name": "Kenny" },
         "email": "support@kennicraft.com"
     }
@@ -70,7 +80,7 @@ const guides = [
   </Fragment>
 
   <!-- Open Airy Hero -->
-  <section class="pt-28 md:pt-36 pb-14 md:pb-20">
+  <section class="pt-28 md:pt-36 pb-12 md:pb-16">
     <div class="max-w-[1400px] mx-auto px-5 md:px-6">
       <div class="max-w-[820px]">
         <div class="flex flex-wrap items-center gap-3 mb-7">
@@ -90,54 +100,180 @@ const guides = [
             <img src="/assets/findtoilet/icon-160.png?v=3" alt="找廁所" width="48" height="48" class="w-11 h-11 md:w-12 md:h-12 rounded-[12px] border border-line" />
           </a>
           <span class="ml-2 font-mono text-[12px] text-fg-4 bg-surface border border-line px-3 py-1 rounded-full">
-            Taipei · 5 iOS Apps
+            Taipei · 1-Person Studio · 5 iOS Apps + 3 Open Data Tools
           </span>
         </div>
 
         <h1 class="text-[44px] sm:text-[58px] md:text-[72px] font-bold text-fg leading-[1.06] tracking-display-xl">
-          做給日常用的<br />iOS 小工具
+          做給日常用的<br />工具與查核指南
         </h1>
-        <p class="mt-5 text-[17px] md:text-[19px] leading-[1.7] text-fg-3 max-w-[34em]">
-          台北一人工作室。把生活與副業常遇到的事——存連結、算毛利、追包裹、記書單、找廁所——做成五個順手的 App。
+        <p class="mt-5 text-[17px] md:text-[19px] leading-[1.7] text-fg-3 max-w-[38em]">
+          台北一人獨立工作室。除了五款 iOS 小工具，我們也把環境部公廁、林業保育署自然步道與觀光署合法露營場公開資料整理成免下載即可使用的網頁工具與查核攻略。
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a
-            href="#apps"
+            href="#web-tools"
             class="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-fg text-bg text-[15px] font-[500] no-underline transition-all duration-200 hover:bg-primary hover:text-on-primary active:scale-[0.97]"
           >
-            <span>瀏覽五款 App</span>
+            <span>立即使用免費工具</span>
             <span aria-hidden="true">&darr;</span>
           </a>
           <a
-            href="/findtoilet/map/"
+            href="#featured-guides"
             class="inline-flex items-center gap-1.5 h-12 px-5 rounded-full border border-line-strong text-fg text-[15px] font-[500] no-underline transition-colors duration-200 hover:border-fg"
           >
-            <span>找廁所地圖</span>
-            <span aria-hidden="true">&nearr;</span>
+            <span>編輯精選攻略</span>
+            <span aria-hidden="true">&darr;</span>
           </a>
           <a
-            href="/trails/"
+            href="#apps"
             class="inline-flex items-center gap-1.5 h-12 px-5 rounded-full border border-line-strong text-fg text-[15px] font-[500] no-underline transition-colors duration-200 hover:border-fg"
           >
-            <span>自然步道地圖</span>
-            <span aria-hidden="true">&nearr;</span>
-          </a>
-          <a
-            href="/camping/"
-            class="inline-flex items-center gap-1.5 h-12 px-5 rounded-full border border-line-strong text-fg text-[15px] font-[500] no-underline transition-colors duration-200 hover:border-fg"
-          >
-            <span>合法露營查詢</span>
-            <span aria-hidden="true">&nearr;</span>
+            <span>瀏覽五款 iOS App</span>
+            <span aria-hidden="true">&darr;</span>
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- App Showcase -->
+  <!-- 免費即時查詢工具（置於產品牆前，免下載立即解決問題） -->
+  <section id="web-tools" class="pb-14 md:pb-18">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <p class="font-mono text-[12px] text-primary mb-1.5">OPEN DATA WEB TOOLS · 免下載打開即用</p>
+          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">免費即時查詢工具（公廁／步道／露營）</h2>
+        </div>
+        <p class="text-[14px] text-fg-3">串接環境部、林業保育署與觀光署公開資料，手機瀏覽器直接查</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="spring-card surface-card p-6 md:p-7 flex flex-col justify-between gap-5">
+          <div>
+            <span class="inline-block font-mono text-[11.5px] font-[600] px-2.5 py-0.5 rounded-full" style="color:#0062CC;background:rgba(0,98,204,0.10);">
+              {toiletLocations.toLocaleString()} 處場所 · 環境部資料
+            </span>
+            <h3 class="mt-3.5 text-[22px] font-bold text-fg leading-snug">
+              全台免費公廁地圖＆地區清單
+            </h3>
+            <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.68]">
+              整合環境部 {toiletRecords.toLocaleString()} 筆列管紀錄（去重 {toiletLocations.toLocaleString()} 處場所），可依 GPS 定位或縣市行政區篩選無障礙、親子與尿布台。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-line">
+            <a href="/findtoilet/map/" class="inline-flex items-center gap-1 text-[14px] font-[600] text-primary no-underline hover:underline">
+              <span>開啟地圖</span><span aria-hidden="true">&rarr;</span>
+            </a>
+            <span class="text-fg-4">·</span>
+            <a href="/findtoilet/area/" class="text-[13.5px] font-[500] text-fg-2 no-underline hover:text-primary hover:underline">
+              依縣市地區查詢
+            </a>
+          </div>
+        </div>
+
+        <a
+          href="/trails/"
+          class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-5 no-underline"
+        >
+          <div>
+            <span class="inline-block font-mono text-[11.5px] font-[600] px-2.5 py-0.5 rounded-full" style="color:#1f7a53;background:rgba(31,122,83,0.12);">
+              {trailTotal} 條官方步道 · 同步 {trailUpdated}
+            </span>
+            <h3 class="mt-3.5 text-[22px] font-bold text-fg leading-snug group-hover:text-primary transition-colors">
+              台灣自然步道＆即時路況地圖
+            </h3>
+            <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.68]">
+              每日自動同步林業保育署開放／部分封閉／暫停開放狀態與管制路段，支援難度 1–5 級與縣市篩選，出發前 3 秒避開封閉步道。
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-line">
+            <span class="text-[12.5px] text-fg-4">林業保育署開放資料</span>
+            <span class="inline-flex items-center gap-1 text-[14px] font-[600] text-primary">
+              <span>查路況</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </span>
+          </div>
+        </a>
+
+        <a
+          href="/camping/"
+          class="spring-card group surface-card p-6 md:p-7 flex flex-col justify-between gap-5 no-underline"
+        >
+          <div>
+            <span class="inline-block font-mono text-[11.5px] font-[600] px-2.5 py-0.5 rounded-full" style="color:#b45309;background:rgba(180,83,9,0.12);">
+              {campTotal.toLocaleString()} 家營地 · 合法 {campLegal} 家
+            </span>
+            <h3 class="mt-3.5 text-[22px] font-bold text-fg leading-snug group-hover:text-primary transition-colors">
+              全台合法露營場查詢＆避雷地圖
+            </h3>
+            <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.68]">
+              轉載交通部觀光署盤點名單，輸入營地名稱即時確認符合／違反法規事由與各縣市合法率，附訂位前避雷自檢表。
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-line">
+            <span class="text-[12.5px] text-fg-4">觀光署資料集 #132066</span>
+            <span class="inline-flex items-center gap-1 text-[14px] font-[600] text-primary">
+              <span>查合法營地</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 編輯精選原創攻略＆開發札記（置於 5 款 App 產品牆前） -->
+  <section id="featured-guides" class="pb-16 md:pb-20">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="flex items-baseline justify-between gap-4 mb-6">
+        <div>
+          <p class="font-mono text-[12px] text-primary mb-1.5">EDITORIAL PICKS · 原創查核與開發實錄</p>
+          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">編輯精選原創攻略＆開發札記</h2>
+        </div>
+        <a href="/guide/" class="shrink-0 text-[14.5px] font-[500] text-primary no-underline hover:underline underline-offset-4">
+          全部 65 篇文章 &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {featuredGuides.map((post) => (
+          <a
+            href={post.href}
+            class="spring-card group surface-card p-6 flex flex-col justify-between gap-4 no-underline"
+          >
+            <div>
+              <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                {post.tag}
+              </span>
+              <h3 class="mt-3.5 text-[18.5px] font-bold text-fg leading-[1.38] group-hover:text-primary transition-colors">
+                {post.title}
+              </h3>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[13px] text-fg-4 pt-3 border-t border-line">
+              <span class="truncate">{post.meta}</span>
+              <span aria-hidden="true" class="shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- App Showcase（五款獨立開發 iOS 產品牆） -->
   <section id="apps" class="pb-16 md:pb-24">
     <div class="max-w-[1400px] mx-auto px-5 md:px-6 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-2">
+        <div>
+          <p class="font-mono text-[12px] text-primary mb-1.5">KENNICRAFT IOS APPS · 一人開發工作室作品</p>
+          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">五款日常與副業 iOS App</h2>
+        </div>
+        <a href="/about/" class="text-[14px] text-fg-3 no-underline hover:text-primary hover:underline underline-offset-4">
+          關於一人工作室理念 &rarr;
+        </a>
+      </div>
+
       <!-- 主打全寬舞台卡：取貨吧 -->
       <a
         href="/packagetracker/"
@@ -150,9 +286,9 @@ const guides = [
                 <img src="/assets/packagetracker/icon-160.png?v=3" alt="" width="44" height="44" class="w-11 h-11 rounded-[11px] border border-line" />
                 <span class="font-mono text-[12px] text-fg-4">Pickup · SwiftUI</span>
               </div>
-              <h2 class="text-[32px] md:text-[40px] font-bold text-fg leading-[1.12] tracking-display">
+              <h3 class="text-[32px] md:text-[40px] font-bold text-fg leading-[1.12] tracking-display">
                 取貨吧
-              </h2>
+              </h3>
               <p class="mt-2 text-[19px] font-[500] text-fg-2">
                 所有包裹 一頁掌握
               </p>
@@ -177,7 +313,7 @@ const guides = [
             <img
               src="/assets/packagetracker/detailcover.webp"
               alt="取貨吧 App 主畫面展示"
-              loading="eager"
+              loading="lazy"
               class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
           </div>
@@ -208,7 +344,7 @@ const guides = [
           <div class="p-7 md:p-8 flex-1 flex flex-col justify-between gap-5">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <h2 class="text-[28px] font-bold text-fg">Catchup 晚點看</h2>
+                <h3 class="text-[28px] font-bold text-fg">Catchup 晚點看</h3>
                 <span class="font-mono text-[11.5px] text-fg-4">SwiftUI · 無廣告</span>
               </div>
               <p class="mt-1.5 text-[17px] text-fg-2">分散各處的連結，收進同一份清單</p>
@@ -242,7 +378,7 @@ const guides = [
           <div class="p-7 md:p-8 flex-1 flex flex-col justify-between gap-5">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <h2 class="text-[28px] font-bold text-fg">SideProfit</h2>
+                <h3 class="text-[28px] font-bold text-fg">SideProfit</h3>
                 <span class="font-mono text-[11.5px] text-fg-4">SwiftUI · EN/繁中</span>
               </div>
               <p class="mt-1.5 text-[17px] text-fg-2">算清每一筆轉賣與副業的真實淨利</p>
@@ -271,7 +407,7 @@ const guides = [
           <div class="p-7 md:p-8 flex-1 flex flex-col justify-between gap-5">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <h2 class="text-[28px] font-bold text-fg">Mish</h2>
+                <h3 class="text-[28px] font-bold text-fg">Mish</h3>
                 <span class="font-mono text-[11.5px] text-fg-4">Flutter · iOS</span>
               </div>
               <p class="mt-1.5 text-[17px] text-fg-2">專屬書櫃 整理閱讀生活</p>
@@ -301,8 +437,8 @@ const guides = [
           <div class="p-7 md:p-8 flex-1 flex flex-col justify-between gap-5">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <h2 class="text-[28px] font-bold text-fg">找廁所</h2>
-                <span class="font-mono text-[11.5px] text-fg-4">12,000+ 地點</span>
+                <h3 class="text-[28px] font-bold text-fg">找廁所</h3>
+                <span class="font-mono text-[11.5px] text-fg-4">{toiletLocations.toLocaleString()} 地點</span>
               </div>
               <p class="mt-1.5 text-[17px] text-fg-2">一秒找到 最近的公共廁所</p>
               <p class="mt-2.5 text-[15px] text-fg-3 leading-[1.65]">
@@ -319,123 +455,12 @@ const guides = [
     </div>
   </section>
 
-  <!-- 免費台灣公開資料網頁工具 -->
-  <section id="web-tools" class="pb-16 md:pb-20">
-    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
-        <div>
-          <p class="font-mono text-[12px] text-primary mb-1.5">OPEN DATA WEB TOOLS · 免下載打開即用</p>
-          <h2 class="text-[26px] md:text-[32px] font-bold text-fg">台灣戶外公開資料地圖工具</h2>
-        </div>
-        <p class="text-[14px] text-fg-3">整合林業保育署與觀光署官方資料，手機開瀏覽器直接查</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <a
-          href="/trails/"
-          class="spring-card group surface-card p-7 md:p-8 flex flex-col justify-between gap-5 no-underline"
-        >
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-block font-mono text-[11.5px] font-[600] px-2.5 py-0.5 rounded-full" style="color:#1f7a53;background:rgba(31,122,83,0.12);">
-                115 條官方步道 · 每日同步路況
-              </span>
-              <span class="font-mono text-[11.5px] text-fg-4">Web Map</span>
-            </div>
-            <h3 class="mt-4 text-[26px] font-bold text-fg group-hover:text-primary transition-colors">
-              台灣自然步道＆即時路況地圖
-            </h3>
-            <p class="mt-2 text-[15px] text-fg-3 leading-[1.7]">
-              串接林業保育署官方開放資料，出發前 3 秒確認步道是否因落石或颱風封閉、查看預計開放日，支援 GPS 找附近路線與難度 1–5 級篩選。
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-line">
-            <div class="flex flex-wrap gap-1.5 text-[12px] text-fg-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">即時封閉查詢</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">GPS 距離排序</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">11 篇路線攻略</span>
-            </div>
-            <span class="inline-flex items-center gap-1 text-[14.5px] font-[500] text-primary">
-              <span>開啟地圖</span>
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
-            </span>
-          </div>
-        </a>
-
-        <a
-          href="/camping/"
-          class="spring-card group surface-card p-7 md:p-8 flex flex-col justify-between gap-5 no-underline"
-        >
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-block font-mono text-[11.5px] font-[600] px-2.5 py-0.5 rounded-full" style="color:#b45309;background:rgba(180,83,9,0.12);">
-                1,807 家露營場 · 觀光署實查
-              </span>
-              <span class="font-mono text-[11.5px] text-fg-4">Web Map</span>
-            </div>
-            <h3 class="mt-4 text-[26px] font-bold text-fg group-hover:text-primary transition-colors">
-              全台合法露營場查詢＆避雷地圖
-            </h3>
-            <p class="mt-2 text-[15px] text-fg-3 leading-[1.7]">
-              轉載交通部觀光署公開盤點資料，輸入營地名稱 3 秒確認符合／違反法規與具體條文，附各縣市合法率排行與訂位前 4 項避雷自檢表。
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-line">
-            <div class="flex flex-wrap gap-1.5 text-[12px] text-fg-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">合法 203 家標示</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">縣市鄉鎮篩選</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-bg border border-line">訂位自檢表</span>
-            </div>
-            <span class="inline-flex items-center gap-1 text-[14.5px] font-[500] text-primary">
-              <span>開始查詢</span>
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
-            </span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 攻略與開發筆記 -->
-  <section class="py-12 md:py-16">
-    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
-      <div class="flex items-baseline justify-between gap-4 mb-7">
-        <h2 class="text-[26px] md:text-[32px] font-bold text-fg">攻略與開發筆記</h2>
-        <a href="/guide/" class="text-[14.5px] font-[500] text-primary no-underline hover:underline underline-offset-4">
-          全部文章 &rarr;
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {guides.map((post) => (
-          <a
-            href={post.href}
-            class="spring-card group surface-card p-6 flex flex-col justify-between gap-4 no-underline"
-          >
-            <div>
-              <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
-                {post.tag}
-              </span>
-              <h3 class="mt-3.5 text-[19px] font-bold text-fg leading-[1.35] group-hover:text-primary transition-colors">
-                {post.title}
-              </h3>
-            </div>
-            <div class="flex items-center justify-between text-[13px] text-fg-4 pt-3 border-t border-line">
-              <span>{post.meta}</span>
-              <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary">&rarr;</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- 支援與隱私橫條 -->
-  <section class="pt-8 pb-6">
+  <section class="pt-4 pb-6">
     <div class="max-w-[1400px] mx-auto px-5 md:px-6">
       <div class="surface-card p-7 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 class="text-[24px] md:text-[28px] font-bold text-fg">有使用問題或想許願功能？</h2>
+          <h2 class="text-[24px] md:text-[28px] font-bold text-fg">有使用問題、資料修正或想許願功能？</h2>
           <p class="mt-1.5 text-[15px] text-fg-3">來信都由 Kenny 本人回覆，通常 72 小時內會回。</p>
         </div>
         <div class="flex flex-wrap items-center gap-3">

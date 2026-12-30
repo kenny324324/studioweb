@@ -5,6 +5,7 @@ import AffiliateShelf from "../../components/AffiliateShelf.astro";
 import SupportCard from "../../components/SupportCard.astro";
 import GuideMiniMap from "../../components/guide/GuideMiniMap";
 import GuideVisualDiagram from "../../components/guide/GuideVisualDiagram.astro";
+import LiveTrailClosuresTable from "../../components/trails/LiveTrailClosuresTable.astro";
 import { getCollection, render } from "astro:content";
 import type { AppKey } from "../../lib/appLinks";
 import { getGuideVisuals } from "../../lib/guideVisuals";
@@ -20,6 +21,7 @@ const canonical = `https://kennicraft.com/guide/${post.id}/`;
 const isEn = post.data.lang === "en";
 const visuals = getGuideVisuals(post.id, post.data.category);
 const ogImageUrl = `https://kennicraft.com${visuals.cover.ogSrc}`;
+const verifiedDate = post.data.updatedDate ?? post.data.date;
 
 const categorySuffix =
   post.data.category === "dev"
@@ -42,6 +44,7 @@ const categorySuffix =
 
 const isTrailGuide = post.data.category === "trails";
 const isCampingGuide = post.data.category === "camping";
+const showLiveTrailClosures = post.id === "taiwan-trail-closure-status-guide";
 const promoApp: AppKey | "studio" =
   post.data.category === "toilet"
     ? "toilet"
@@ -117,15 +120,18 @@ const statToneClass: Record<string, string> = {
       "description": post.data.description,
       "image": [ogImageUrl],
       "datePublished": post.data.date,
-      "author": { "@type": "Person", "name": post.data.author },
-      "publisher": { "@type": "Organization", "name": "Kennicraft" }
+      "dateModified": verifiedDate,
+      "author": { "@type": "Person", "name": post.data.author, "url": "https://kennicraft.com/about/" },
+      "publisher": { "@type": "Organization", "name": "Kennicraft", "url": "https://kennicraft.com/" }
     })} />
   </Fragment>
 
   <div class="container-reading">
     <article>
       <header class="guide-header">
-        <p class="page-meta"><a href="/guide/">&larr; Guide</a> · {post.data.author} · {post.data.date} · {post.data.readMin} min read{categorySuffix}</p>
+        <p class="page-meta">
+          <a href="/guide/">&larr; Guide</a> · <a href="/about/">{post.data.author}</a> · {post.data.date}{post.data.updatedDate && post.data.updatedDate !== post.data.date ? `（查核更新 ${post.data.updatedDate}）` : ""} · {post.data.readMin} min read{categorySuffix}
+        </p>
         <h1 class="guide-title">
           {titleLines.map((line) => (
             <span class="block">{line}</span>
@@ -169,49 +175,78 @@ const statToneClass: Record<string, string> = {
         </div>
       )}
 
-      <!-- Embedded Interactive Geo Mini-Map (Toilet / Concert / Trail / Camping) -->
-      {visuals.map && (
-        <GuideMiniMap client:only="react" {...visuals.map} />
-      )}
-
-      <!-- Bespoke Visual Infographic (Wave 1-4 Workflows & Breakdowns) -->
-      {visuals.diagram && (
-        <GuideVisualDiagram diagram={visuals.diagram} />
-      )}
-
-      {isTrailGuide ? (
-        <a
-          href="/trails/"
-          class="not-prose mb-7 flex items-center justify-between gap-4 rounded-[14px] border border-line bg-surface px-4 py-3.5 no-underline transition-colors hover:border-primary"
-        >
-          <div class="min-w-0">
-            <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-primary">LIVE TRAIL MAP · 免費網頁工具</p>
-            <p class="mt-0.5 text-[15px] font-bold text-fg">出發前 3 秒查全台 115 條自然步道即時開放／封閉狀態</p>
-          </div>
-          <span class="shrink-0 rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-[500] text-on-primary">
-            開地圖 &rarr;
-          </span>
-        </a>
-      ) : isCampingGuide ? (
-        <a
-          href="/camping/"
-          class="not-prose mb-7 flex items-center justify-between gap-4 rounded-[14px] border border-line bg-surface px-4 py-3.5 no-underline transition-colors hover:border-primary"
-        >
-          <div class="min-w-0">
-            <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-primary">LEGAL CAMPING CHECK · 免費查詢工具</p>
-            <p class="mt-0.5 text-[15px] font-bold text-fg">訂位前 3 秒查全台 1,807 家露營區合法／違規與法規明細</p>
-          </div>
-          <span class="shrink-0 rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-[500] text-on-primary">
-            查營地 &rarr;
-          </span>
-        </a>
-      ) : promoApp !== "studio" && (
-        <AppPromoCard app={promoApp} campaign={campaignTag} variant="compact" lang={post.data.lang} />
-      )}
+      <!-- Direct Answer & Article Content First (No App Promo Card Above Content) -->
       <div class="prose">
         <Content />
       </div>
+
+      <!-- Shared Live Trail Closure Table (Single Source of Truth with /trails/) -->
+      {showLiveTrailClosures && (
+        <LiveTrailClosuresTable />
+      )}
+
+      <!-- Embedded Interactive Geo Mini-Map (Placed After Direct Answer) -->
+      {visuals.map && (
+        <div class="not-prose mt-8">
+          <GuideMiniMap client:only="react" {...visuals.map} />
+        </div>
+      )}
+
+      <!-- Bespoke Visual Infographic (Placed After Direct Answer) -->
+      {visuals.diagram && (
+        <div class="not-prose mt-8">
+          <GuideVisualDiagram diagram={visuals.diagram} />
+        </div>
+      )}
+
+      <!-- Compact Verification & Error Reporting Bar -->
+      <aside
+        aria-label={isEn ? "Verification and feedback" : "資料查核與錯誤回報"}
+        class="not-prose mt-8 rounded-[16px] border border-line bg-surface px-4 py-3.5 sm:px-5 sm:py-4 text-[13.5px] text-fg-3 leading-relaxed"
+      >
+        {isEn ? (
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-1">
+              <p class="font-mono text-[11.5px] text-fg-4">
+                AUTHOR <a href="/about/" class="text-primary no-underline hover:underline">{post.data.author} (Kennicraft)</a> · PUBLISHED {post.data.date} · REVIEWED {verifiedDate}
+              </p>
+              {post.data.verifiedNote && (
+                <p class="text-[13px] text-fg-3">{post.data.verifiedNote}</p>
+              )}
+            </div>
+            <a
+              href="/contact/"
+              class="shrink-0 text-[13px] font-[500] text-primary no-underline hover:underline underline-offset-4"
+            >
+              Report an update or issue &rarr;
+            </a>
+          </div>
+        ) : (
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-1">
+              <p class="font-mono text-[11.5px] text-fg-4">
+                作者：<a href="/about/" class="text-primary no-underline hover:underline">{post.data.author}（Kennicraft）</a> · 發布 {post.data.date} · 資料查核／更新 {verifiedDate}
+              </p>
+              {post.data.verifiedNote ? (
+                <p class="text-[13px] text-fg-3">{post.data.verifiedNote}</p>
+              ) : (
+                <p class="text-[13px] text-fg-3">
+                  公開資料、場館開放時段與業者規定可能異動，出發或操作前請以各官方網站與現場公告為準。
+                </p>
+              )}
+            </div>
+            <a
+              href="/contact/"
+              class="shrink-0 text-[13px] font-[500] text-primary no-underline hover:underline underline-offset-4"
+            >
+              發現過時或錯誤？點此回報 &rarr;
+            </a>
+          </div>
+        )}
+      </aside>
+
       <AffiliateShelf category={post.data.category} slug={post.id} />
+
       {isTrailGuide ? (
         <div class="not-prose mt-8 surface-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

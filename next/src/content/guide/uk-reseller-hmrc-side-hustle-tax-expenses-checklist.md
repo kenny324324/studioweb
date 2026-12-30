@@ -3,6 +3,8 @@ title: "UK Vinted & Whatnot Sellers: HMRC Side Hustle Tax & Deductible Expenses 
 description: "UK Vinted, Whatnot, Depop & eBay reseller guide: HMRC platform reporting, £1,000 trading allowance, deductible expenses & clean CSV receipt records."
 excerpt: "Understand when UK reselling crosses HMRC thresholds, which stock, postage, packaging, and fee expenses reduce taxable profit, and how to stay audit-ready in 10 seconds a day."
 date: "2026-12-25"
+updatedDate: "2026-12-30"
+verifiedNote: "HMRC guidance links reviewed 2026-12-30. Disclosure: SideProfit is developed by Kennicraft."
 author: "Kenny"
 readMin: 6
 category: "sideprofit"
@@ -12,7 +14,7 @@ lang: "en"
 
 > **Quick Answer:** In the UK, selling your own unwanted personal items does not create a tax bill—even if platforms like Vinted, eBay, Depop, or Whatnot report your activity to HMRC after **30+ sales or €2,000+ in a calendar year**. However, if you **buy items with the intention of reselling for profit** and earn over **£1,000 in gross trading income** in a tax year (6 April – 5 April), you must report it via Self Assessment and are taxed on **net profit (sales minus allowable expenses)**, not gross turnover. Keeping same-day expense logs, receipt photos, and a clean CSV export in an iOS profit tracker like **[SideProfit](/sideprofit/)** prevents you from overpaying tax.
 
-*Disclaimer: This guide is for general informational purposes only and is not formal tax or accounting advice. Check official [GOV.UK guidance](https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-additional-income) or consult a UK accountant for your specific situation.*
+*Disclaimer: This guide is for general informational purposes only and is not formal tax or accounting advice. Check official [GOV.UK guidance on additional income](https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-additional-income), [GOV.UK trading allowance rules](https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income), and [GOV.UK allowable expenses for self-employed](https://www.gov.uk/expenses-if-youre-self-employed), or consult a UK accountant for your specific situation. Full disclosure: SideProfit is developed by Kennicraft.*
 
 ## Platform Reporting Threshold vs. Tax-Free Trading Allowance
 

@@ -1,5 +1,12 @@
 ---
-import { BASE_URL, getCities, grandTotal } from "../../../lib/toilets";
+import {
+  BASE_URL,
+  MOENV_SOURCE_URL,
+  TOILET_SNAPSHOT_DATE,
+  getCities,
+  grandTotal,
+  totalRecordsCount,
+} from "../../../lib/toilets";
 import { appStoreUrl } from "../../../lib/appLinks";
 import SupportCard from "../../../components/SupportCard.astro";
 
@@ -7,6 +14,7 @@ const areaBannerDownload = appStoreUrl("toilet", "kennicraft_area_index");
 
 const cities = [...getCities()].sort((a, b) => b.total - a.total);
 const total = grandTotal();
+const totalRecords = totalRecordsCount();
 
 const itemListLd = {
   "@context": "https://schema.org",
@@ -34,24 +42,24 @@ const breadcrumbLd = {
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>全台灣公共廁所地區查詢 — 找廁所！Find Toilet</title>
-    <meta name="description" content={`依縣市查詢全台灣公共廁所位置，共 ${total} 間公廁。台北、台中、高雄、台南等各縣市公廁資訊一次查詢。`} />
+    <meta name="google-adsense-account" content="ca-pub-9616816354780961" />
+    <title>全台灣公共廁所地區查詢（{total.toLocaleString()} 處場所）— 找廁所！Find Toilet</title>
+    <meta name="description" content={`依縣市與行政區查詢全台灣環境部列管公廁，去重後共 ${total.toLocaleString()} 處場所（對應 ${totalRecords.toLocaleString()} 筆列管紀錄，快照日 ${TOILET_SNAPSHOT_DATE}）。免安裝瀏覽器直接查找並開啟導航。`} />
     <link rel="canonical" href={`${BASE_URL}/findtoilet/area/`} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="全台灣公共廁所地區查詢 — 找廁所！" />
-    <meta property="og:description" content={`依縣市查詢全台灣 ${total} 間公共廁所。`} />
+    <meta property="og:title" content={`全台灣公共廁所地區查詢（${total.toLocaleString()} 處場所）— 找廁所！`} />
+    <meta property="og:description" content={`依縣市查詢全台灣 ${total.toLocaleString()} 處環境部列管公廁場所（${totalRecords.toLocaleString()} 筆列管紀錄）。`} />
     <meta property="og:url" content={`${BASE_URL}/findtoilet/area/`} />
     <meta property="og:site_name" content="Kennicraft" />
     <meta property="og:locale" content="zh_TW" />
     <meta property="og:image" content={`${BASE_URL}/assets/findtoilet/og-image.png`} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="全台灣公共廁所地區查詢 — 找廁所！" />
-    <meta name="twitter:description" content={`依縣市查詢全台灣 ${total} 間公共廁所。`} />
+    <meta name="twitter:title" content={`全台灣公共廁所地區查詢（${total.toLocaleString()} 處場所）— 找廁所！`} />
+    <meta name="twitter:description" content={`依縣市查詢全台灣 ${total.toLocaleString()} 處環境部列管公廁場所。`} />
     <meta name="twitter:image" content={`${BASE_URL}/assets/findtoilet/og-image.png`} />
 
-    <!-- 預覽期設定：舊生成頁為 index, follow，上線時統一改回 -->
     <meta name="robots" content="index,follow" />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListLd)} />
@@ -99,9 +107,12 @@ const breadcrumbLd = {
         nav { padding: 1rem 0; font-size: 0.85rem; color: var(--text-tertiary); }
         nav a { color: var(--blue); text-decoration: none; }
         nav a:hover { text-decoration: underline; }
-        .hero { padding: 2rem 0 1.5rem; }
+        .hero { padding: 2rem 0 1.25rem; }
         .hero h1 { font-family: var(--font-display); font-size: 1.75rem; font-weight: var(--font-weight-display); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
         .hero p { color: var(--text-secondary); }
+        .meta-box { margin-top: 1rem; padding: 0.9rem 1.1rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--divider); font-size: 0.84rem; color: var(--text-secondary); line-height: 1.7; }
+        .meta-box a { color: var(--blue); text-decoration: none; }
+        .meta-box a:hover { text-decoration: underline; }
         .district-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
         .district-card { display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 1rem; background: var(--surface); border: 1px solid var(--divider); border-radius: 20px; text-decoration: none; color: var(--text-primary); transition: border-color 0.2s; }
         .district-card:hover { border-color: var(--border-strong); }
@@ -137,12 +148,15 @@ const breadcrumbLd = {
 
         <div class="hero">
             <h1>全台灣公共廁所地區查詢</h1>
-            <p>選擇縣市查詢當地公共廁所位置，全台共 {total} 間公廁資料。</p>
+            <p>選擇縣市查詢當地環境部列管公廁，全站共收錄 <strong>{total.toLocaleString()} 處去重場所</strong>（對應 {totalRecords.toLocaleString()} 筆環境部列管紀錄）。也可直接使用 <a href="/findtoilet/map/" style="color: var(--blue); text-decoration: none;">互動公廁地圖</a>。</p>
+            <div class="meta-box">
+                <strong>資料來源與計數口徑</strong>：整理自 <a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部政府資料開放平臺（列管公廁資料集 fac_p_07）</a>，快照查核日 <strong>{TOILET_SNAPSHOT_DATE}</strong>。同一地址或 20 公尺內相鄰之男廁、女廁、無障礙與親子列管紀錄合併計為 1 處場所；實際開放時段與進出限制請以各場域現場公告為準。
+            </div>
         </div>
 
         <div class="district-grid">
             {cities.map((c) => (
-                <a href={`/findtoilet/area/${c.slug}/`} class="district-card"><span class="district-name">{c.city}</span><span class="district-count">{c.total} 間</span></a>
+                <a href={`/findtoilet/area/${c.slug}/`} class="district-card"><span class="district-name">{c.city}</span><span class="district-count">{c.total.toLocaleString()} 處</span></a>
             ))}
         </div>
 
@@ -151,7 +165,7 @@ const breadcrumbLd = {
         <SupportCard />
 
         <footer>
-            <p>&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a>. 資料來源：環境部公開資料。</p>
+            <p>&copy; {new Date().getFullYear()} <a href="/">Kennicraft</a> · 資料來源：<a href={MOENV_SOURCE_URL} target="_blank" rel="noopener noreferrer">環境部公開資料</a>（快照 {TOILET_SNAPSHOT_DATE}）· <a href="/contact/">錯誤回報</a></p>
         </footer>
     </div>
 </body>

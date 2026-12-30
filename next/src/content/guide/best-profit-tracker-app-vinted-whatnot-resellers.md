@@ -3,6 +3,8 @@ title: "Best Profit Tracker App for Vinted & Whatnot Resellers on iOS (2026 Guid
 description: "Compare the best ways for Vinted, Whatnot, Depop, and eBay resellers to track real net profit, COGS, shipping, packaging, and HMRC-ready records on iOS."
 excerpt: "Why turnover on Vinted or Whatnot is not profit, how to compare Excel, QuickBooks, and dedicated iOS profit trackers, and how to stay ready for HMRC reporting."
 date: "2026-12-25"
+updatedDate: "2026-12-30"
+verifiedNote: "Disclosure: SideProfit is built by Kennicraft (the author of this guide). UK HMRC threshold links reviewed 2026-12-30."
 author: "Kenny"
 readMin: 6
 category: "sideprofit"
@@ -26,6 +28,8 @@ Without logging these costs beside each payout, a £1,200 month in sales can qui
 
 ## Comparing Profit Tracking Options for Resellers (iOS)
 
+> **Developer Disclosure & Comparison Basis (Reviewed Dec 2026):** Full transparency—**[SideProfit](/sideprofit/)** is built and maintained by Kenny at Kennicraft (the publisher of this website). To keep this comparison fair, we evaluated each category against four practical criteria for part-time resellers on iPhone: (1) whether real net margin % and break-even work out of the box, (2) mobile logging friction after a live show or sourcing trip, (3) typical UK pricing as of December 2026 (subject to each vendor’s current pricing page), and (4) clear trade-offs—including where spreadsheets or full accounting suites are a better fit than SideProfit.
+
 | Option | Best For | Real Margin % & Break-Even | Mobile Logging Speed | Typical Cost | Main Trade-Off |
 |---|---|---|---|---|---|
 | **[SideProfit (iOS)](/sideprofit/)** | Vinted, Whatnot, Depop & eBay resellers who want fast per-batch P&L | Built-in Net Profit, Margin %, ROI % & break-even bar | 5–10 sec native iOS; Qty × Unit Price & 1-tap duplicate | Free (1 project) · Pro £29.99/yr (7-day trial) | iOS only (no web dashboard yet) |
@@ -35,9 +39,9 @@ Without logging these costs beside each payout, a £1,200 month in sales can qui
 
 ## What UK Resellers Need to Track for HMRC Platform Reporting
 
-Under the UK’s digital platform reporting rules (often called the "side hustle tax" rules), platforms like Vinted, eBay, Depop, and Whatnot share seller transaction data with HMRC once you cross the reporting threshold (30+ sales or €2,000+ in a calendar year).
+Under the UK’s digital platform reporting rules (often called the "side hustle tax" rules), platforms like Vinted, eBay, Depop, and Whatnot share seller transaction data with HMRC once you cross the reporting threshold (30+ sales or €2,000+ in a calendar year). See official [GOV.UK guidance on additional income reporting](https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-additional-income).
 
-That does **not** mean selling old personal belongings at a loss is suddenly taxed—but if you buy items specifically to resell for profit and cross the **£1,000 trading allowance**, you need clean records proving your **deductible expenses** so you are only taxed on **net profit**, not gross turnover.
+That does **not** mean selling old personal belongings at a loss is suddenly taxed—but if you buy items specifically to resell for profit and cross the **£1,000 trading allowance** ([GOV.UK trading allowance rules](https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income)), you need clean records proving your **deductible expenses** so you are only taxed on **net profit**, not gross turnover.
 
 A practical HMRC-ready workflow takes three habits:
 

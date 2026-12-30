@@ -61,7 +61,79 @@ GRADE_MAP = {"特優級": 1, "優等級": 2, "普通級": 3, "不合格": 4}
 TYPE_SUFFIXES = [
     "-女廁所", "-男廁所", "-無障礙廁所", "-親子廁所", "-性別友善廁所", "-混合廁所",
     "-女廁", "-男廁", "-無障礙", "-親子", "-性別友善", "-混合",
+    "-混合廁",
 ]
+
+# Unclosed parenthesized tail labels that represent complete, meaningful sub-locations
+COMPLETE_PARENS_TAILS: dict[str, str] = {
+    "行政大樓": "行政大樓",
+    "田徑場": "田徑場",
+    "北上": "北上",
+    "南下": "南下",
+    "前站": "前站",
+    "後站": "後站",
+    "110市政府站出口": "110市政府站",
+    "Y": "Y 區",
+}
+
+
+def normalize_location_name(name: str, address: str = "") -> str:
+    """
+    正規化合併後場所名稱：
+    1. 移除空白括號 () / （）與多餘尾碼
+    2. 統一混用全形／半形括號（例如「壽山動物園（動-公-6)」）
+    3. 修復 common prefix 截斷造成的不成對括號（保留完整有意義子區域，移除殘缺開括號與截斷片段）
+    4. 若名稱本身為地址截斷版本，還原為完整地址交由前端以「來源僅提供地址」呈現
+    """
+    s = name.strip()
+    addr = address.strip()
+    if not s:
+        return s
+
+    # Case 0: 名稱是地址截斷版（例如「...2號(籃球場旁」對照完整地址「...2號(籃球場旁)」）
+    if addr and addr.startswith(s) and len(addr) > len(s):
+        open_diff = (s.count("(") + s.count("（")) - (s.count(")") + s.count("）"))
+        if open_diff > 0:
+            return addr
+
+    # Remove empty parens left after floor stripping, e.g. "臺中市霧峰區公所()", "誠品生活480 ()"
+    s = re.sub(r"\s*[（(]\s*[）)]", "", s)
+    # Remove leftover gender suffix right after empty-paren strip, e.g. "杏豐醫院()-男"
+    s = re.sub(r"-(?:男廁所|女廁所|男廁|女廁|男|女|混合廁|混合)$", "", s)
+
+    # Fix mixed full/half-width parens when total counts match, e.g. "壽山動物園（動-公-6)"
+    total_open = s.count("(") + s.count("（")
+    total_close = s.count(")") + s.count("）")
+    if total_open == total_close and (s.count("(") != s.count(")") or s.count("（") != s.count("）")):
+        s = s.replace("(", "（").replace(")", "）")
+
+    # Fix unclosed opening parens caused by character-level common prefix truncation
+    while (s.count("(") + s.count("（")) > (s.count(")") + s.count("）")):
+        last_half = s.rfind("(")
+        last_full = s.rfind("（")
+        idx = max(last_half, last_full)
+        if idx < 0:
+            break
+        before = s[:idx].rstrip(" -/、")
+        tail = s[idx + 1 :].strip(" /、-")
+        if not tail:
+            s = before
+        elif tail in COMPLETE_PARENS_TAILS:
+            s = f"{before}（{COMPLETE_PARENS_TAILS[tail]}）"
+        else:
+            # Truncated partial fragment like "(館", "(室", "(近", "(男女", "(11", "(入口", "(崇德"
+            s = before
+            s = re.sub(r"-(?:混合廁|混合|男廁|女廁)$", "", s).strip()
+
+    # Final cleanup of dangling separators and extra spaces
+    s = re.sub(r"[-/]+$", "", s).strip()
+    s = re.sub(r"\s{2,}", " ", s)
+    return s
+
+
+def clean_address(address: str) -> str:
+    """清理環境部原始地址前導亂碼字元（例如 '?連江縣...'）。"""
+    return re.sub(r"^[?？\s]+", "", address or "").strip()
 
 
 def get_ci(record: dict[str, Any], *keys: str, default: str = "") -> str:
@@ -198,10 +270,12 @@ def clean_name(name: str) -> str:
             clean = clean[: -len(suffix)]
             break
 
+    clean = re.sub(r"\s*[（(]\s*(?:男廁所|女廁所|無障礙廁所|親子廁所|性別友善廁所|混合廁所|男廁|女廁|男|女|男女|無障礙|親子|性別友善)\s*[）)]$", "", clean)
     clean = re.sub(r"-?[Bb]\d+(?:樓|F)?-?", "", clean)
     clean = re.sub(r"-?地下\d+樓-?", "", clean)
     clean = re.sub(r"(?<![0-9])(\d{1,2})F(?![a-zA-Z0-9])", "", clean)
     clean = re.sub(r"(\d{1,2})[樓層]", "", clean)
+    clean = re.sub(r"\s*[（(]\s*[）)]", "", clean)
 
     clean = re.sub(r"-+$", "", clean)
     clean = re.sub(r"^-+", "", clean)
@@ -216,21 +290,21 @@ def find_common_prefix(names: list[str]) -> str:
     for name in names[1:]:
         while not name.startswith(prefix) and prefix:
             prefix = prefix[:-1]
-    return prefix.rstrip("-").strip()
+    return normalize_location_name(prefix)
 
 
-def extract_location_name(toilets: list[dict[str, Any]]) -> str:
+def extract_location_name(toilets: list[dict[str, Any]], address: str = "") -> str:
     if not toilets:
         return ""
     cleaned = [clean_name(t.get("name", "")) for t in toilets]
     cleaned = [n for n in cleaned if n]
     if not cleaned:
-        return toilets[0].get("name", "")
+        return normalize_location_name(toilets[0].get("name", ""), address)
     prefix = find_common_prefix(cleaned)
     if prefix and len(prefix) >= 2:
-        return prefix
+        return normalize_location_name(prefix, address)
     counts = Counter(cleaned)
-    return counts.most_common(1)[0][0]
+    return normalize_location_name(counts.most_common(1)[0][0], address)
 
 
 def haversine(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
@@ -343,7 +417,8 @@ def transform_toilets(raw_data: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
     for loc in merged:
         toilets = loc["toilets"]
-        name = extract_location_name(toilets)
+        addr = clean_address(loc["address"])
+        name = extract_location_name(toilets, addr)
 
         grade = 0
         for t in toilets:
@@ -387,7 +462,7 @@ def transform_toilets(raw_data: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
         entry: dict[str, Any] = {
             "n": name,
-            "a": loc["address"],
+            "a": addr,
             "lt": round(loc["lat"], 6),
             "lg": round(loc["lng"], 6),
             "g": grade,
@@ -409,13 +484,34 @@ def transform_toilets(raw_data: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return result
 
 
+def normalize_existing_dataset(entries: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int, int]:
+    """對既有已合併的 toilets.json 套用相同的名稱與地址正規化規則。"""
+    name_changed = 0
+    addr_changed = 0
+    updated: list[dict[str, Any]] = []
+    for entry in entries:
+        item = dict(entry)
+        old_a = item.get("a", "")
+        new_a = clean_address(old_a)
+        if new_a != old_a:
+            item["a"] = new_a
+            addr_changed += 1
+        old_n = item.get("n", "")
+        new_n = normalize_location_name(old_n, new_a)
+        if new_n != old_n:
+            item["n"] = new_n
+            name_changed += 1
+        updated.append(item)
+    return updated, name_changed, addr_changed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="更新 FindToilets 公廁靜態資料集")
     parser.add_argument(
         "--source",
-        choices=("api", "local"),
+        choices=("api", "local", "normalize"),
         default="local",
-        help="資料來源：api（環境部 OpenData v2 fac_p_07）或 local（Swift App toilet.json）",
+        help="資料來源：api（環境部 OpenData v2 fac_p_07）、local（Swift App toilet.json）或 normalize（正規化既有 toilets.json）",
     )
     parser.add_argument("--api-key", default=os.environ.get("MOENV_API_KEY", ""), help="環境部 OpenData API Key")
     parser.add_argument("--input", default=DEFAULT_LOCAL_INPUT, help="local 模式輸入檔案路徑")
@@ -424,25 +520,37 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="僅轉換並檢查筆數，不寫入檔案")
     args = parser.parse_args()
 
-    if args.source == "api":
+    if args.source == "normalize":
+        src_path = OUTPUT_PATHS[1]
+        print(f"正規化既有資料集：{src_path}")
+        with open(src_path, "r", encoding="utf-8") as f:
+            existing = json.load(f)
+        result, n_chg, a_chg = normalize_existing_dataset(existing)
+        print(f"已正規化：名稱異動 {n_chg} 筆、地址異動 {a_chg} 筆（總地點數 {len(result)}）")
+    elif args.source == "api":
         if not args.api_key.strip():
             print("❌ --source api 需要提供 MOENV_API_KEY 環境變數或 --api-key 參數。", file=sys.stderr)
             return 1
         print(f"從環境部 OpenData API ({MOENV_API_BASE}) 抓取最新全國公廁資料...")
         raw_data = fetch_all_from_moenv(args.api_key.strip())
+        if len(raw_data) < args.min_raw:
+            print(
+                f"❌ 安全檢查未通過：原始筆數 {len(raw_data)} 低於門檻 {args.min_raw}，拒絕覆寫既有資料。",
+                file=sys.stderr,
+            )
+            return 2
+        result = transform_toilets(raw_data)
     else:
         print(f"從本機檔案讀取：{args.input}")
         with open(args.input, "r", encoding="utf-8-sig") as f:
             raw_data = json.load(f)
-
-    if len(raw_data) < args.min_raw:
-        print(
-            f"❌ 安全檢查未通過：原始筆數 {len(raw_data)} 低於門檻 {args.min_raw}，拒絕覆寫既有資料。",
-            file=sys.stderr,
-        )
-        return 2
-
-    result = transform_toilets(raw_data)
+        if len(raw_data) < args.min_raw:
+            print(
+                f"❌ 安全檢查未通過：原始筆數 {len(raw_data)} 低於門檻 {args.min_raw}，拒絕覆寫既有資料。",
+                file=sys.stderr,
+            )
+            return 2
+        result = transform_toilets(raw_data)
 
     if len(result) < args.min_locations:
         print(
