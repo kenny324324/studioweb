@@ -3,13 +3,14 @@ title: "How to Track Profit Per Order for Small Wholesale, Custom Gifts & Contra
 description: "Order-based P&L for small wholesale, custom gifts & contractors: track Qty × Unit Price, outsourcing costs, and completed jobs without complex ERPs."
 excerpt: "When every client order has its own supplier, outsourcing, and courier costs, monthly expense lists hide losing jobs. Learn the one-order-one-project workflow."
 date: "2026-12-25"
+updatedDate: "2027-01-01"
+verifiedNote: "Job-costing examples are illustrative templates for small wholesale and contracting workflows; consult a qualified accountant for tax reporting. SideProfit is developed by Kennicraft."
 author: "Kenny"
 readMin: 5
 category: "sideprofit"
 label: "Profit Guide"
 lang: "en"
 ---
-
 > **Quick Answer:** If your business earns money per **client order, batch, or contracting job** (corporate gifts, wholesale trading, event catering, renovation, custom printing), tracking everything in a single monthly expense list hides which orders made 45% margin and which barely broke even. Treating **each client order as its own project**—with `Qty × Unit Price` line items, outsourcing costs, receipt photos, and post-delivery archiving—gives you instant job costing without full ERP or accounting software.
 
 ## Why Monthly Bank Statements Fail Order-Based Businesses

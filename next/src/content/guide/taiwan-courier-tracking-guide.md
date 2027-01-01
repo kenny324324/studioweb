@@ -3,12 +3,13 @@ title: "宅配通、蝦皮宅配 12 碼怎麼查？momo 單號、14 碼與黑貓
 description: "收到 12 碼或 14 碼物流單號不知道是哪家？快速對照宅配通 12 碼、蝦皮宅配、momo 富昇配送單號、黑貓、新竹物流與郵局官方查詢入口與常見卡件排解。"
 excerpt: "整理台灣 8 家常見國內宅配與電商物流的官方查詢入口、單號位數特徵，以及配送狀態卡在「集貨中／轉運中」或投遞失敗時的處理步驟。"
 date: "2026-12-15"
+updatedDate: "2027-01-01"
+verifiedNote: "核對黑貓、新竹、宅配通、中華郵政、嘉里與電商自有物流之官方公開查詢入口（2027-01-01 查核）；網址或單號規則如有異動以各業者官網為準。"
 author: "Kenny"
 readMin: 9
 category: "pickup"
 label: "GUIDE"
 ---
-
 網購選宅配時，最常遇到的情況是：電商通知「商品已出貨」並附上一串數字，但頁面沒有寫清楚到底是黑貓、新竹、嘉里大榮還是電商自有車隊；或者不同電商（momo、PChome、蝦皮宅配）各有各的查詢網頁，每次都要猜半天。
 
 這篇是我在維護 [Pickup 取貨吧](/packagetracker/) 並實測全台灣各家宅配官方查詢頁後整理的對照指南，讓你拿到單號就能迅速分辨是哪一家、去哪裡查、卡住怎麼辦。
@@ -67,8 +68,6 @@ label: "GUIDE"
 
 ---
 
-<p class="page-meta">本文撰寫時間：2026 年 12 月。各物流商查詢網址與配送規則如有異動，以各業者官網公告為準。</p>
-
 ## 延伸閱讀
 
 - [2027 過年宅配最後寄件日：黑貓郵局與蝦皮店到店取貨期限](/guide/taiwan-2027-lunar-new-year-courier-shopee-guide/)
@@ -80,5 +79,3 @@ label: "GUIDE"
 ---
 
 <div data-ad-unit="guideArticle" data-ad-format="auto"></div>
-
-<p class="page-meta">相關產品：<a href="/packagetracker/">Pickup 取貨吧 — 台灣包裹追蹤 App</a></p>

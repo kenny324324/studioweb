@@ -3,12 +3,13 @@ title: "獨立 App 開發一年心得：從找廁所到取貨吧"
 description: "一人工作室做 iOS App 的第一年：產品怎麼選、時間怎麼分、收入從哪來、心態怎麼撐下去。沒有成功學，只有真實帳目。"
 excerpt: "一人工作室做 iOS App 的第一年：產品怎麼選、時間怎麼分、收入從哪來、心態怎麼撐下去。沒有成功學，只有真實帳目。"
 date: "2026-04-24"
+updatedDate: "2027-01-01"
+verifiedNote: "本文為 Kennicraft 獨立開發第一年之真實開發經驗紀錄；文中提及之早期版本資訊請以各產品頁現行內容為準。"
 author: "Kenny"
 readMin: 11
 category: "dev"
 label: "DEV LOG"
 ---
-
 去年這個時候我剛從上一份工作離職，決定花一年做看看「一個人能不能靠做 iOS App 活下去」。今天寫這篇，大概是我自己的年度總結，也希望對同樣在考慮這條路的人有點幫助。不是成功學，也不是勸世文，就是把實際做的事、走過的坑、現在的心得記下來。
 
 ## 第一個問題：做什麼？
@@ -131,8 +132,6 @@ label: "DEV LOG"
 
 ---
 
-<p class="page-meta">謝謝你讀到這裡。如果你正在考慮同樣的路、或正在走、或有類似的反思想分享，寫信給我：<a href="mailto:hi@kennicraft.com">hi@kennicraft.com</a>。一人工作室最缺的就是同路人的對話。</p>
-
 ## 延伸閱讀
 
 - [整合 21 家物流的開發札記](/guide/package-tracking-integration/)
@@ -141,5 +140,3 @@ label: "DEV LOG"
 ---
 
 <div data-ad-unit="guideArticle" data-ad-format="auto"></div>
-
-<p class="page-meta">相關產品：<a href="/findtoilet/">找廁所</a> · <a href="/packagetracker/">取貨吧</a> · <a href="/mish/">Mish</a></p>

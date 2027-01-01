@@ -3,13 +3,14 @@ title: "副業與小本生意記帳 App 推薦：為什麼生活記帳跟 Excel 
 description: "整理副業、代購轉賣、批發接單與接案族挑選記帳 App 的 5 個關鍵標準：專案損益、毛利率 %、回本進度、多幣別與 CSV 匯出，完整比較生活記帳、Excel、會計軟體與 SideProfit。"
 excerpt: "做副業、代購或接案時，營業額漂亮不代表真的有賺。一篇看懂為什麼不該用生活記帳 App 記生意帳，以及怎麼挑真正好用的 iOS 利潤追蹤工具。"
 date: "2026-12-25"
+updatedDate: "2027-01-01"
+verifiedNote: "文中比較包含 Kennicraft 開發之 SideProfit 與市面常見記帳方式，各工具功能與訂閱方案請以 App Store 與各官網最新公告為準。"
 author: "Kenny"
 readMin: 6
 category: "sideprofit"
 label: "副業利潤指南"
 lang: "zh-Hant"
 ---
-
 > **核心重點：** 經營副業、二手轉賣、海外代購、小額批發或接案工程時，最順手的往往不是記錄日常開銷的生活記帳 App，也不是繁複的企業會計軟體，而是以**單一專案或批次為單位**、能即時算出**真實淨利、毛利率 %、ROI % 與回本進度**的輕量工具——例如免登入本機優先的 iOS App **[SideProfit: Profit Tracker](/sideprofit/zh/)**。
 
 ## 為什麼副業記帳最容易「越記越亂」？

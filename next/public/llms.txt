@@ -51,12 +51,12 @@ SideProfit is a lightweight, local-first iOS profit & loss tracker built for res
 - [Taiwan Natural Trails Live Status Map](https://kennicraft.com/trails/): Live closure and condition tracker for 115 official Forestry Agency trails (daily synced).
 - [Taiwan Legal Camping Checker](https://kennicraft.com/camping/): Legal status lookup for 1,807 campsites using Taiwan Tourism Administration open data (203 legal / 1,604 non-compliant).
 
-## Taiwan Concert Venue, K-pop Shipping & Bookmark Guides (Traditional Chinese)
+## Taiwan Concert Venue, Seasonal, K-pop Shipping & Bookmark Guides (Traditional Chinese)
 
-- [台灣演唱會場館求生總整理：高雄世運、大巨蛋、小巨蛋、林口體育館、TICC 與北流女廁散場攻略](https://kennicraft.com/guide/taiwan-concert-venue-toilet-exit-guide/)
-- [高雄世運主場館＆高流看演唱會攻略：5 萬人散場捷運避塞、R16 分流與周邊 29 間實查公廁](https://kennicraft.com/guide/kaohsiung-national-stadium-concert-guide/)
-- [林口體育館看演唱會＆見面會求生指南：2 公里僅 5 間公廁！機捷 A7／A8／A9 補血與散場動線](https://kennicraft.com/guide/linkou-arena-concert-survival-guide/)
-- [台北小巨蛋、TICC 與 Zepp New Taipei 看演唱會攻略：90 間隱藏分流公廁與散場動線](https://kennicraft.com/guide/taipei-arena-ticc-zepp-concert-toilet-guide/)
+- [台灣演唱會場館公廁與散場總整理：高雄世運、大巨蛋、小巨蛋、林口體育館、TICC 與北流](https://kennicraft.com/guide/taiwan-concert-venue-toilet-exit-guide/)
+- [高雄世運主場館＆高流看演唱會攻略：R16 分流與周邊實查公廁](https://kennicraft.com/guide/kaohsiung-national-stadium-concert-guide/)
+- [林口體育館看演唱會＆見面會求生指南：機捷 A7／A8／A9 分流與散場動線](https://kennicraft.com/guide/linkou-arena-concert-survival-guide/)
+- [台北小巨蛋、TICC、Zepp 散場找廁所：周邊候選地點與進出限制](https://kennicraft.com/guide/taipei-arena-ticc-zepp-concert-toilet-guide/)
 - [北流與高流看演唱會找廁所：開演前、散場與親子公廁攻略](https://kennicraft.com/guide/taipei-kaohsiung-music-center-concert-toilet-guide/)
 - [台中洲際與桃園樂天棒球場找廁所：演唱會與職棒散場動線整理](https://kennicraft.com/guide/taichung-taoyuan-baseball-stadium-concert-toilet-guide/)
 - [2027 過年宅配最後寄件日：黑貓郵局與蝦皮店到店取貨期限](https://kennicraft.com/guide/taiwan-2027-lunar-new-year-courier-shopee-guide/)

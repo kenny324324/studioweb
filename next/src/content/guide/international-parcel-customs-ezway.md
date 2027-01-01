@@ -3,12 +3,13 @@ title: "海外包裹追蹤與 EZ WAY 報關指南：淘寶、日本與歐美快�
 description: "買淘寶、Amazon、日本樂天或歐美網購包裹卡在海關怎麼辦？完整整理 DHL、FedEx、UPS、順豐、菜鳥查詢方式、EZ WAY 易利委實名委任步驟與 2,000 元免稅次數規則。"
 excerpt: "一次搞懂海外包裹怎麼查單號、EZ WAY 易利委何時該按「申報相符」、半年 6 次 NT$2,000 免稅額怎麼計算，以及包裹卡清關時的排查步驟。"
 date: "2026-12-15"
+updatedDate: "2027-01-01"
+verifiedNote: "關稅免稅門檻（NT$2,000）與每半年 6 次規定依財政部關務署公告整理（2027-01-01 查核）；實際報關與稅額計算以海關核定為準。"
 author: "Kenny"
 readMin: 9
 category: "pickup"
 label: "GUIDE"
 ---
-
 只要買過淘寶、Amazon、日本轉運或歐美品牌官網，大概都遇過包裹狀態卡在「清關中」、「等待委任」好幾天，卻搞不清楚現在到底在國外、在機場海關，還是已經交給台灣黑貓／超商。
 
 這篇把**常見國際快遞查詢方式、EZ WAY 易利委報關重點、台灣個人進口免稅額規則**整理成白話清單，搭配 [Pickup 取貨吧](/packagetracker/) 追蹤海外包裹時可以直接對照。
@@ -59,8 +60,6 @@ label: "GUIDE"
 
 ---
 
-<p class="page-meta">本文撰寫時間：2026 年 12 月。進出口免稅規定、次數上限與檢疫規則以財政部關務署及各主管機關最新公告為準。</p>
-
 ## 延伸閱讀
 
 - [日本亞馬遜、樂天與淘寶集運包裹怎麼追？跨國單號轉換、合箱避坑與省運費清單](/guide/japan-taobao-consolidation-parcel-guide/)
@@ -72,5 +71,3 @@ label: "GUIDE"
 ---
 
 <div data-ad-unit="guideArticle" data-ad-format="auto"></div>
-
-<p class="page-meta">相關產品：<a href="/packagetracker/">Pickup 取貨吧 — 台灣包裹追蹤 App</a></p>

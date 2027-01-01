@@ -3,13 +3,14 @@ title: "Side Hustle P&L vs. Excel: How to Calculate Real Profit Margin %, ROI % 
 description: "Formulas for Net Profit, Profit Margin %, ROI % & Break-Even across reselling, wholesale orders & side hustles—and when to replace Excel on mobile."
 excerpt: "Clear formulas and worked examples for net profit, margin %, ROI %, and break-even—plus an honest comparison of Excel spreadsheets vs. a dedicated iOS profit tracker."
 date: "2026-12-25"
+updatedDate: "2027-01-01"
+verifiedNote: "Worked profit margin, ROI, and break-even examples are illustrative; verify current platform fees and local tax rules before pricing. SideProfit is developed by Kennicraft."
 author: "Kenny"
 readMin: 6
 category: "sideprofit"
 label: "Profit Guide"
 lang: "en"
 ---
-
 > **Quick Answer:** Most side hustlers confuse **markup** with **profit margin** and forget hidden costs like packaging, shipping, and payment fees. Use three core formulas on every batch or client order: **Net Profit = Revenue − Total Costs**, **Profit Margin % = (Net Profit ÷ Revenue) × 100**, and **ROI % = (Net Profit ÷ Total Costs) × 100**. Excel works well for desktop reporting, but a mobile profit tracker like **[SideProfit](/sideprofit/)** prevents the #1 reason spreadsheets fail: forgetting to log small expenses on the go.
 
 ## The Four Numbers Every Side Hustle & Small Order Needs

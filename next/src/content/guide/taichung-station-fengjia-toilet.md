@@ -3,12 +3,13 @@ title: "台中車站與逢甲夜市找廁所攻略：逛街搭車不排隊的實
 description: "在台中火車站轉車、逛 LaLaport 或去逢甲夜市找不到廁所？依環境部公開資料整理台中市 1,383 間公廁中的東區、中區與西屯逢甲實戰據點，附無障礙與親子尿布台資訊。"
 excerpt: "整理台中火車站周邊商場（新時代、LaLaport、秀泰）、逢甲夜市公園與圖書館，以及七期大遠百與國家歌劇院的實戰找廁所指南。"
 date: "2026-12-15"
+updatedDate: "2027-01-01"
+verifiedNote: "整理自環境部列管公廁資料集（2027-01-01 查核，台中市 1,384 處）；文中規模數字係環境部列管紀錄數（非隔間數），商場與夜市周邊開放時段以現場為準。"
 author: "Kenny"
 readMin: 9
 category: "toilet"
 label: "GUIDE"
 ---
-
 來台中玩或出差，最常卡住找廁所的兩個地方，就是**台中車站前後站商圈**和**逢甲夜市**。台中車站經過鐵路高架化後，動線變得寬敞，但人潮從大廳往新時代、LaLaport、秀泰四散；逢甲夜市則是典型的街邊夜市，攤販與小店幾乎不提供廁所，週末一到連公園公廁外面都要排隊。
 
 這篇整理是對照 [找廁所！App](/findtoilet/) 收錄的環境部公開資料（[全台中市共 1,383 間公廁](/findtoilet/area/taichung/)，其中 [東區與中區 61 間](/findtoilet/area/taichung/東/)、[西屯區 138 間](/findtoilet/area/taichung/西屯/)）加上實際逛街動線寫成的實戰筆記。
@@ -66,9 +67,9 @@ label: "GUIDE"
 
 不用記每條路名與商場位置。在台中街頭隨時打開免費的 [全臺公廁即時定位地圖](/findtoilet/map/)，允許定位就能看到身邊最近的特優級、無障礙與親子公廁；也可以下載 [找廁所！iOS App](/findtoilet/)，出遊時即使人多訊號塞車也能離線查清單。
 
----
+> **資料來源與口徑說明（查核日 2027-01-01）**：本文公廁據點依據 [環境部政府資料開放平臺「列管公廁」資料集（`fac_p_07`）](https://data.moenv.gov.tw/)（列管紀錄不等於實際隔間數）；台中車站轉乘與市區大眾運輸資訊請參閱 [臺鐵官網](https://www.railway.gov.tw/) 與 [台中捷運官網](https://www.tmrt.com.tw/)。
 
-<p class="page-meta">本文撰寫時間：2026 年 12 月。資料依據環境部公開公廁資料集與實地動線整理，各場館開放時間請以現場公告為準。</p>
+---
 
 ## 延伸閱讀
 
@@ -81,5 +82,3 @@ label: "GUIDE"
 ---
 
 <div data-ad-unit="guideArticle" data-ad-format="auto"></div>
-
-<p class="page-meta">相關產品：<a href="/findtoilet/">找廁所 — 全臺公廁地圖 App</a> · <a href="/findtoilet/map/">網頁版地圖</a></p>
