@@ -42,7 +42,7 @@ export interface GuideMiniMapProps {
 
 const TONE_HEX: Record<NonNullable<MiniMapPoint["badgeTone"]>, string> = {
   emerald: "#15803d",
-  blue: "#0062cc",
+  blue: "#1d4ed0",
   amber: "#b45309",
   red: "#c81e1e",
   neutral: "#594236",
@@ -137,7 +137,7 @@ export default function GuideMiniMap({
       const isAnchor = pt.kind === "anchor";
       const isSelected = pt.id === selectedId;
       const tone = pt.badgeTone ?? (isAnchor ? "neutral" : "blue");
-      const bgColor = isAnchor ? "var(--c-primary, #0062cc)" : TONE_HEX[tone];
+      const bgColor = isAnchor ? "var(--c-primary, #1d4ed0)" : TONE_HEX[tone];
 
       const el = document.createElement("button");
       el.type = "button";
@@ -415,7 +415,7 @@ export default function GuideMiniMap({
                     style={{
                       background:
                         pt.kind === "anchor"
-                          ? "var(--c-primary, #0062cc)"
+                          ? "var(--c-primary, #1d4ed0)"
                           : TONE_HEX[pt.badgeTone ?? "blue"],
                     }}
                   />

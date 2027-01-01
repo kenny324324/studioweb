@@ -71,9 +71,9 @@ html[data-product="pickup"] {
 }
 
 html[data-product="toilet"] {
-  --c-primary: #0062cc;
-  --c-primary-strong: #0062cc;
-  --c-primary-tint: #e8f0fb;
+  --c-primary: #1d4ed0;
+  --c-primary-strong: #1d4ed0;
+  --c-primary-tint: #e8eefb;
   --c-on-primary: #ffffff;
 }
 
@@ -148,9 +148,9 @@ html[data-product="camping"] {
   }
 
   html[data-product="toilet"] {
-    --c-primary: #6aa9ff;
-    --c-primary-strong: #6aa9ff;
-    --c-primary-tint: rgba(106, 169, 255, 0.16);
+    --c-primary: #8fb3ff;
+    --c-primary-strong: #8fb3ff;
+    --c-primary-tint: rgba(143, 179, 255, 0.16);
     --c-on-primary: #171717;
   }
 
