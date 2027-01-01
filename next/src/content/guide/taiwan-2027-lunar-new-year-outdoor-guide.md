@@ -69,3 +69,4 @@ label: "TRAILS"
 - **門票與客運先看官方公告**：若行程包含國家森林遊樂區，可先參考 [台灣國家森林遊樂區門票與接駁指南](/guide/taiwan-national-forest-recreation-tickets-guide/)（含太平山試算與各園區官方連結），並確認除夕是否休園。
 - **日夜溫差穿搭**：2 月初冬春交替，中南部白天晴朗但山區入夜降溫明顯，建議採排汗衣、保暖中層與防風外套的洋蔥式穿搭，並備妥止滑健行鞋與輕量雨衣。
 - **三個開放資料查詢入口**：[自然步道即時路況](/trails/) · [全台合法露營場查詢](/camping/) · [全台公廁地圖](/findtoilet/map/)（訊號較弱時可改查 [公廁縣市地區清單](/findtoilet/area/)）。
+- **2027 春節延伸攻略**：[2027 台灣賞櫻步道與交通管制](/guide/taiwan-2027-cherry-blossom-trails-traffic-guide/) · [2027 迪化街年貨大街找廁所](/guide/dihua-street-lunar-new-year-market-toilet-guide/) · [2027 春節北部老街找廁所](/guide/north-taiwan-old-street-lunar-new-year-toilet-guide/) · [2027 春節中南部老街找廁所](/guide/central-south-old-street-lunar-new-year-toilet-guide/) · [2027 苗栗台灣燈會找廁所](/guide/miaoli-2027-taiwan-lantern-festival-toilet-guide/) · [2027 過年宅配與蝦皮取貨期限](/guide/taiwan-2027-lunar-new-year-courier-shopee-guide/)。

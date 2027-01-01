@@ -66,6 +66,7 @@ label: "GUIDE"
 
 ## 延伸閱讀
 
+- [2027 過年宅配最後寄件日：黑貓郵局與蝦皮店到店取貨期限](/guide/taiwan-2027-lunar-new-year-courier-shopee-guide/)
 - [蝦皮店到店、智取店與隔日到貨怎麼取？取貨期限、付款方式與逾期退件處理攻略](/guide/shopee-spx-pickup-guide/)
 - [黑貓、新竹物流、宅配通、郵局、momo、PChome 怎麼查？台灣宅配單號格式與查詢總整理](/guide/taiwan-courier-tracking-guide/)
 - [海外網購包裹追蹤與 EZ WAY 易利委報關指南](/guide/international-parcel-customs-ezway/)

@@ -82,6 +82,7 @@ label: "GUIDE"
 
 ## 延伸閱讀
 
+- [2027 過年宅配最後寄件日：黑貓郵局與蝦皮店到店取貨期限](/guide/taiwan-2027-lunar-new-year-courier-shopee-guide/)
 - [7-11、全家、蝦皮店到店包裹怎麼查？台灣超商查貨態與取貨期限總整理](/guide/convenience-store-package-tracking/)
 - [宅配通、蝦皮宅配 12 碼怎麼查？momo 單號、14 碼與黑貓新竹查詢表](/guide/taiwan-courier-tracking-guide/)
 - [日本亞馬遜、樂天與淘寶集運包裹怎麼追？跨國單號轉換與合箱避坑清單](/guide/japan-taobao-consolidation-parcel-guide/)

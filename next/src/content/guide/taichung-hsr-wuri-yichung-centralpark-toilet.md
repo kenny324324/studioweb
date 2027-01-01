@@ -134,6 +134,7 @@ label: "GUIDE"
 
 - [台中市 1,383 間公廁地區總覽](/findtoilet/area/taichung/)（含 [西屯區 138 間](/findtoilet/area/taichung/西屯/)、[北屯區 126 間](/findtoilet/area/taichung/北屯/)、[西區 52 間](/findtoilet/area/taichung/西/)、[北區 51 間](/findtoilet/area/taichung/北/)、[烏日區 25 間](/findtoilet/area/taichung/烏日/)）
 - [台中車站與逢甲夜市找廁所攻略：逛街搭車不排隊的實用選擇](/guide/taichung-station-fengjia-toilet/)
+- [台中洲際與桃園樂天棒球場找廁所：演唱會與職棒散場動線整理](/guide/taichung-taoyuan-baseball-stadium-concert-toilet-guide/)
 - [2027 全台跨年找廁所總整理：台北、桃園、台中、高雄四大主場](/guide/taiwan-new-year-eve-toilet-guide/)
 - [高雄車站、美麗島與夢時代找廁所：六合夜市、三多商圈與亞灣攻略](/guide/kaohsiung-station-formosa-dreammall-toilet/)
 - [公廁分級制度解析：特優、優等、良好、普通差在哪](/guide/toilet-rating-system/)

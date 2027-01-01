@@ -71,6 +71,7 @@ label: "GUIDE"
 
 ## 延伸閱讀
 
+- [2027 過年宅配最後寄件日：黑貓郵局與蝦皮店到店取貨期限](/guide/taiwan-2027-lunar-new-year-courier-shopee-guide/)
 - [7-11、全家、蝦皮店到店包裹怎麼查？台灣超商查貨態與取貨期限總整理](/guide/convenience-store-package-tracking/)
 - [海外網購包裹追蹤與 EZ WAY 易利委報關指南](/guide/international-parcel-customs-ezway/)
 - [Pickup 取貨吧 — 21 家物流整合包裹追蹤 App](/packagetracker/)

@@ -346,6 +346,16 @@ const SLUG_COVER_OVERRIDES: Record<string, GuideCoverMeta> = {
     "findtoilets-v15-cover",
     "FindToilets 1.5 在 MacBook Pro 網頁版、iPhone Duo 展開雙欄與 iPhone 18 Pro 的介面總覽"
   ),
+  "taipei-kaohsiung-music-center-concert-toilet-guide": coverMeta(
+    "concert-venues",
+    "演唱會場館舞台燈海與觀眾實景",
+    "Photo: Nainoa Shizuru (CC0)"
+  ),
+  "taichung-taoyuan-baseball-stadium-concert-toilet-guide": coverMeta(
+    "concert-kaohsiung",
+    "大型戶外體育場館空拍實景",
+    "Photo: Peellden / Wikimedia Commons (CC BY-SA 3.0)"
+  ),
 };
 
 const SLUG_STATS: Record<string, GuideStatItem[]> = {
@@ -402,6 +412,54 @@ const SLUG_STATS: Record<string, GuideStatItem[]> = {
     { label: "環境部資料規模", value: "12,866 處場所", tone: "emerald" },
     { label: "支援裝置與平台", value: "iPhone・Duo・網頁", tone: "primary" },
     { label: "舊版衛星圖權益", value: "終身保留免費", tone: "amber" },
+  ],
+  "taipei-kaohsiung-music-center-concert-toilet-guide": [
+    { label: "北流 1.2km 內", value: "26 處（本館 47 筆）", tone: "emerald" },
+    { label: "高流 1.2km 內", value: "35 處（108 筆紀錄）", tone: "primary" },
+    { label: "高流珊瑚礁群提醒", value: "資料集標註不合格", tone: "red" },
+    { label: "資料查核日期", value: "2027-01-01", tone: "amber" },
+  ],
+  "taichung-taoyuan-baseball-stadium-concert-toilet-guide": [
+    { label: "台中洲際 2km 內", value: "27 處（本體 26 筆）", tone: "emerald" },
+    { label: "桃園 A19 1.8km 內", value: "8 處（45 筆紀錄）", tone: "amber" },
+    { label: "A19 商場打烊提醒", value: "約 21:30–22:00 閉館", tone: "red" },
+    { label: "資料查核日期", value: "2027-01-01", tone: "primary" },
+  ],
+  "dihua-street-lunar-new-year-market-toilet-guide": [
+    { label: "2027 官方檔期", value: "1/23（六）– 2/4（四）", tone: "primary" },
+    { label: "核心 1km 內公廁", value: "44 處（239 筆紀錄）", tone: "emerald" },
+    { label: "永樂市場本體", value: "27 筆（標示無障礙）", tone: "amber" },
+    { label: "資料查核日期", value: "2027-01-01", tone: "primary" },
+  ],
+  "taiwan-2027-lunar-new-year-courier-shopee-guide": [
+    { label: "2027 春節連假", value: "2/4（四）– 2/10（三）", tone: "primary" },
+    { label: "除夕／初一", value: "除夕 2/5・初一 2/6", tone: "amber" },
+    { label: "蝦皮店到店期限", value: "常見 5 天（易逾期）", tone: "red" },
+    { label: "四大超商常溫期", value: "原則 7 天", tone: "emerald" },
+  ],
+  "north-taiwan-old-street-lunar-new-year-toilet-guide": [
+    { label: "九份 1.5km 內", value: "19 處（53 筆紀錄）", tone: "primary" },
+    { label: "淡水 1.2km 內", value: "30 處（74 筆紀錄）", tone: "emerald" },
+    { label: "金山 1km 內", value: "28 處（80 筆紀錄）", tone: "amber" },
+    { label: "淡水三民停車場", value: "資料集標註不合格", tone: "red" },
+  ],
+  "central-south-old-street-lunar-new-year-toilet-guide": [
+    { label: "鹿港 1km 內", value: "35 處（72 筆紀錄）", tone: "primary" },
+    { label: "安平 1km 內", value: "28 處（85 筆紀錄）", tone: "emerald" },
+    { label: "旗津側 1.5km 內", value: "11 處（28 筆紀錄）", tone: "amber" },
+    { label: "資料查核日期", value: "2027-01-01", tone: "primary" },
+  ],
+  "taiwan-2027-cherry-blossom-trails-traffic-guide": [
+    { label: "2027-01-01 步道同步", value: "84 開放／11 封閉", tone: "emerald" },
+    { label: "阿里山巨木群(1)", value: "施工封閉至 2027/5/31", tone: "amber" },
+    { label: "塔山／福巴越嶺", value: "目前暫停開放", tone: "red" },
+    { label: "2027 賞櫻交管", value: "待官方公告（附入口）", tone: "primary" },
+  ],
+  "miaoli-2027-taiwan-lantern-festival-toilet-guide": [
+    { label: "2027 台灣燈會", value: "2/20（六）– 3/7（日）", tone: "primary" },
+    { label: "主辦主燈區", value: "高鐵苗栗站特定區", tone: "emerald" },
+    { label: "1.5km 固定公廁", value: "僅 11 處（35 筆）", tone: "amber" },
+    { label: "臨時流動廁所", value: "待 2027 苗栗官網公告", tone: "red" },
   ],
 };
 
@@ -654,6 +712,233 @@ function getSlugMiniMap(slug: string): GuideMiniMapProps | undefined {
             cityAllow: ["新北市"],
           },
         ]
+      );
+
+    // === Part A: Music Centers & Baseball Stadiums ===
+    case "taipei-kaohsiung-music-center-concert-toilet-guide":
+      return buildToiletMiniMap(
+        "北流（南港／昆陽）× 高流（愛河灣／駁二）實查公廁地圖",
+        "點上方按鈕切換北流與高流；數字圈為環境部列管紀錄數（非隔間數），紅點為現行標註不合格據點。",
+        [
+          {
+            id: "tmc-nangang",
+            label: "臺北流行音樂中心",
+            lat: 25.0525,
+            lng: 121.5985,
+            zoom: 15.2,
+            radiusM: 1200,
+            limit: 15,
+            anchorName: "臺北流行音樂中心（北流）",
+            note: "本館 47 筆紀錄（無障礙／親子／性別友善）；開演前可先於 CITYLINK 南港（營業時段）或捷運昆陽站解決。",
+            cityAllow: ["台北市"],
+          },
+          {
+            id: "kpmc-bay",
+            label: "高雄流行音樂中心",
+            lat: 22.6177,
+            lng: 120.2874,
+            zoom: 15.2,
+            radiusM: 1200,
+            limit: 15,
+            anchorName: "高雄流行音樂中心（高流）",
+            note: "珊瑚礁群（海邊路 110 號）現行標註不合格；戶外逛市集優先走大義駁二、高雄福容大飯店或高雄市電影館。",
+            cityAllow: ["高雄市"],
+          },
+        ]
+      );
+
+    case "taichung-taoyuan-baseball-stadium-concert-toilet-guide":
+      return buildToiletMiniMap(
+        "台中洲際棒球場 × 桃園樂天棒球場（A19）周邊公廁地圖",
+        "切換北屯洲際與青埔 A19，快速核對球場周邊停車場、商場、公園與加油站固定公廁。",
+        [
+          {
+            id: "tc-intercontinental",
+            label: "台中洲際棒球場",
+            lat: 24.1994,
+            lng: 120.6859,
+            zoom: 14.8,
+            radiusM: 2000,
+            limit: 15,
+            anchorName: "臺中洲際棒球場",
+            note: "場館本體 26 筆紀錄、洲際立體停車場 8 筆（無障礙）；市圖總館限白天開館，晚間可看崇德／環中路加油站。",
+            cityAllow: ["台中市"],
+          },
+          {
+            id: "ty-rakuten-a19",
+            label: "桃園樂天棒球場（A19）",
+            lat: 25.0003,
+            lng: 121.2007,
+            zoom: 14.9,
+            radiusM: 1800,
+            limit: 10,
+            anchorName: "樂天桃園棒球場（A19）",
+            note: "1.8km 內僅 8 處！Global Mall A19（27 筆）約 21:30–22:00 打烊，深夜散場請看機捷 A19、青塘園或福懋加油站。",
+            cityAllow: ["桃園市"],
+          },
+        ]
+      );
+
+    // === Part B: 2027 Lunar New Year & Lantern Festival ===
+    case "dihua-street-lunar-new-year-market-toilet-guide":
+      return buildToiletMiniMap(
+        "2027 迪化街年貨大街（永樂市場・北門・大橋頭）公廁地圖",
+        "切換永樂市場核心與北段歸綏街／大橋頭站，避開年貨人潮直達特優公廁與地下停車場。",
+        [
+          {
+            id: "dihua-core",
+            label: "永樂市場／霞海城隍廟",
+            lat: 25.0545,
+            lng: 121.51,
+            zoom: 15.8,
+            radiusM: 900,
+            limit: 15,
+            anchorName: "迪化街・永樂市場",
+            note: "永樂市場 27 筆（無障礙）最貼近主街；南端可先用捷運北門站（6 筆、親子／尿布台）與塔城公園地下停車場。",
+            cityAllow: ["台北市"],
+          },
+          {
+            id: "dihua-north",
+            label: "北段／大稻埕公園／大橋頭",
+            lat: 25.0595,
+            lng: 121.5105,
+            zoom: 15.6,
+            radiusM: 850,
+            limit: 14,
+            anchorName: "大稻埕北段／歸綏街",
+            note: "大稻埕公園地下停車場（無障礙／尿布台）與捷運大橋頭站（5 筆、親子）適合北段逛街與夜間備案。",
+            cityAllow: ["台北市"],
+          },
+        ]
+      );
+
+    case "north-taiwan-old-street-lunar-new-year-toilet-guide":
+      return buildToiletMiniMap(
+        "2027 春節北部三大老街（九份・淡水・金山）公廁地圖",
+        "切換九份山城、淡水河岸與金山金包里老街，先避開不合格據點與春節休館公署。",
+        [
+          {
+            id: "jiufen",
+            label: "九份老街（瑞芳）",
+            lat: 25.1098,
+            lng: 121.8452,
+            zoom: 15.5,
+            radiusM: 1500,
+            limit: 14,
+            anchorName: "九份老街",
+            note: "推車與無障礙優先走汽車路（九份遊客中心）與平緩輕便路（輕便路遊客中心、昇平戲院、五番坑公廁）。",
+            cityAllow: ["新北市"],
+          },
+          {
+            id: "tamsui",
+            label: "淡水老街",
+            lat: 25.1695,
+            lng: 121.4422,
+            zoom: 15.4,
+            radiusM: 1200,
+            limit: 15,
+            anchorName: "淡水老街・捷運站",
+            note: "優先使用捷運淡水站北邊站外（11 筆）、中正觀光市場與金色水岸；三民立體停車場現行標註不合格。",
+            cityAllow: ["新北市"],
+          },
+          {
+            id: "jinshan",
+            label: "金山老街",
+            lat: 25.2219,
+            lng: 121.6373,
+            zoom: 15.5,
+            radiusM: 1000,
+            limit: 14,
+            anchorName: "金山老街（金包里）",
+            note: "春節公署休館，優先用金山立體停車場（無障礙／親子／尿布台）、杜鵑公園與中山公園。",
+            cityAllow: ["新北市"],
+          },
+        ]
+      );
+
+    case "central-south-old-street-lunar-new-year-toilet-guide":
+      return buildToiletMiniMap(
+        "2027 春節中南部三大老街（鹿港・安平・旗津）公廁地圖",
+        "切換彰化鹿港、台南安平與高雄旗津，快速找到無障礙與外圍公園分流據點。",
+        [
+          {
+            id: "lukang",
+            label: "彰化鹿港老街",
+            lat: 24.0565,
+            lng: 120.4326,
+            zoom: 15.4,
+            radiusM: 1100,
+            limit: 15,
+            anchorName: "鹿港老街・公會堂",
+            note: "優先用公會堂（親子／尿布台）、天后宮（無障礙／尿布台）與北區遊客中心；鹿港鎮網球場男廁現行標註不合格。",
+            cityAllow: ["彰化縣"],
+          },
+          {
+            id: "anping",
+            label: "台南安平老街",
+            lat: 23.0008,
+            lng: 120.1618,
+            zoom: 15.3,
+            radiusM: 1100,
+            limit: 15,
+            anchorName: "安平老街・古堡",
+            note: "延平街太擠時，往西切古堡段公 11 與水景公園，或往南走安億／港濱歷史公園（均具無障礙）。",
+            cityAllow: ["台南市"],
+          },
+          {
+            id: "cijin",
+            label: "高雄旗津老街",
+            lat: 22.6122,
+            lng: 120.2689,
+            zoom: 15.2,
+            radiusM: 1500,
+            limit: 14,
+            anchorName: "旗津老街・輪渡站",
+            note: "上船前先於鼓山輪渡站解決；旗津側優先用旗津輪渡站、旗后觀光市場（無障礙）與海岸公園（無障礙／尿布台）。",
+            cityAllow: ["高雄市"],
+          },
+        ]
+      );
+
+    case "miaoli-2027-taiwan-lantern-festival-toilet-guide":
+      return buildToiletMiniMap(
+        "2027 苗栗台灣燈會（高鐵苗栗站特定區）周邊固定公廁地圖",
+        "顯示高鐵苗栗站與台鐵豐富站周邊 3.5km 內環境部列管固定公廁；燈區臨時流動廁所點位以 2027 官方公告為準。",
+        [
+          {
+            id: "miaoli-hsr",
+            label: "高鐵特定區核心",
+            lat: 24.6054,
+            lng: 120.8251,
+            zoom: 15,
+            radiusM: 1600,
+            limit: 12,
+            anchorName: "2027 苗栗台灣燈會（高鐵特定區）",
+            note: "1.5km 內固定公廁僅 11 處！高鐵苗栗站（8 筆、無障礙）與豐富火車站（3 筆、親子）為夜間固定主力；環保局夜間不開放。",
+            cityAllow: ["苗栗縣"],
+          },
+          {
+            id: "houlong-outer",
+            label: "後龍交流道／外圍補給",
+            lat: 24.608,
+            lng: 120.805,
+            zoom: 13.5,
+            radiusM: 3600,
+            limit: 16,
+            anchorName: "後龍交流道與苗栗市外圍",
+            note: "開車賞燈建議先於後龍交流道或經國路／國華路加油站與超商休息再進管制區。",
+            cityAllow: ["苗栗縣"],
+          },
+        ]
+      );
+
+    case "taiwan-2027-cherry-blossom-trails-traffic-guide":
+      return buildTrailMiniMap(
+        "2027 台灣賞櫻區周邊自然步道即時路況地圖",
+        "同步自林業保育署（2027-01-01）：綠點全線開放、黃點部分封閉／注意、紅點暫停開放。",
+        ["台中", "嘉義", "新竹", "桃園", "宜蘭"],
+        [24.15, 121.1],
+        8.0
       );
 
     // === Existing Taiwan City & Station Toilet Guides ===

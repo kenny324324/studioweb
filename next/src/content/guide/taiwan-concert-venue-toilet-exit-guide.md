@@ -73,6 +73,8 @@ label: "GUIDE"
 - **北部林口體育館**：[林口體育館看演唱會與見面會指南](/guide/linkou-arena-concert-survival-guide/)
 - **台北三大室內場**：[台北小巨蛋、TICC、Zepp 散場找廁所：周邊候選地點與進出限制](/guide/taipei-arena-ticc-zepp-concert-toilet-guide/)
 - **台北大巨蛋與北流**：[南港北流、南港展覽館與臺北大巨蛋找廁所＆散場分流攻略](/guide/taipei-nangang-songshan-dome-toilet/)
+- **北流與高流專篇**：[北流與高流看演唱會找廁所：開演前、散場與親子公廁攻略](/guide/taipei-kaohsiung-music-center-concert-toilet-guide/)
+- **兩大職棒與戶外演唱會球場**：[台中洲際與桃園樂天棒球場找廁所：演唱會與職棒散場動線整理](/guide/taichung-taoyuan-baseball-stadium-concert-toilet-guide/)
 - **高雄巨蛋與駁二**：[高雄左營高鐵、漢神巨蛋與駁二找廁所攻略](/guide/kaohsiung-zuoying-pier2-toilet/)
 - **桃園青埔 A19**：[高鐵桃園青埔、華泰名品城與 A19 樂天棒球場找廁所攻略](/guide/taoyuan-hsr-station-zhongli-toilet/)
 

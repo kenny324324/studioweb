@@ -98,6 +98,7 @@ label: "GUIDE"
 ## 延伸閱讀
 
 - [台灣演唱會場館求生總整理：全台 8 大場館公廁與散場對照表](/guide/taiwan-concert-venue-toilet-exit-guide/)
+- [北流與高流看演唱會找廁所：開演前、散場與親子公廁攻略](/guide/taipei-kaohsiung-music-center-concert-toilet-guide/)
 - [高雄左營高鐵、漢神巨蛋與駁二找廁所攻略](/guide/kaohsiung-zuoying-pier2-toilet/)
 - [高雄火車站、美麗島與夢時代找廁所攻略](/guide/kaohsiung-station-formosa-dreammall-toilet/)
 - [高雄市 1,188 間公廁地區總覽](/findtoilet/area/kaohsiung/)（含 [左營區 38 間](/findtoilet/area/kaohsiung/左營/)、[楠梓區 50 間](/findtoilet/area/kaohsiung/楠梓/)、[鹽埕區 21 間](/findtoilet/area/kaohsiung/鹽埕/)）

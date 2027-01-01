@@ -112,6 +112,8 @@ label: "GUIDE"
 ## 延伸閱讀
 
 - [台灣演唱會場館公廁與散場總整理：全台 8 大場館對照](/guide/taiwan-concert-venue-toilet-exit-guide/)
+- [北流與高流看演唱會找廁所：開演前、散場與親子公廁攻略](/guide/taipei-kaohsiung-music-center-concert-toilet-guide/)
+- [台中洲際與桃園樂天棒球場找廁所：演唱會與職棒散場動線整理](/guide/taichung-taoyuan-baseball-stadium-concert-toilet-guide/)
 - [台北車站找廁所指南：捷運免刷卡選擇、車站大廳、地下街與周邊百貨整理](/guide/taipei-station-toilet/)
 - [南港北流、南港展覽館與臺北大巨蛋找廁所＆散場分流攻略](/guide/taipei-nangang-songshan-dome-toilet/)
 - [台北信義區與西門町找廁所攻略：逛街看電影不排隊的實戰選擇](/guide/xinyi-ximen-toilet/)

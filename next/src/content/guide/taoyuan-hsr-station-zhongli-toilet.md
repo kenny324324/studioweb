@@ -110,6 +110,7 @@ label: "GUIDE"
 ## 延伸閱讀
 
 - [林口體育館看演唱會＆見面會求生指南：2 公里僅 5 間公廁！機捷 A7／A8／A9 補血動線](/guide/linkou-arena-concert-survival-guide/)
+- [台中洲際與桃園樂天棒球場找廁所：演唱會與職棒散場動線整理](/guide/taichung-taoyuan-baseball-stadium-concert-toilet-guide/)
 - [台灣演唱會場館求生總整理：全台 8 大場館公廁與散場對照表](/guide/taiwan-concert-venue-toilet-exit-guide/)
 - [桃園市 888 間公廁地區總覽](/findtoilet/area/taoyuan/)（含 [桃園區 184 間](/findtoilet/area/taoyuan/桃園/)、[中壢區 129 間](/findtoilet/area/taoyuan/中壢/)、[大園區 53 間](/findtoilet/area/taoyuan/大園/)）
 - [2027 全台跨年找廁所總整理：台北、桃園、台中、高雄四大主場](/guide/taiwan-new-year-eve-toilet-guide/)
