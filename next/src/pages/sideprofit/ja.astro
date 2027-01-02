@@ -1,0 +1,396 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProfitPreviewCard from "../../components/sideprofit/ProfitPreviewCard.astro";
+import { appStoreUrl } from "../../lib/appLinks";
+
+const downloadHero = appStoreUrl("sideprofit", "kc_sp_ja_hero", "global");
+const downloadFooter = appStoreUrl("sideprofit", "kc_sp_ja_footer", "global");
+
+const features = [
+  {
+    tag: "ログイン不要",
+    title: "アプリを開いて5秒で記録開始",
+    body: "会員登録や銀行連携は不要。無料プランのデータはすべてiPhone本体（SwiftData）にローカル保存され、広告やIDFA追跡も一切ありません。",
+  },
+  {
+    tag: "本当の利益",
+    title: "純利益・利益率%・ROI%・損益分岐点を自動算出",
+    body: "仕入れ原価・メルカリ手数料・送料・梱包材を差し引いた手残り利益を可視化。2段階プログレスバーで「まず回収（損益分岐点）」、次に「利益目標」を追えます。",
+  },
+  {
+    tag: "爆速入力",
+    title: "「数量 × 単価」計算＆ワンタップ複製",
+    body: "古着や仕入れバッチを「10 × ¥1,200」のようにそのまま入力可能。梱包資材や毎回の送料など、よくある経費はワンタップで複製できます。",
+  },
+  {
+    tag: "自由設計",
+    title: "4種のビジネステンプレート＆カスタムカテゴリ",
+    body: "転売・せどり、卸売・受注案件、フリーランス、副業など16種類のプロジェクトタイプに対応。独自の収支カテゴリも自由に作成できます。",
+  },
+  {
+    tag: "21通貨対応",
+    title: "リアルタイム為替換算＆確定申告向けCSV出力",
+    body: "JPY、USD、GBP、EUR、KRW、TWDなど21通貨の自動換算に対応。海外仕入れや越境転売も、確定申告や棚卸し前にクリーンなCSVで一括出力できます。",
+  },
+  {
+    tag: "Pro同期",
+    title: "レシート写真・定期経費・クラウド同期",
+    body: "仕入れレシートや発送伝票を写真で添付、サブスク経費の定期自動計上、完了案件のアーカイブ、さらにAppleサインインによる暗号化クラウド同期も利用できます。",
+  },
+];
+
+const workflows = [
+  {
+    tag: "メルカリ・古着転売",
+    title: "フリマアプリ・せどりの利益管理",
+    body: "パーカーやスニーカーなど仕入れ原価・メルカリ手数料10%・ネコポス送料・梱包袋をまとめて管理。どのジャンルが一番利益率が高いか一目で分かります。",
+  },
+  {
+    tag: "まとめ仕入れ・卸売",
+    title: "ベール仕入れ・小ロット輸入・受注販売",
+    body: "仕入れロットや顧客案件ごとにプロジェクトを作成。「数量 × 単価」で原価を入れ、何個売れば元が取れるかをリアルタイムで把握できます。",
+  },
+  {
+    tag: "フリーランス・請負",
+    title: "デザイン・撮影・制作・外注案件",
+    body: "案件ごとの外注費・交通費・資材費と報酬を分けて管理。時給換算（タイムコスト）機能で、本当に割に合う仕事かどうかを見極められます。",
+  },
+  {
+    tag: "副業・個人開発",
+    title: "ハンドメイド・ネットショップ・アプリ開発",
+    body: "個人の生活費と混ぜずに副業だけの損益を管理。複雑な会計ソフトやスマホで見づらいExcelから解放されます。",
+  },
+];
+
+const comparisonRows = [
+  {
+    criterion: "導入の手軽さ",
+    sideprofit: "5秒・ログイン不要ですぐ開始",
+    spreadsheet: "数式やシート設計が必要",
+    personal: "手軽だが生活費と混ざる",
+    accounting: "勘定科目や口座連携が必要",
+  },
+  {
+    criterion: "案件別の利益率・損益分岐点",
+    sideprofit: "純利益・利益率%・ROI%・回収バー標準搭載",
+    spreadsheet: "毎回手動で関数を組む必要あり",
+    personal: "非対応",
+    accounting: "部門設定が煩雑",
+  },
+  {
+    criterion: "スマホでの仕入れ入力",
+    sideprofit: "数量×単価・1タップ複製・レシート添付",
+    spreadsheet: "スマホ画面で入力しづらい",
+    personal: "単発の金額入力のみ",
+    accounting: "入力ステップが多い",
+  },
+  {
+    criterion: "広告・プライバシー",
+    sideprofit: "広告ゼロ・IDFA追跡なし・ローカル優先",
+    spreadsheet: "クラウド依存",
+    personal: "広告・トラッキングが多い",
+    accounting: "銀行・カード連携前提",
+  },
+  {
+    criterion: "料金",
+    sideprofit: "無料（1プロジェクト）／Pro 年額（7日間無料試用）",
+    spreadsheet: "無料（維持コストが高い）",
+    personal: "無料〜月額課金",
+    accounting: "月額 ¥1,000〜¥3,000+",
+  },
+];
+
+const faqs = [
+  {
+    q: "メルカリや古着転売・せどりの利益管理にSideProfitは使えますか？",
+    a: "はい。SideProfitはメルカリ・ヤフオク・ラクマ・Vintedなどの転売・せどりユーザー向けに設計されています。仕入れ原価、販売手数料、送料、梱包材を数秒で記録でき、純利益・利益率%・ROI%・損益分岐点（回収進捗）を自動表示します。",
+  },
+  {
+    q: "アカウント登録や銀行口座の連携は必要ですか？",
+    a: "不要です。ローカル優先設計のため、アプリを開いてそのまま記録を始められます。無料プランのデータはすべてiPhone本体に保存されます。複数端末でのクラウド同期が必要な場合のみ、設定からAppleサインインを有効にできます。",
+  },
+  {
+    q: "無料プランとSideProfit Proの違いは何ですか？",
+    a: "無料プランでは1つのプロジェクトで無制限に収支を記録でき、直近30日間の分析、21通貨換算、CSV出力まで広告なしで使えます。SideProfit Pro（月額$4.99相当／年額$29.99相当・年額プランは7日間無料トライアル付き）では、プロジェクト数無制限、全期間分析、レシート写真添付、時間コスト分析、暗号化クラウド同期が解放されます。",
+  },
+  {
+    q: "確定申告用にデータを書き出せますか？",
+    a: "はい。設定画面から全プロジェクトの収支明細をUTF-8（BOM付き）のCSVファイルとして出力でき、Excel・Numbers・Googleスプレッドシートで文字化けせずにそのまま開けます。",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "SideProfit: Profit Tracker",
+  operatingSystem: "iOS 18+",
+  applicationCategory: "FinanceApplication",
+  inLanguage: ["ja", "en", "zh-Hant", "ko"],
+  offers: [
+    { "@type": "Offer", name: "無料プラン（1プロジェクト・広告なし）", price: "0", priceCurrency: "JPY" },
+    { "@type": "Offer", name: "SideProfit Pro 月額", price: "4.99", priceCurrency: "USD" },
+    { "@type": "Offer", name: "SideProfit Pro 年額（7日間無料トライアル）", price: "29.99", priceCurrency: "USD" },
+  ],
+  downloadUrl: "https://apps.apple.com/app/id6775373808",
+  softwareVersion: "1.1.0",
+  author: { "@type": "Organization", name: "Kennicraft", url: "https://kennicraft.com/" },
+  description:
+    "メルカリ・古着転売・せどり・副業向けのiOS利益管理アプリ。ログイン不要・広告なし。純利益・利益率%・ROI%・損益分岐点・数量×単価計算・21通貨・CSV出力に対応。",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Kennicraft", item: "https://kennicraft.com/" },
+    { "@type": "ListItem", position: 2, name: "SideProfit（日本語）", item: "https://kennicraft.com/sideprofit/ja/" },
+  ],
+};
+---
+
+<Base
+  title="SideProfit｜メルカリ・古着転売・せどり・副業の利益計算＆収支管理アプリ（iOS）"
+  description="ログイン不要・広告なしのiOS副業・転売利益管理アプリ。メルカリやせどりの純利益・利益率%・ROI%・損益分岐点を自動計算。数量×単価・レシート添付・21通貨・CSV出力対応。"
+  theme="sideprofit"
+  current="apps"
+  lang="ja"
+  backHref="/"
+  backLabel="Kennicraft"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href="https://kennicraft.com/sideprofit/ja/" />
+    <link rel="alternate" hreflang="en" href="https://kennicraft.com/sideprofit/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://kennicraft.com/sideprofit/zh/" />
+    <link rel="alternate" hreflang="ja" href="https://kennicraft.com/sideprofit/ja/" />
+    <link rel="alternate" hreflang="x-default" href="https://kennicraft.com/sideprofit/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SideProfit｜メルカリ・せどり・副業の利益管理アプリ（iOS）" />
+    <meta property="og:description" content="ログイン不要で5秒スタート。転売・副業の純利益、利益率%、損益分岐点をiPhoneでシンプルに管理。" />
+    <meta property="og:url" content="https://kennicraft.com/sideprofit/ja/" />
+    <meta property="og:site_name" content="Kennicraft" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content="https://kennicraft.com/assets/sideprofit/icon-160.png" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <!-- Hero -->
+  <section class="pt-24 md:pt-28 pb-12 md:pb-20">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6">
+          <div class="flex items-center gap-3.5 mb-6">
+            <img
+              src="/assets/sideprofit/icon-160.png"
+              alt="SideProfit アプリアイコン"
+              width="56"
+              height="56"
+              fetchpriority="high"
+              class="w-14 h-14 rounded-[15px] border border-line"
+            />
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-block font-mono text-[12px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                SideProfit · iOS
+              </span>
+              <a
+                href="/sideprofit/"
+                class="font-mono text-[11.5px] px-2.5 py-0.5 rounded-full border border-line-strong text-fg-3 no-underline hover:border-fg hover:text-fg transition-colors"
+              >
+                English →
+              </a>
+              <a
+                href="/sideprofit/zh/"
+                class="font-mono text-[11.5px] px-2.5 py-0.5 rounded-full border border-line-strong text-fg-3 no-underline hover:border-fg hover:text-fg transition-colors"
+              >
+                繁體中文 →
+              </a>
+            </div>
+          </div>
+
+          <h1 class="text-[36px] sm:text-[46px] font-bold text-fg leading-[1.15] tracking-tight">
+            転売・せどり・副業の<br />「本当の利益」をiPhoneで一目で把握。
+          </h1>
+
+          <p class="mt-5 text-[16.5px] text-fg-3 leading-[1.75]">
+            <strong>SideProfit</strong> は、メルカリ・古着転売・せどり・小規模受注・副業向けのローカル優先iOS利益管理アプリです。ログイン不要・広告なし・IDFA追跡なしで、仕入れ原価・送料・手数料を引いた<strong>純利益・利益率%・ROI%・損益分岐点</strong>を自動計算します（1プロジェクト無料、Pro年額は7日間無料トライアル付き）。
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href={downloadHero}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-fg text-bg text-[15px] font-semibold no-underline hover:bg-primary hover:text-on-primary transition-colors"
+            >
+              App Store で無料ダウンロード
+            </a>
+            <a
+              href="/sideprofit/tools/mercari-profit-calculator/"
+              class="inline-flex items-center justify-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14.5px] font-medium no-underline hover:border-fg transition-colors"
+            >
+              無料・メルカリ利益計算ツール →
+            </a>
+          </div>
+          <p class="mt-3 text-[13px] text-fg-4">
+            iOS 18+ 対応 · 会員登録不要 · 日本語 / 英語 / 繁體中文 / 韓国語 · 21通貨リアルタイム換算
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <ProfitPreviewCard />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Calculators Banner -->
+  <section class="py-10 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <div class="surface-card p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="font-mono text-[12px] text-primary mb-2">FREE WEB TOOLS</p>
+          <h2 class="text-[22px] md:text-[26px] font-bold text-fg">インストール不要の無料利益計算ツール</h2>
+          <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.7]">
+            メルカリ手数料10%・主要配送方法（ネコポス／ゆうパケットポスト等）に対応した利益率・損益分岐点計算機をブラウザですぐ使えます。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href="/sideprofit/tools/mercari-profit-calculator/"
+            class="inline-flex items-center h-11 px-5 rounded-full bg-primary text-on-primary text-[14px] font-semibold no-underline hover:opacity-90 transition-opacity"
+          >
+            メルカリ利益計算ツールを開く →
+          </a>
+          <a
+            href="/sideprofit/tools/reseller-margin-calculator/"
+            class="inline-flex items-center h-11 px-5 rounded-full border border-line-strong text-fg text-[14px] font-medium no-underline hover:border-fg transition-colors"
+          >
+            汎用転売・卸売マージン計算（EN）
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-14 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <p class="font-mono text-[12px] text-primary mb-2">FEATURES</p>
+      <h2 class="text-[28px] sm:text-[34px] font-bold text-fg">副業・転売の現場に合わせて設計された6つの強み</h2>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {features.map((f) => (
+          <div class="surface-card p-6">
+            <span class="inline-block font-mono text-[11.5px] text-primary bg-primary-tint px-2.5 py-0.5 rounded-full mb-3">
+              {f.tag}
+            </span>
+            <h3 class="text-[18px] font-bold text-fg">{f.title}</h3>
+            <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.7]">{f.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflows -->
+  <section class="py-14 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <p class="font-mono text-[12px] text-primary mb-2">USE CASES</p>
+      <h2 class="text-[28px] sm:text-[34px] font-bold text-fg">こんな使い方に選ばれています</h2>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+        {workflows.map((w) => (
+          <div class="surface-card p-6">
+            <span class="font-mono text-[12px] text-primary">{w.tag}</span>
+            <h3 class="mt-1.5 text-[20px] font-bold text-fg">{w.title}</h3>
+            <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.7]">{w.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="py-14 border-t border-line">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-6">
+      <p class="font-mono text-[12px] text-primary mb-2">COMPARISON</p>
+      <h2 class="text-[28px] sm:text-[34px] font-bold text-fg">Excel・家計簿アプリ・会計ソフトとの比較</h2>
+      <div class="mt-8 overflow-x-auto surface-card">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="border-b border-line text-[13px] font-mono text-fg-4">
+              <th class="p-4">比較項目</th>
+              <th class="p-4 text-primary font-bold">SideProfit（iOS）</th>
+              <th class="p-4">Excel / スプレッドシート</th>
+              <th class="p-4">一般の家計簿アプリ</th>
+              <th class="p-4">クラウド会計ソフト</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line text-[14px]">
+            {comparisonRows.map((row) => (
+              <tr>
+                <td class="p-4 font-semibold text-fg">{row.criterion}</td>
+                <td class="p-4 text-fg font-medium bg-primary-tint/30">{row.sideprofit}</td>
+                <td class="p-4 text-fg-3">{row.spreadsheet}</td>
+                <td class="p-4 text-fg-3">{row.personal}</td>
+                <td class="p-4 text-fg-3">{row.accounting}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-14 border-t border-line">
+    <div class="max-w-[960px] mx-auto px-5 md:px-6">
+      <p class="font-mono text-[12px] text-primary mb-2">FAQ</p>
+      <h2 class="text-[28px] sm:text-[34px] font-bold text-fg">よくある質問</h2>
+      <div class="mt-8 space-y-4">
+        {faqs.map((item) => (
+          <div class="surface-card p-6">
+            <h3 class="text-[17px] font-bold text-fg">{item.q}</h3>
+            <p class="mt-2 text-[14.5px] text-fg-3 leading-[1.75]">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer CTA -->
+  <section class="py-16 border-t border-line">
+    <div class="max-w-[960px] mx-auto px-5 md:px-6 text-center">
+      <h2 class="text-[28px] sm:text-[36px] font-bold text-fg">次の仕入れから、手残り利益を正確に記録しよう。</h2>
+      <p class="mt-3 text-[15.5px] text-fg-3">
+        ログイン不要・広告なし。1プロジェクトは完全無料でお試しいただけます。
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3.5">
+        <a
+          href={downloadFooter}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center justify-center h-12 px-7 rounded-full bg-fg text-bg text-[15px] font-semibold no-underline hover:bg-primary hover:text-on-primary transition-colors"
+        >
+          App Store で SideProfit を入手
+        </a>
+        <a
+          href="/privacy/sideprofit/#english"
+          class="inline-flex items-center justify-center h-12 px-5 rounded-full border border-line-strong text-fg text-[14px] no-underline hover:border-fg transition-colors"
+        >
+          プライバシーポリシー
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

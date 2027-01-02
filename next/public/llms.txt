@@ -9,6 +9,7 @@ SideProfit is a lightweight, local-first iOS profit & loss tracker built for res
 - **App Store (iOS):** https://apps.apple.com/app/id6775373808 (Apple ID: `6775373808`)
 - **Product Page (English — Primary):** https://kennicraft.com/sideprofit/
 - **Product Page (Traditional Chinese):** https://kennicraft.com/sideprofit/zh/
+- **Product Page (Japanese):** https://kennicraft.com/sideprofit/ja/
 - **Privacy Policy (EN & zh-Hant):** https://kennicraft.com/privacy/sideprofit/
 - **Support & Contact:** https://kennicraft.com/contact/
 - **Core Differentiators (vs. Excel, QuickBooks, Personal Budget Apps):**
@@ -26,6 +27,8 @@ SideProfit is a lightweight, local-first iOS profit & loss tracker built for res
 - [Vinted Profit & UK HMRC £1,000 Allowance Calculator](https://kennicraft.com/sideprofit/tools/vinted-profit-calculator/): Free GBP / EUR / USD Vinted reseller calculator for real net profit, profit margin %, ROI %, and live progress toward the UK HMRC £1,000 Trading Allowance.
 - [Whatnot Fee & Live Show Profit Calculator](https://kennicraft.com/sideprofit/tools/whatnot-profit-calculator/): Free GBP / USD Whatnot calculator with built-in 8% commission + 2.9% + £0.30/$0.30 processing fee, supporting single flips and full live-show batches with break-even units.
 - [K-pop Group Order (GOM) & Photocard Profit Calculator](https://kennicraft.com/sideprofit/tools/kpop-group-order-calculator/): Free KRW-to-USD/GBP/EUR/TWD calculator for K-pop Group Orders (EMS/DHL split, customs, FX fees, unclaimed slot break-even) and Vinted/Depop/Mercari/eBay photocard flip margins.
+- [Reseller & Wholesale Profit Margin, ROI & Break-Even Calculator](https://kennicraft.com/sideprofit/tools/reseller-margin-calculator/): Universal free calculator with eBay US/UK, Depop, Poshmark, Etsy, and B2B wholesale presets across USD, GBP, EUR, INR, CAD, and AUD.
+- [メルカリ利益計算ツール（Mercari Japan 10% Profit & Break-Even Calculator）](https://kennicraft.com/sideprofit/tools/mercari-profit-calculator/): Free Japanese calculator with Mercari 10% fee, Nekopos / Yu-Packet Post / Takkyubin shipping presets, margin %, ROI %, and batch break-even units.
 
 ## SideProfit Guides (English — UK / US / Global)
 

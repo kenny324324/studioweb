@@ -47,8 +47,23 @@
         <priority>0.85</priority>
     </url>
     <url>
+        <loc>https://kennicraft.com/sideprofit/tools/reseller-margin-calculator/</loc>
+        <lastmod>2027-01-02</lastmod>
+        <priority>0.85</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/sideprofit/tools/mercari-profit-calculator/</loc>
+        <lastmod>2027-01-02</lastmod>
+        <priority>0.85</priority>
+    </url>
+    <url>
         <loc>https://kennicraft.com/sideprofit/zh/</loc>
-        <lastmod>2026-12-25</lastmod>
+        <lastmod>2027-01-02</lastmod>
+        <priority>0.85</priority>
+    </url>
+    <url>
+        <loc>https://kennicraft.com/sideprofit/ja/</loc>
+        <lastmod>2027-01-02</lastmod>
         <priority>0.85</priority>
     </url>
     <url>

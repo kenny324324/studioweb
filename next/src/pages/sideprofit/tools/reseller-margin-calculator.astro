@@ -1,0 +1,336 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { appStoreUrl } from "../../../lib/appLinks";
+
+const downloadCalc = appStoreUrl("sideprofit", "kc_sp_calc_reseller_margin", "global");
+
+const faqs = [
+  {
+    q: "What is the difference between Profit Margin % and ROI % for resellers?",
+    a: "Profit Margin % divides Net Profit by Total Revenue (how much of every sale dollar you keep). ROI % divides Net Profit by Total Cost of Goods & Overhead (how hard your inventory capital worked). A £15 flip bought for £5 with £10 net profit has a 66.7% margin and a 200% ROI.",
+  },
+  {
+    q: "How are break-even units calculated for wholesale or multi-item lots?",
+    a: "Break-even units divide your total upfront inventory + fixed order costs by your net contribution per sold unit (Sale Price minus platform fees, shipping, and packaging). Once you pass that unit count, every remaining unit in the batch is pure profit.",
+  },
+  {
+    q: "Which marketplace fee presets are included?",
+    a: "Built-in presets cover eBay US (13.25% + $0.30), eBay UK Private (0%), Depop (3.3% + £0.30 payment processing), Poshmark US (20%, or $2.95 flat under $15), Etsy (6.5% transaction + 3% + $0.25 payment), and Custom % for wholesale, corporate gifting, or direct B2B orders.",
+  },
+  {
+    q: "How can I track real profit margin and break-even across multiple orders on iPhone?",
+    a: "SideProfit: Profit Tracker (iOS) tracks every batch or client order as its own project with Qty × Unit Price entry, automatic Profit Margin %, ROI %, a two-stage Break-Even bar, 21 live currencies, receipt photos, and CSV export—free to start with no login wall and no ads.",
+  },
+];
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Reseller & Wholesale Profit Margin, ROI & Break-Even Calculator",
+  url: "https://kennicraft.com/sideprofit/tools/reseller-margin-calculator/",
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  author: { "@type": "Organization", name: "Kennicraft", url: "https://kennicraft.com/" },
+  description:
+    "Free universal reseller and wholesale profit calculator for eBay, Depop, Poshmark, Etsy, and B2B orders. Calculate Net Profit, Profit Margin %, ROI %, and Break-Even Units across USD, GBP, EUR, INR, CAD, and AUD.",
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Kennicraft", item: "https://kennicraft.com/" },
+    { "@type": "ListItem", position: 2, name: "SideProfit", item: "https://kennicraft.com/sideprofit/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Reseller Margin & Break-Even Calculator",
+      item: "https://kennicraft.com/sideprofit/tools/reseller-margin-calculator/",
+    },
+  ],
+};
+---
+
+<Base
+  title="Reseller & Wholesale Profit Margin, ROI & Break-Even Calculator (eBay, Depop, Poshmark, Etsy)｜SideProfit"
+  description="Free reseller & wholesale profit calculator with eBay, Depop, Poshmark, Etsy & custom fee presets. Calculate net profit, margin %, ROI % & break-even units."
+  theme="sideprofit"
+  current="apps"
+  lang="en"
+  backHref="/sideprofit/"
+  backLabel="SideProfit"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href="https://kennicraft.com/sideprofit/tools/reseller-margin-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Reseller & Wholesale Profit Margin, ROI & Break-Even Calculator" />
+    <meta property="og:description" content="Calculate real net profit, profit margin %, ROI %, and break-even units for eBay, Depop, Poshmark, Etsy, and wholesale batches." />
+    <meta property="og:url" content="https://kennicraft.com/sideprofit/tools/reseller-margin-calculator/" />
+    <meta property="og:site_name" content="Kennicraft" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://kennicraft.com/assets/sideprofit/icon-160.png" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <section class="pt-24 md:pt-28 pb-16">
+    <div class="max-w-[1080px] mx-auto px-5 md:px-6">
+      <div class="max-w-[760px]">
+        <p class="font-mono text-[12px] text-primary mb-2">UNIVERSAL RESELLER &amp; WHOLESALE CALCULATOR · FREE</p>
+        <h1 class="text-[32px] sm:text-[42px] font-bold text-fg leading-[1.12]">
+          Reseller Profit Margin, ROI &amp; Break-Even Calculator
+        </h1>
+        <p class="mt-3 text-[15.5px] text-fg-3 leading-[1.75]">
+          Estimate real net profit after platform fees, shipping, packaging, and wholesale unit cost—for eBay, Depop, Poshmark, Etsy, or custom B2B orders.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Inputs -->
+        <div class="lg:col-span-6 surface-card p-6 space-y-5">
+          <div class="grid grid-cols-2 gap-4">
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">Marketplace Preset</span>
+              <select id="rm-platform" class="w-full h-11 px-3 rounded-xl border border-line bg-bg text-fg text-[14px]">
+                <option value="ebay-us" selected>eBay US (13.25% + $0.30)</option>
+                <option value="ebay-uk">eBay UK Private (0%)</option>
+                <option value="depop">Depop (3.3% + £0.30)</option>
+                <option value="poshmark">Poshmark US (20% / $2.95 &lt; $15)</option>
+                <option value="etsy">Etsy (9.5% + $0.25)</option>
+                <option value="wholesale">Wholesale / B2B Direct (0%)</option>
+                <option value="custom">Custom Fee</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">Currency</span>
+              <select id="rm-currency" class="w-full h-11 px-3 rounded-xl border border-line bg-bg text-fg text-[14px]">
+                <option value="$" selected>USD ($)</option>
+                <option value="£">GBP (£)</option>
+                <option value="€">EUR (€)</option>
+                <option value="₹">INR (₹)</option>
+                <option value="C$">CAD (C$)</option>
+                <option value="A$">AUD (A$)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">Sale Price / Unit</span>
+              <input id="rm-price" type="number" min="0" step="0.5" value="45" class="w-full h-11 px-3.5 rounded-xl border border-line bg-bg text-fg font-mono text-[15px]" />
+            </label>
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">Unit Cost (COGS)</span>
+              <input id="rm-cost" type="number" min="0" step="0.5" value="18" class="w-full h-11 px-3.5 rounded-xl border border-line bg-bg text-fg font-mono text-[15px]" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">Quantity (Units)</span>
+              <input id="rm-qty" type="number" min="1" step="1" value="20" class="w-full h-11 px-3.5 rounded-xl border border-line bg-bg text-fg font-mono text-[15px]" />
+            </label>
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">Seller Shipping + Packaging / Unit</span>
+              <input id="rm-ship" type="number" min="0" step="0.25" value="4.5" class="w-full h-11 px-3.5 rounded-xl border border-line bg-bg text-fg font-mono text-[15px]" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <label class="block">
+              <span class="block text-[12.5px] font-semibold text-fg mb-1.5">Fee %</span>
+              <input id="rm-fee-pct" type="number" min="0" max="60" step="0.05" value="13.25" class="w-full h-11 px-3 rounded-xl border border-line bg-bg text-fg font-mono text-[14px]" />
+            </label>
+            <label class="block">
+              <span class="block text-[12.5px] font-semibold text-fg mb-1.5">Fixed Fee / Order</span>
+              <input id="rm-fee-fixed" type="number" min="0" step="0.05" value="0.30" class="w-full h-11 px-3 rounded-xl border border-line bg-bg text-fg font-mono text-[14px]" />
+            </label>
+            <label class="block">
+              <span class="block text-[12.5px] font-semibold text-fg mb-1.5">Batch Fixed Costs</span>
+              <input id="rm-overhead" type="number" min="0" step="1" value="25" class="w-full h-11 px-3 rounded-xl border border-line bg-bg text-fg font-mono text-[14px]" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="surface-card p-6">
+            <p class="font-mono text-[12px] text-fg-4">TOTAL BATCH NET PROFIT</p>
+            <div class="mt-1 flex items-baseline justify-between gap-4">
+              <p id="rm-net" class="text-[36px] sm:text-[42px] font-bold font-mono text-fg">$300.75</p>
+              <span id="rm-per-unit" class="font-mono text-[12.5px] px-2.5 py-1 rounded-full bg-primary-tint text-primary">$15.04 / unit</span>
+            </div>
+
+            <div class="mt-5 grid grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-bg border border-line">
+                <p class="text-[11.5px] text-fg-4">Profit Margin</p>
+                <p id="rm-margin" class="mt-1 font-mono text-[18px] font-bold text-fg">33.4%</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-bg border border-line">
+                <p class="text-[11.5px] text-fg-4">ROI</p>
+                <p id="rm-roi" class="mt-1 font-mono text-[18px] font-bold text-fg">78.1%</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-bg border border-line">
+                <p class="text-[11.5px] text-fg-4">Break-Even</p>
+                <p id="rm-breakeven" class="mt-1 font-mono text-[18px] font-bold text-fg">12 units</p>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-line space-y-2 text-[14px]">
+              <div class="flex justify-between"><span class="text-fg-3">Gross Revenue</span><span id="rm-rev" class="font-mono text-fg">$900.00</span></div>
+              <div class="flex justify-between"><span class="text-fg-3">Platform &amp; Payment Fees</span><span id="rm-fees" class="font-mono text-fg">-$125.25</span></div>
+              <div class="flex justify-between"><span class="text-fg-3">Shipping &amp; Packaging</span><span id="rm-ship-total" class="font-mono text-fg">-$90.00</span></div>
+              <div class="flex justify-between"><span class="text-fg-3">Inventory COGS + Fixed Costs</span><span id="rm-cogs" class="font-mono text-fg">-$385.00</span></div>
+            </div>
+          </div>
+
+          <div class="surface-card p-6 border-primary/30">
+            <p class="font-mono text-[11.5px] text-primary mb-1.5">TRACK REAL NUMBERS ON IPHONE</p>
+            <h2 class="text-[19px] font-bold text-fg">Track every batch, flip &amp; client order without spreadsheets</h2>
+            <p class="mt-2 text-[14px] text-fg-3 leading-[1.7]">
+              <strong>SideProfit</strong> gives you inline Qty × Unit Price entry, automatic Profit Margin % &amp; ROI %, a live Break-Even bar, receipt photos, and CSV export across 21 currencies—free to start with no login wall.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a
+                href={downloadCalc}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center h-10 px-5 rounded-full bg-fg text-bg text-[13.5px] font-semibold no-underline hover:bg-primary hover:text-on-primary transition-colors"
+              >
+                Download SideProfit Free
+              </a>
+              <a
+                href="/sideprofit/tools/vinted-profit-calculator/"
+                class="inline-flex items-center h-10 px-4 rounded-full border border-line-strong text-fg text-[13.5px] no-underline hover:border-fg transition-colors"
+              >
+                Vinted Calculator
+              </a>
+              <a
+                href="/sideprofit/tools/whatnot-profit-calculator/"
+                class="inline-flex items-center h-10 px-4 rounded-full border border-line-strong text-fg text-[13.5px] no-underline hover:border-fg transition-colors"
+              >
+                Whatnot Calculator
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="mt-14 pt-10 border-t border-line">
+        <h2 class="text-[24px] font-bold text-fg">Frequently Asked Questions</h2>
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {faqs.map((item) => (
+            <div class="surface-card p-5">
+              <h3 class="text-[16px] font-bold text-fg">{item.q}</h3>
+              <p class="mt-2 text-[14px] text-fg-3 leading-[1.7]">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const platformEl = $("rm-platform");
+      const currencyEl = $("rm-currency");
+      const priceEl = $("rm-price");
+      const costEl = $("rm-cost");
+      const qtyEl = $("rm-qty");
+      const shipEl = $("rm-ship");
+      const feePctEl = $("rm-fee-pct");
+      const feeFixedEl = $("rm-fee-fixed");
+      const overheadEl = $("rm-overhead");
+
+      const presets = {
+        "ebay-us": { pct: 13.25, fixed: 0.3, sym: "$" },
+        "ebay-uk": { pct: 0, fixed: 0, sym: "£" },
+        depop: { pct: 3.3, fixed: 0.3, sym: "£" },
+        poshmark: { pct: 20, fixed: 0, sym: "$" },
+        etsy: { pct: 9.5, fixed: 0.25, sym: "$" },
+        wholesale: { pct: 0, fixed: 0, sym: "$" },
+      };
+
+      const fmt = (n) => {
+        const sym = currencyEl.value;
+        const abs = Math.abs(n).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+        return (n < 0 ? "-" : "") + sym + abs;
+      };
+
+      function recalc() {
+        const price = Math.max(0, Number(priceEl.value) || 0);
+        const cost = Math.max(0, Number(costEl.value) || 0);
+        const qty = Math.max(1, Math.floor(Number(qtyEl.value) || 1));
+        const ship = Math.max(0, Number(shipEl.value) || 0);
+        const feePct = Math.max(0, Number(feePctEl.value) || 0) / 100;
+        const feeFixed = Math.max(0, Number(feeFixedEl.value) || 0);
+        const overhead = Math.max(0, Number(overheadEl.value) || 0);
+
+        let feePerUnit = price * feePct + feeFixed;
+        if (platformEl.value === "poshmark" && price > 0 && price < 15) {
+          feePerUnit = 2.95;
+        }
+
+        const rev = price * qty;
+        const feesTotal = feePerUnit * qty;
+        const shipTotal = ship * qty;
+        const cogsTotal = cost * qty + overhead;
+        const net = rev - feesTotal - shipTotal - cogsTotal;
+
+        const margin = rev > 0 ? (net / rev) * 100 : 0;
+        const roi = cogsTotal > 0 ? (net / cogsTotal) * 100 : 0;
+        const contrib = price - feePerUnit - ship;
+        const beText =
+          contrib > 0 ? `${Math.ceil(cogsTotal / contrib)} units` : "Unreachable";
+
+        $("rm-net").textContent = fmt(net);
+        $("rm-per-unit").textContent = `${fmt(net / qty)} / unit`;
+        $("rm-margin").textContent = `${margin.toFixed(1)}%`;
+        $("rm-roi").textContent = `${roi.toFixed(1)}%`;
+        $("rm-breakeven").textContent = beText;
+        $("rm-rev").textContent = fmt(rev);
+        $("rm-fees").textContent = `-${fmt(feesTotal)}`;
+        $("rm-ship-total").textContent = `-${fmt(shipTotal)}`;
+        $("rm-cogs").textContent = `-${fmt(cogsTotal)}`;
+      }
+
+      platformEl.addEventListener("change", () => {
+        const p = presets[platformEl.value];
+        if (p) {
+          feePctEl.value = p.pct;
+          feeFixedEl.value = p.fixed;
+          currencyEl.value = p.sym;
+          recalc();
+        }
+      });
+      [feePctEl, feeFixedEl].forEach((el) =>
+        el.addEventListener("input", () => {
+          platformEl.value = "custom";
+          recalc();
+        })
+      );
+      [currencyEl, priceEl, costEl, qtyEl, shipEl, overheadEl].forEach((el) =>
+        el.addEventListener("input", recalc)
+      );
+      recalc();
+    })();
+  </script>
+</Base>

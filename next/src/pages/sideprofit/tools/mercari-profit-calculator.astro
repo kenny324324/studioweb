@@ -1,0 +1,305 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { appStoreUrl } from "../../../lib/appLinks";
+
+const downloadCalc = appStoreUrl("sideprofit", "kc_sp_calc_mercari", "global");
+
+const faqs = [
+  {
+    q: "メルカリの販売手数料は何%ですか？",
+    a: "メルカリ（通常出品）の販売手数料は販売価格の10%（小数点以下切り捨て）です。例えば¥3,000で売れた場合、手数料は¥300となります。メルカリShopsやキャンペーン時の別料率も、本ツールの手数料率欄から自由に調整できます。",
+  },
+  {
+    q: "メルカリの代表的な送料はいくらですか？",
+    a: "よく使われる匿名配送の目安は、ゆうパケットポストmini ¥160（専用封筒代別途）、ネコポス ¥210、ゆうパケットポスト ¥215（シール代別途）、宅急便コンパクト ¥450（専用BOX代別途）、ゆうパケットプラス ¥455、宅急便60サイズ ¥750、80サイズ ¥850です。",
+  },
+  {
+    q: "利益率とROI（投資利益率）の違いは何ですか？",
+    a: "利益率（マージン）は「純利益 ÷ 売上高」で、売上のうち何%が手元に残るかを示します。ROIは「純利益 ÷ 仕入れ原価」で、仕入れに使った資金が何%増えたかを示します。古着転売やせどりでは両方を見ると資金効率が把握しやすくなります。",
+  },
+  {
+    q: "せどり・古着転売の収支をiPhoneで継続管理するおすすめの方法は？",
+    a: "SideProfit（iOS）ならログイン不要・広告なしですぐに始められ、仕入れの「数量 × 単価」、販売手数料、送料、梱包材、レシート写真をまとめて記録し、純利益・利益率%・損益分岐点を自動集計できます。",
+  },
+];
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "メルカリ利益計算ツール（手数料10%・送料・利益率・ROI・損益分岐点）",
+  url: "https://kennicraft.com/sideprofit/tools/mercari-profit-calculator/",
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Any",
+  inLanguage: "ja",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+  author: { "@type": "Organization", name: "Kennicraft", url: "https://kennicraft.com/" },
+  description:
+    "メルカリ販売手数料10%・ネコポス／ゆうパケットポスト／宅急便送料・梱包材・仕入れ原価から純利益、利益率%、ROI%、まとめ仕入れの損益分岐点を即座に計算できる無料ツール。",
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Kennicraft", item: "https://kennicraft.com/" },
+    { "@type": "ListItem", position: 2, name: "SideProfit", item: "https://kennicraft.com/sideprofit/ja/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "メルカリ利益計算ツール",
+      item: "https://kennicraft.com/sideprofit/tools/mercari-profit-calculator/",
+    },
+  ],
+};
+---
+
+<Base
+  title="メルカリ利益計算ツール（手数料10%・送料・利益率・損益分岐点）｜SideProfit"
+  description="メルカリ手数料10%・ネコポス/ゆうパケットポスト送料・梱包代・仕入れ値から純利益・利益率%・ROI%・損益分岐点を自動計算。古着転売・せどり対応の無料ツール。"
+  theme="sideprofit"
+  current="apps"
+  lang="ja"
+  backHref="/sideprofit/ja/"
+  backLabel="SideProfit"
+>
+  <Fragment slot="head">
+    <link rel="canonical" href="https://kennicraft.com/sideprofit/tools/mercari-profit-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="メルカリ利益計算ツール（手数料10%・送料・利益率・ROI）" />
+    <meta property="og:description" content="メルカリ出品・せどり・古着転売の手残り利益、利益率%、ROI%、まとめ仕入れの回収個数を即計算。" />
+    <meta property="og:url" content="https://kennicraft.com/sideprofit/tools/mercari-profit-calculator/" />
+    <meta property="og:site_name" content="Kennicraft" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content="https://kennicraft.com/assets/sideprofit/icon-160.png" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <section class="pt-24 md:pt-28 pb-16">
+    <div class="max-w-[1040px] mx-auto px-5 md:px-6">
+      <div class="max-w-[740px]">
+        <p class="font-mono text-[12px] text-primary mb-2">MERCARI PROFIT CALCULATOR · FREE</p>
+        <h1 class="text-[32px] sm:text-[42px] font-bold text-fg leading-[1.15]">
+          メルカリ利益・利益率・損益分岐点 計算ツール
+        </h1>
+        <p class="mt-3 text-[15.5px] text-fg-3 leading-[1.75]">
+          メルカリ販売手数料（10%）・匿名配送の送料・梱包資材・仕入れ原価を入力するだけで、実際の手残り利益・利益率%・ROI%をリアルタイム計算。古着転売やせどりの「まとめ仕入れ」回収個数も分かります。
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Inputs -->
+        <div class="lg:col-span-6 surface-card p-6 space-y-5">
+          <div class="grid grid-cols-2 gap-4">
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">販売価格（¥）</span>
+              <input id="mc-price" type="number" min="0" step="100" value="4800" class="w-full h-11 px-3.5 rounded-xl border border-line bg-bg text-fg font-mono text-[15px]" />
+            </label>
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">仕入れ原価 / 1点（¥）</span>
+              <input id="mc-cost" type="number" min="0" step="100" value="1800" class="w-full h-11 px-3.5 rounded-xl border border-line bg-bg text-fg font-mono text-[15px]" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">配送方法（送料）</span>
+              <select id="mc-shipping-preset" class="w-full h-11 px-3 rounded-xl border border-line bg-bg text-fg text-[14px]">
+                <option value="210" selected>ネコポス（¥210）</option>
+                <option value="215">ゆうパケットポスト（¥215）</option>
+                <option value="160">ゆうパケットポストmini（¥160）</option>
+                <option value="450">宅急便コンパクト（¥450）</option>
+                <option value="455">ゆうパケットプラス（¥455）</option>
+                <option value="750">宅急便 60サイズ（¥750）</option>
+                <option value="850">宅急便 80サイズ（¥850）</option>
+                <option value="0">着払い / 送料0円（¥0）</option>
+                <option value="custom">カスタム送料</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">送料（¥）</span>
+              <input id="mc-shipping" type="number" min="0" step="10" value="210" class="w-full h-11 px-3.5 rounded-xl border border-line bg-bg text-fg font-mono text-[15px]" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">梱包資材・その他（¥）</span>
+              <input id="mc-pack" type="number" min="0" step="10" value="50" class="w-full h-11 px-3.5 rounded-xl border border-line bg-bg text-fg font-mono text-[15px]" />
+            </label>
+            <label class="block">
+              <span class="block text-[13px] font-semibold text-fg mb-1.5">販売手数料（%）</span>
+              <input id="mc-fee-pct" type="number" min="0" max="50" step="0.5" value="10" class="w-full h-11 px-3.5 rounded-xl border border-line bg-bg text-fg font-mono text-[15px]" />
+            </label>
+          </div>
+
+          <div class="pt-4 border-t border-line">
+            <p class="text-[13px] font-semibold text-fg mb-3">まとめ仕入れ・バッチ試算（任意）</p>
+            <div class="grid grid-cols-2 gap-4">
+              <label class="block">
+                <span class="block text-[12.5px] text-fg-3 mb-1.5">仕入れ個数</span>
+                <input id="mc-qty" type="number" min="1" step="1" value="1" class="w-full h-11 px-3.5 rounded-xl border border-line bg-bg text-fg font-mono text-[15px]" />
+              </label>
+              <label class="block">
+                <span class="block text-[12.5px] text-fg-3 mb-1.5">仕入れ交通費・固定費（¥）</span>
+                <input id="mc-fixed" type="number" min="0" step="100" value="0" class="w-full h-11 px-3.5 rounded-xl border border-line bg-bg text-fg font-mono text-[15px]" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="surface-card p-6">
+            <p class="font-mono text-[12px] text-fg-4">ESTIMATED NET PROFIT</p>
+            <div class="mt-1 flex items-baseline justify-between gap-4">
+              <p id="mc-net" class="text-[36px] sm:text-[42px] font-bold font-mono text-fg">¥2,260</p>
+              <span id="mc-badge" class="font-mono text-[12px] px-2.5 py-1 rounded-full bg-primary-tint text-primary">黒字</span>
+            </div>
+
+            <div class="mt-5 grid grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-bg border border-line">
+                <p class="text-[11.5px] text-fg-4">利益率（Margin）</p>
+                <p id="mc-margin" class="mt-1 font-mono text-[18px] font-bold text-fg">47.1%</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-bg border border-line">
+                <p class="text-[11.5px] text-fg-4">ROI（投資利益率）</p>
+                <p id="mc-roi" class="mt-1 font-mono text-[18px] font-bold text-fg">125.6%</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-bg border border-line">
+                <p class="text-[11.5px] text-fg-4">損益分岐点</p>
+                <p id="mc-breakeven" class="mt-1 font-mono text-[18px] font-bold text-fg">1個</p>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-line space-y-2 text-[14px]">
+              <div class="flex justify-between"><span class="text-fg-3">売上合計</span><span id="mc-rev" class="font-mono text-fg">¥4,800</span></div>
+              <div class="flex justify-between"><span class="text-fg-3">メルカリ販売手数料</span><span id="mc-fee" class="font-mono text-fg">-¥480</span></div>
+              <div class="flex justify-between"><span class="text-fg-3">送料＋梱包資材</span><span id="mc-ship-total" class="font-mono text-fg">-¥260</span></div>
+              <div class="flex justify-between"><span class="text-fg-3">仕入れ原価＋固定費</span><span id="mc-cogs-total" class="font-mono text-fg">-¥1,800</span></div>
+            </div>
+          </div>
+
+          <div class="surface-card p-6 border-primary/30">
+            <p class="font-mono text-[11.5px] text-primary mb-1.5">IPHONE APP · FREE TO START</p>
+            <h2 class="text-[19px] font-bold text-fg">出品のたびに電卓を叩くのは卒業しませんか？</h2>
+            <p class="mt-2 text-[14px] text-fg-3 leading-[1.7]">
+              <strong>SideProfit</strong> なら、メルカリや古着転売の仕入れ・売上・送料・レシート写真をiPhoneで一括管理。ログイン不要・広告なしで今すぐ始められます。
+            </p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a
+                href={downloadCalc}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center h-10 px-5 rounded-full bg-fg text-bg text-[13.5px] font-semibold no-underline hover:bg-primary hover:text-on-primary transition-colors"
+              >
+                App Store で無料ダウンロード
+              </a>
+              <a
+                href="/sideprofit/ja/"
+                class="inline-flex items-center h-10 px-4 rounded-full border border-line-strong text-fg text-[13.5px] no-underline hover:border-fg transition-colors"
+              >
+                アプリ詳細を見る →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="mt-14 pt-10 border-t border-line">
+        <h2 class="text-[24px] font-bold text-fg">メルカリ利益計算のよくある質問</h2>
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {faqs.map((item) => (
+            <div class="surface-card p-5">
+              <h3 class="text-[16px] font-bold text-fg">{item.q}</h3>
+              <p class="mt-2 text-[14px] text-fg-3 leading-[1.7]">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const priceEl = $("mc-price");
+      const costEl = $("mc-cost");
+      const presetEl = $("mc-shipping-preset");
+      const shipEl = $("mc-shipping");
+      const packEl = $("mc-pack");
+      const feePctEl = $("mc-fee-pct");
+      const qtyEl = $("mc-qty");
+      const fixedEl = $("mc-fixed");
+
+      const yen = (n) => {
+        const rounded = Math.round(n);
+        return (rounded < 0 ? "-¥" : "¥") + Math.abs(rounded).toLocaleString("ja-JP");
+      };
+
+      function recalc() {
+        const price = Math.max(0, Number(priceEl.value) || 0);
+        const cost = Math.max(0, Number(costEl.value) || 0);
+        const ship = Math.max(0, Number(shipEl.value) || 0);
+        const pack = Math.max(0, Number(packEl.value) || 0);
+        const feePct = Math.max(0, Number(feePctEl.value) || 0) / 100;
+        const qty = Math.max(1, Math.floor(Number(qtyEl.value) || 1));
+        const fixed = Math.max(0, Number(fixedEl.value) || 0);
+
+        const feePerUnit = Math.floor(price * feePct);
+        const revTotal = price * qty;
+        const feeTotal = feePerUnit * qty;
+        const shipPackTotal = (ship + pack) * qty;
+        const cogsTotal = cost * qty + fixed;
+        const net = revTotal - feeTotal - shipPackTotal - cogsTotal;
+
+        const margin = revTotal > 0 ? (net / revTotal) * 100 : 0;
+        const roi = cogsTotal > 0 ? (net / cogsTotal) * 100 : 0;
+
+        const contributionPerUnit = price - feePerUnit - ship - pack;
+        const breakEvenText =
+          contributionPerUnit > 0
+            ? `${Math.ceil(cogsTotal / contributionPerUnit)}個`
+            : "回収不可";
+
+        $("mc-net").textContent = yen(net);
+        $("mc-badge").textContent = net >= 0 ? "黒字" : "赤字";
+        $("mc-margin").textContent = `${margin.toFixed(1)}%`;
+        $("mc-roi").textContent = `${roi.toFixed(1)}%`;
+        $("mc-breakeven").textContent = breakEvenText;
+        $("mc-rev").textContent = yen(revTotal);
+        $("mc-fee").textContent = `-${yen(feeTotal)}`;
+        $("mc-ship-total").textContent = `-${yen(shipPackTotal)}`;
+        $("mc-cogs-total").textContent = `-${yen(cogsTotal)}`;
+      }
+
+      presetEl.addEventListener("change", () => {
+        if (presetEl.value !== "custom") {
+          shipEl.value = presetEl.value;
+          recalc();
+        }
+      });
+      shipEl.addEventListener("input", () => {
+        presetEl.value = "custom";
+        recalc();
+      });
+      [priceEl, costEl, packEl, feePctEl, qtyEl, fixedEl].forEach((el) =>
+        el.addEventListener("input", recalc)
+      );
+      recalc();
+    })();
+  </script>
+</Base>
